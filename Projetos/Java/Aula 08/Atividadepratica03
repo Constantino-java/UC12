@@ -2,5 +2,5 @@ public class Atividadepratica03 {
     public static void main(String[] args) {
         boolean ativo = true;
         int valorcompra = 100;
-        System.out.println(ativo && valorcompra >= 1000 ? "Compra realizada com sucesso" : "Compra não realizada");    }
-    }         
+        System.out.println(ativo && valorcompra >= 100 ? "Compra realizada com sucesso" : "Compra não realizada");    }
+    }
