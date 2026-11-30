@@ -1,0 +1,6 @@
+public class Desafiodaaula {
+    public static void main(String[] args) {
+        int valordecompra = 100;
+        boolean ativo = true;
+        System.out.println(ativo && valordecompra >= 1000 ? "Compra realizada com sucesso" : "Compra não realizada");
+}
