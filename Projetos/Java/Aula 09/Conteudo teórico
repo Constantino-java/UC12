@@ -1,0 +1,66 @@
+ /*O Que São Estruturas Condicionais
+Estruturas condicionais permitem que um programa escolha qual caminho deverá seguir.
+A decisão é baseada no resultado de uma condição.
+Exemplo:
+idade >= 18
+O resultado será:
+true
+ou
+false
+Dependendo desse resultado o programa executará um bloco específico.*/
+
+/*Comparação entre if e switch
+Situação - Estrutura Recomendada
+Duas decisões - if / else
+Múltiplas condições diferentes - if / else if
+Menu com opções fixas - switch
+Comparações complexas - if
+Comparações lógicas - if*/
+
+
+//Exemplo 01 – Aprovação de Cadastro//
+
+public class Cadastro {
+ public static void main(String[] args) {
+ int idade = 19;
+ if (idade >= 18) {
+ System.out.println("Cadastro aprovado");
+ }
+ }
+}
+
+
+//Exemplo 02 – Controle de Estoque//
+
+public class Estoque {
+ public static void main(String[] args) {
+ int estoque = 0;
+ if (estoque > 0) {
+ System.out.println("Produto disponível");
+ }
+ else {
+ System.out.println("Produto indisponível");
+ }
+ }
+}
+
+
+//Exemplo 03 – Menu Simplificado//
+
+public class Menu {
+ public static void main(String[] args) {
+ int opcao = 1;
+ switch (opcao) {
+ case 1:
+ System.out.println("Novo Pedido");
+ break;
+ case 2:
+ System.out.println("Consultar Pedido");
+ break;
+ default:
+ System.out.println("Opção Inválida");
+ }
+ }
+}
+
+
