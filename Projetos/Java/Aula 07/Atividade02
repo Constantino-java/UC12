@@ -1,0 +1,8 @@
+public class Atividade02 {
+    public static void main(String[] args) {
+    String nomeProduto = "Notebook";
+    int preço = 3500;
+    int quantidadeEstoque = 10;
+    boolean ativo = true;
+    }
+}
