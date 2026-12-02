@@ -1,0 +1,24 @@
+public class DesafiodaAula {
+
+    public static void main(String[] args) {
+
+        int totalnotebooks = 50;
+        int tamanholote = 10;
+        int totalprocessados = 0;
+
+        for(int i = 1; i <= totalnotebooks; i++) {
+
+            String etiqueta = "Notebook- " + String.format("%03d", i);
+            System.out.println(etiqueta);
+
+            totalprocessados++;
+
+            if(i % tamanholote == 0) {
+                int numerolote = i / tamanholote;
+                System.out.println("LOTE " + numerolote + " FINALIZADO");
+            }
+        }
+        System.out.println("Total de processados: " + totalprocessados + " EQUIPAMENTOS");
+        System.out.println("PROCESSAMENTO CONCLUÍDO COM SUCESSO");
+    }
+}

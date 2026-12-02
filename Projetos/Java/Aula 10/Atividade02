@@ -1,0 +1,16 @@
+public class Atividade02 {
+
+    public static void main(String[] args) {
+
+        int totalmonitores = 25;
+        int tamanholote = 5;
+
+        for(int i = 1; i <= totalmonitores; i++) {
+            System.out.println("Monitor " + i);
+
+            if(i % tamanholote == 0) {
+                System.out.println("LOTE CONCLUIDO");
+            }
+        }
+    }
+}

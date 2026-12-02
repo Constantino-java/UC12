@@ -1,0 +1,8 @@
+public class Atividade01 {
+    public static void main(String[] args) {
+        // Forma adequada
+        for (int Prateleira = 1; Prateleira <= 15; Prateleira++) {
+            System.out.println("Prateleira " + Prateleira);
+        }
+    }
+}
