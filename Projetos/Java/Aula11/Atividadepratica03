@@ -1,0 +1,13 @@
+public class Atividadepratica03 {
+    public static void main(String[] args) {
+        double [] pedidos = { 450, 1200, 850, 2000, 650, 1500};
+        double valorminimo = 1000.0;
+        System.out.println("Pedidos elegíveis para frete gratuito:");
+        for (int i = 0; i < pedidos.length; i++) {
+            double valorpedido = pedidos[i];
+            if (valorpedido >= valorminimo) {
+                System.out.printf("Pedido %d (indice %d) - Valor: R$%.2f%n", (i + 1), i, valorpedido);
+            }
+        }
+    }
+}
