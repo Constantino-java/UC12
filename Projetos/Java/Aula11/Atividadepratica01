@@ -1,0 +1,18 @@
+public class Atividadepratica01 {
+    public static void main(String[] args) {
+        String[] produtos = {
+            "Mouse",
+            "Teclado",
+            "Headset RGB",
+            "Webcam HD",
+            "Monitor gamer"
+        };
+        int totalProdutos = produtos.length;
+        System.out.println("=== Catalogo inicial ===");
+        for (int i = 0; i < totalProdutos; i++) {
+            System.out.println((i + 1) + " - " + produtos[i]);
+        };
+        System.out.println("==================");
+        System.out.println("total cadastrado: " + totalProdutos + " produtos");
+    }
+}
