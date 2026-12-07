@@ -1,0 +1,23 @@
+public class BibliotecaTechStore {
+
+    public static void main(String[] args) {
+        exibirBoasVindas();
+        exibirNomeEmpresa();
+        exibirVersaoSistema();
+    }
+
+    public static void exibirBoasVindas() {
+        String mensagem = "Bem-vindo(a) ao sistema de gestão da TechStore!";
+        System.out.println(mensagem);
+    }
+
+    public static void exibirNomeEmpresa() {
+        String nomeEmpresa = "TechStore";
+        System.out.println("Empresa: " + nomeEmpresa);
+    }
+
+    public static void exibirVersaoSistema() {
+        String versao = "1.0.0";
+        System.out.println("Versão do sistema: " + versao);
+    }
+}
