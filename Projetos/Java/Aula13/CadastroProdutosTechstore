@@ -1,0 +1,19 @@
+import java.util.arraylist;
+import java.util.Scanner;
+public class CadastroProdutosTechstore {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> produtos = new ArrayList<>();
+        System.out.println("=== CADASTRO DE PRODUTOS TECH STORE ===");
+        for (int i = 0; i < 5; i++) {
+            System.out.print("Digite o nome do " + (i + 1) + " produto: ");
+            String produto = scanner.nextLine();
+            produtos.add(produto);
+        }
+        System.out.println("\n=== PRODUTOS CADASTRADOS ===");
+        for (int i = 0; i < produtos.size(); i++) {
+            System.out.println((i + 1) + ". " + produtos.get(i));
+        }
+        scanner.close();
+    }
+}    

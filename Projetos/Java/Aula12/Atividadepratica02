@@ -1,0 +1,19 @@
+public class Atividadepratica02 {
+
+    public static void main(String[] args) {
+        String[] produtos = {"Mouse", "Teclado", "Monitor", "Headset", "Webcam"};
+        int[] estoques = {15, 0, 8, 0, 20};
+
+        analisarProdutos(produtos, estoques);
+    }
+
+    public static void analisarProdutos(String[] produtos, int[] estoques) {
+        System.out.println("Produtos disponíveis para a campanha promocional:");
+
+        for (int i = 0; i < produtos.length; i++) {
+            if (estoques[i] > 0) {
+                System.out.println("- " + produtos[i] + ": " + estoques[i] + " unidades");
+            }
+        }
+    }
+}

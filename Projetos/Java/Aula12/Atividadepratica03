@@ -1,0 +1,27 @@
+public class Atividadepratica03 {
+
+    public static void main(String[] args) {
+        char[][] deposito = {
+            {'O', 'L', 'O'},
+            {'L', 'L', 'O'},
+            {'O', 'O', 'L'}
+        };
+
+        exibirDeposito(deposito);
+    }
+
+    public static void exibirDeposito(char[][] deposito) {
+        System.out.println("=== MAPA DE OCUPAÇÃO DO DEPÓSITO ===");
+        System.out.println("Legenda: [L] Livre | [O] Ocupado\n");
+
+        for (int corredor = 0; corredor < deposito.length; corredor++) {
+            System.out.print("Corredor " + (corredor + 1) + ": ");
+
+            for (int posicao = 0; posicao < deposito[corredor].length; posicao++) {
+                System.out.print("[" + deposito[corredor][posicao] + "] ");
+            }
+
+            System.out.println();
+        }
+    }
+}

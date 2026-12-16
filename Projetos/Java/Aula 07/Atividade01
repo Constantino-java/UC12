@@ -1,4 +1,4 @@
-public class Aula07 {
+public class Atividade01 {
     public static void main(String[] args) {
     String nome = "Rafael Constantino";
     String cidade = "Porto Alegre";
