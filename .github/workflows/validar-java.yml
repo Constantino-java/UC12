@@ -22,6 +22,24 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Compilar exercícios da Aula 8
+        working-directory: Projetos/Java/Aula 08
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Atividade.java Atividadepratica02.java Atividadepratica03.java Desafiodaaula.java
+
+      - name: Compilar exercícios da Aula 9
+        working-directory: Projetos/Java/Aula 09
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
+
+      - name: Compilar exercícios da Aula 10
+        working-directory: Projetos/Java/Aula 10
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java
+
       - name: Compilar exercícios da Aula 11
         working-directory: Projetos/Java/Aula11
         run: |
