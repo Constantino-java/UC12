@@ -34,6 +34,12 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java
 
+      - name: Compilar modelagem de classes da Aula 15
+        working-directory: Projetos/Java/Aula15
+        run: |
+          mkdir -p build-modelagem
+          javac -encoding UTF-8 -d build-modelagem ModelagemDeClasseCliente.java ModelagemDeClasseProduto.java ModelagaemDeClassePedido.java
+
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
