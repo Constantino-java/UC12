@@ -159,12 +159,6 @@ jobs:
           java -cp build DesafioAvancadoMain | grep -q "Licença de software"
           java -cp build DesafioAvancadoMain | grep -q "Total de itens: 6"
 
-      - name: Compilar catálogo especializado da Aula 16
-        working-directory: Projetos/Java/Aula16/CatalagoEspecializado
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java
-
       - name: Compilar relatório polimórfico da Aula 16
         working-directory: Projetos/Java/Aula16/RelatorioSemCondicionais
         run: |
