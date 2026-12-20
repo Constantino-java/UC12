@@ -67,7 +67,7 @@ jobs:
           java -cp build Atividade02
           java -cp build Atividade03
           java -cp build DesafioDaAula | grep -q "Cliente Prata"
-          grep -Fq 'case 2 -> System.out.println("Consultar Pedido");' MenuSwitch.java
+          java -cp build MenuSwitch | grep -q "Consultar Pedido"
 
       - name: Compilar exercícios da Aula 10
         working-directory: Projetos/Java/Aula10
