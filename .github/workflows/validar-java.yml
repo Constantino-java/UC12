@@ -86,7 +86,8 @@ jobs:
         working-directory: Projetos/Java/Aula15/DesafioAvançadoo
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java
+          javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java PedidoTestes.java
+          java -cp build PedidoTestes
 
       - name: Compilar modelagem de classes da Aula 15
         working-directory: Projetos/Java/Aula15/Modelagem
