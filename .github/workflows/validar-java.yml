@@ -88,12 +88,19 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java
+          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL ANALISADOS: 6"
+          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL SEM ESTOQUE: 1"
+          java -cp build DesafioIntermediario | grep -q "Total de produtos aprovados: 3"
 
       - name: Compilar exercícios da Aula 12
         working-directory: Projetos/Java/Aula12
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build BibliotecaTechStore.java Atividadepratica02.java Atividadepratica03.java MapaOcupacaoCentroDistribuicao.java PainelGerencialDeposito.java
+          java -cp build MapaOcupacaoCentroDistribuicao | grep -q "Corredor 4:"
+          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES LIVRES: 6"
+          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES OCUPADAS: 10"
+          java -cp build PainelGerencialDeposito | grep -q "OCUPAÇÃO: 62.5%"
 
       - name: Compilar exercícios da Aula 13
         working-directory: Projetos/Java/Aula13
@@ -142,6 +149,10 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java LicencaSoftware.java DesafioIntermediarioMain.java DesafioAvancadoMain.java
+          java -cp build DesafioIntermediarioMain | grep -q "Total de itens: 4"
+          java -cp build DesafioIntermediarioMain | grep -q "Serviço de instalação"
+          java -cp build DesafioAvancadoMain | grep -q "Licença de software"
+          java -cp build DesafioAvancadoMain | grep -q "Total de itens: 6"
 
       - name: Compilar catálogo especializado da Aula 16
         working-directory: Projetos/Java/Aula16/CatalagoEspecializado
