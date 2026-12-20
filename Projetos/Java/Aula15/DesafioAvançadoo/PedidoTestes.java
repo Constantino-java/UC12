@@ -23,7 +23,6 @@ public class PedidoTestes {
 
         // Um segundo objeto com o mesmo código não pode fornecer um estoque
         // artificialmente maior para a linha já existente no pedido.
-        Produto produtoDuplicado = new Produto(3, "Mouse alternativo", 1.0, 100, "Teste");
         Produto produtoLimitado = new Produto(4, "Teclado", 25.0, 10, "Periféricos");
         Pedido pedidoComCodigoRepetido = new Pedido(2, cliente);
         pedidoComCodigoRepetido.adicionarItem(produtoLimitado, 2);
