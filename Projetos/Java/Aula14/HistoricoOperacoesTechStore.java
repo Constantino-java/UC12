@@ -46,7 +46,7 @@ public class HistoricoOperacoesTechStore {
         if (historico == null || scanner == null) throw new IllegalArgumentException("Histórico e scanner não podem ser nulos.");
         if (tipo == null || tipo.trim().isEmpty()) throw new IllegalArgumentException("Tipo de operação não pode ficar em branco.");
         System.out.print(promptDetalhe + " (opcional, Enter para pular): ");
-        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; operação não registrada."); return; }
+        if (!scanner.hasNextLine()) { System.out.println("\nEntrada encerrada; operação não registrada."); return; }
         String detalhe = scanner.nextLine().trim();
         String registro = detalhe.isEmpty() ? tipo.trim() : tipo.trim() + " - " + detalhe;
         historico.push(registro);
