@@ -3,7 +3,8 @@ public class Desafiodaaula {
         String nome = "Pessoa Exemplo";
         String cpf = "000.000.000-00";
         int idade = 0;
-        double limiteCredito = 5000.00;
+        final double LIMITE_CREDITO_PADRAO = 5000.00;
+        double limiteCredito = LIMITE_CREDITO_PADRAO;
         boolean clienteAtivo = true;
 
         System.out.println("=== CADASTRO FICTÍCIO DE CLIENTE ===");
