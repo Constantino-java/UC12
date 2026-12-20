@@ -59,7 +59,7 @@ jobs:
           java -cp build Atividade01
           java -cp build Atividade02
           java -cp build Atividade03
-          java -cp build DesafioDaAula | grep -q "Cliente Ouro"
+          java -cp build DesafioDaAula | grep -q "Cliente Prata"
           java -cp build MenuSwitch | grep -q "Consultar Pedido"
 
       - name: Compilar exercícios da Aula 10
