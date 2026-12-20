@@ -1,0 +1,1 @@
+/*O programa valida individualmente os dois tipos por referências de ItemCatalogo (13.1) e reúne itens mistos em um ArrayList<ItemCatalogo>. A lógica do relatório fica no método gerarRelatorio, deixando main apenas para coordenar a execução.*/

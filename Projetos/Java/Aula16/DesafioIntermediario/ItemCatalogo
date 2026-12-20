@@ -1,0 +1,29 @@
+import java.util.Locale;
+
+public class ItemCatalogo {
+    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
+
+    private String descricao;
+    private double preco;
+
+    public ItemCatalogo(String descricao, double preco) {
+        this.descricao = descricao;
+        this.preco = preco;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    protected String formatarPreco() {
+        return String.format(LOCALE_BR, "R$ %,.2f", preco);
+    }
+
+    public String apresentar() {
+        return descricao + " - " + formatarPreco();
+    }
+}

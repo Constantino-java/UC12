@@ -1,0 +1,7 @@
+//Na TechStore, tanto produtos físicos quanto serviços de instalação compartilham descricao e preco, além da necessidade de exibir suas informações no catálogo. A superclasse ItemCatalogo centraliza esses dados comuns, enquanto duas subclasses aplicam especialização legítima ("é um tipo de"):
+
+   //ProdutoFisico extends ItemCatalogo: representa mercadorias tangíveis e adiciona estoque (quantidade em unidades).
+   
+   //ServicoInstalacao extends ItemCatalogo: representa serviços técnicos sem estoque físico, adicionando duracaoMinutos e modalidade.//
+   
+   //Comportamento sobrescrito: apresentar() é redefinido com @Override nas duas subclasses, reutilizando super.apresentar() para manter a formatação base de descrição e preço e acrescentar apenas os dados específicos de cada tipo //
