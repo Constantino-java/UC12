@@ -1,0 +1,47 @@
+public class PedidoTestes {
+    public static void main(String[] args) {
+        Cliente cliente = new Cliente("Cliente Teste", "teste@example.com", "(51) 99999-0000", "000.000.000-00");
+        Produto comum = new Produto(1, "Mouse", 50.0, 10, "Periféricos");
+        Pedido pedido = new Pedido(1, cliente);
+
+        pedido.adicionarItem(comum, 2);
+        verificar(pedido.getValorTotal() == 100.0, "Total inicial deve ser 100.");
+        verificar(pedido.getItens().get(0).getQuantidade() == 2, "Quantidade inicial deve ser 2.");
+
+        esperarExcecao(() -> pedido.adicionarItem(comum, 9), IllegalArgumentException.class);
+        verificar(pedido.getValorTotal() == 100.0, "Tentativa acima do estoque não pode alterar o total.");
+        verificar(pedido.getItens().get(0).getQuantidade() == 2, "Tentativa inválida não pode alterar a quantidade.");
+
+        Produto extremo = new Produto(2, "Produto extremo", Double.MAX_VALUE, 2, "Teste");
+        esperarExcecao(() -> pedido.adicionarItem(extremo, 2), IllegalStateException.class);
+        verificar(pedido.getItens().size() == 1, "Falha por overflow não pode adicionar item.");
+        verificar(pedido.getValorTotal() == 100.0, "Falha por overflow não pode alterar o total.");
+
+        pedido.adicionarItem(comum, 1);
+        verificar(pedido.getItens().get(0).getQuantidade() == 3, "Adição válida deve acumular quantidade.");
+        verificar(pedido.getValorTotal() == 150.0, "Total deve ser recalculado após adição válida.");
+
+        pedido.finalizar();
+        verificar(pedido.getStatus() == Pedido.StatusPedido.FINALIZADO, "Pedido deve ser finalizado.");
+        verificar(comum.getEstoque() == 7, "Finalização deve baixar estoque.");
+        pedido.cancelar();
+        verificar(comum.getEstoque() == 10, "Cancelamento deve estornar estoque.");
+        verificar(pedido.getStatus() == Pedido.StatusPedido.CANCELADO, "Status deve ser cancelado.");
+
+        System.out.println("Todos os testes do pedido passaram.");
+    }
+
+    private static void verificar(boolean condicao, String mensagem) {
+        if (!condicao) throw new AssertionError(mensagem);
+    }
+
+    private static void esperarExcecao(Runnable acao, Class<? extends RuntimeException> tipo) {
+        try {
+            acao.run();
+        } catch (RuntimeException e) {
+            if (tipo.isInstance(e)) return;
+            throw new AssertionError("Exceção inesperada: " + e.getClass().getSimpleName(), e);
+        }
+        throw new AssertionError("Era esperada a exceção " + tipo.getSimpleName() + ".");
+    }
+}
