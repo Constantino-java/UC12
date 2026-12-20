@@ -9,6 +9,10 @@ public class Filadeatendimentotechstore {
             int opcao;
             do {
                 exibirMenu();
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nEntrada encerrada. Fila finalizada.");
+                    break;
+                }
                 try { opcao = Integer.parseInt(scanner.nextLine().trim()); }
                 catch (NumberFormatException e) { opcao = -1; System.out.println("Entrada inválida. Digite apenas números."); continue; }
                 switch (opcao) {
