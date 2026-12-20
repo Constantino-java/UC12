@@ -78,7 +78,7 @@ Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiv
             └── src/
 ```
 
-Cada aula possui arquivos-fonte e, quando aplicável, um README local com orientações específicas. Os nomes de algumas pastas foram mantidos como estão no projeto; respeite maiúsculas, minúsculas, espaços e acentos ao executar comandos.
+Cada aula possui arquivos-fonte e, quando aplicável, um README local com orientações específicas. As pastas principais seguem o padrão `Aula05` a `Aula19`, sem diretórios alternativos com espaços no número da aula. Algumas subpastas mantêm nomes históricos para não quebrar referências do workflow; respeite maiúsculas, minúsculas e acentos ao executar comandos.
 
 ## Conteúdo por aula
 
