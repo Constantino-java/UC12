@@ -36,6 +36,18 @@ public class ProdutoIntegracaoTestes {
         verificarExcecao(() -> extremo.vender(2), IllegalStateException.class);
         verificar(extremo.getEstoque() == 2, "Falha no total não pode alterar estoque.");
 
+        // Cenário 7: DAO rejeita nulo e expõe listagem independente da coleção interna.
+        verificarExcecao(() -> dao.salvar(null), IllegalArgumentException.class);
+        verificar(dao.listarTodos().size() == 1, "Listagem deve conter o produto cadastrado.");
+        dao.listarTodos().clear();
+        verificar(dao.listarTodos().size() == 1, "Alterar a lista retornada não pode apagar o cadastro.");
+
+        // Cenário 8: construtor rejeita campos inválidos.
+        verificarExcecao(() -> new Produto(0, "Inválido", 10.0, 1), IllegalArgumentException.class);
+        verificarExcecao(() -> new Produto(203, " ", 10.0, 1), IllegalArgumentException.class);
+        verificarExcecao(() -> new Produto(204, "Preço inválido", Double.NaN, 1), IllegalArgumentException.class);
+        verificarExcecao(() -> new Produto(205, "Estoque inválido", 10.0, -1), IllegalArgumentException.class);
+
         System.out.println("Todos os testes de integração MVC/DAO passaram.");
     }
 
