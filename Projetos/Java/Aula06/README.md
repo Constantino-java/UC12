@@ -1,36 +1,54 @@
-# Aula 06 — fundamentos de Java
+# Aula 06 — Fundamentos da plataforma Java
 
-## Ambiente Java
+## Atividade prática 01 — arquitetura Java
 
-- **JVM (Java Virtual Machine):** executa o bytecode Java.
-- **JRE (Java Runtime Environment):** reúne a JVM e as bibliotecas necessárias para executar aplicações.
-- **JDK (Java Development Kit):** inclui ferramentas de desenvolvimento, como o compilador, além do ambiente de execução.
+1. **JVM:** executa o bytecode dos programas Java.
+2. **JRE:** fornece a JVM e as bibliotecas necessárias para executar aplicações.
+3. **JDK:** reúne ferramentas de desenvolvimento, incluindo o compilador `javac`, além dos recursos de execução.
 
-## Atividade prática 02 — primeira aplicação
+## Atividade prática 02 — primeiro programa
+
+Salve como `Main.java`:
 
 ```java
-public class Aula06 {
+public class Main {
     public static void main(String[] args) {
-        System.out.println("Olá, UC12!");
+        System.out.println("Olá UC12");
     }
 }
 ```
 
-## Atividade prática 04 — componentes do código
+Execute pelo botão Run do VS Code.
 
-- Classe: `Aula06`
-- Método principal: `public static void main(String[] args)`
-- Instrução de saída: `System.out.println("Olá, UC12!");`
+## Atividade prática 03 — compilação manual
 
-## Atividade prática 05 — dados de perfil
+No terminal, dentro da pasta que contém `Main.java`:
+
+```bash
+javac Main.java
+java Main
+```
+
+A compilação cria `Main.class`, que contém bytecode. O comando `java Main` inicia a execução pela JVM. Não inclua a extensão `.class` no comando de execução.
+
+## Atividade prática 04 — estrutura do programa
+
+No exemplo acima:
+- Classe: `Main`.
+- Método de entrada: `public static void main(String[] args)`.
+- Instrução de saída: `System.out.println("Olá UC12");`.
+
+## Atividade prática 05 — personalização
+
+O programa deve exibir nome, cidade, curso e turma. Utilize dados fictícios ou substitua os exemplos pelos dados que deseja apresentar.
 
 ```java
-public class Aula06 {
+public class Main {
     public static void main(String[] args) {
         System.out.println("Nome: Pessoa Exemplo");
-        System.out.println("Cidade: Porto Alegre");
-        System.out.println("Curso: Técnico em Informática");
-        System.out.println("Turma: Exemplo");
+        System.out.println("Cidade: Cidade Exemplo");
+        System.out.println("Curso: Técnico em Desenvolvimento de Sistemas");
+        System.out.println("Turma: Turma Exemplo");
     }
 }
 ```
@@ -38,14 +56,16 @@ public class Aula06 {
 ## Desafio — perfil do desenvolvedor
 
 ```java
-public class Aula06 {
+public class Main {
     public static void main(String[] args) {
+        System.out.println("PERFIL DO DESENVOLVEDOR");
         System.out.println("Nome: Pessoa Exemplo");
-        System.out.println("Cidade: Porto Alegre");
-        System.out.println("Curso: Técnico em Informática");
-        System.out.println("Objetivo: desenvolver conhecimentos em programação Java.");
+        System.out.println("Cidade: Cidade Exemplo");
+        System.out.println("Curso: Técnico em Desenvolvimento de Sistemas");
+        System.out.println("Objetivo Profissional: desenvolver soluções de software.");
+        System.out.println("********************************");
     }
 }
 ```
 
-> Cada atividade é um exemplo independente. Salve e execute apenas uma classe `Aula06` por vez, pois não é possível manter várias classes públicas com o mesmo nome no mesmo pacote.
+Cada exemplo é independente. Salve um por vez como `Main.java` e compile separadamente, pois todos utilizam o mesmo nome de classe pública.
