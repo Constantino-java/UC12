@@ -1,0 +1,113 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class DesafioAvancadoTechStore {
+    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
+
+    public static void main(String[] args) {
+        // 1. Catálogo de Produtos
+        Produto mouse = new Produto(101, "Mouse Gamer", 199.90, 10, "Periféricos");
+        Produto teclado = new Produto(102, "Teclado Mecânico", 349.90, 5, "Periféricos");
+        Produto monitor = new Produto(103, "Monitor 24\"", 899.00, 3, "Monitores");
+
+        // 2. Clientes
+        Cliente joao = new Cliente(
+            "João Silva",
+            "joao.silva@email.com",
+            "(11) 99999-0000",
+            "123.456.789-00"
+        );
+        Cliente maria = new Cliente(
+            "Maria Oliveira",
+            "maria.oliveira@email.com",
+            "(11) 98888-2222",
+            "111.222.333-44"
+        );
+
+        List<Pedido> pedidos = new ArrayList<>();
+
+        // 3. Pedido #1001 (João) - soma item repetido e finaliza
+        System.out.println("=== PEDIDO #1001 ===");
+        Pedido pedido1 = new Pedido(1001, joao);
+        pedido1.adicionarItem(mouse, 2);
+        pedido1.adicionarItem(teclado, 1);
+        pedido1.adicionarItem(mouse, 1);
+        pedido1.finalizar();
+        pedidos.add(pedido1);
+        pedido1.exibirDados();
+
+        // 4. Alteração de preço após finalização (não afeta o Pedido #1001)
+        System.out.println("\n=== ALTERAÇÃO DE PREÇO NO CATÁLOGO ===");
+        mouse.alterarPreco(229.90);
+        System.out.println("Novo preço do Mouse Gamer: " + formatarMoeda(mouse.getPreco()));
+        System.out.println("Total preservado no Pedido #1001: " + formatarMoeda(pedido1.getValorTotal()));
+
+        // 5. Pedido #1002 (João - segundo pedido do mesmo cliente, relação 1:N)
+        System.out.println("\n=== PEDIDO #1002 ===");
+        Pedido pedido2 = new Pedido(1002, joao);
+        pedido2.adicionarItem(monitor, 1);
+        pedido2.adicionarItem(mouse, 1);
+        pedido2.finalizar();
+        pedidos.add(pedido2);
+        pedido2.exibirDados();
+
+        // 6. Pedido #1003 (Maria) - finaliza e cancela (estorno automático de estoque)
+        System.out.println("\n=== PEDIDO #1003 (FINALIZAÇÃO E CANCELAMENTO) ===");
+        Pedido pedido3 = new Pedido(1003, maria);
+        pedido3.adicionarItem(monitor, 2);
+        pedido3.finalizar();
+        System.out.println("Estoque do Monitor após finalizar #1003: " + monitor.getEstoque());
+        pedido3.cancelar();
+        System.out.println("Estoque do Monitor após cancelar #1003: " + monitor.getEstoque());
+        pedidos.add(pedido3);
+
+        // 7. Validações e proteção do domínio (exceções)
+        System.out.println("\n=== VALIDAÇÕES E PROTEÇÃO DO DOMÍNIO ===");
+        try {
+            pedido1.adicionarItem(mouse, 1);
+        } catch (IllegalStateException e) {
+            System.out.println("Bloqueado (alterar pedido finalizado): " + e.getMessage());
+        }
+
+        try {
+            Pedido pedidoInvalido = new Pedido(1004, maria);
+            pedidoInvalido.adicionarItem(monitor, 10);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (estoque insuficiente): " + e.getMessage());
+        }
+
+        try {
+            pedido1.getItens().clear();
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Bloqueado (alterar lista de itens externamente): lista somente leitura.");
+        }
+
+        // 8. Histórico por cliente (consulta unidirecional na camada de aplicação)
+        System.out.println("\n=== HISTÓRICO DE PEDIDOS - " + joao.getNome().toUpperCase(LOCALE_BR) + " ===");
+        double totalGastoJoao = 0.0;
+        for (Pedido p : pedidos) {
+            if (p.getCliente().getCpf().equals(joao.getCpf())) {
+                System.out.println(
+                    "Pedido #" + p.getNumero()
+                        + " | Status: " + p.getStatus()
+                        + " | Total: " + formatarMoeda(p.getValorTotal())
+                );
+                if (p.getStatus() == Pedido.StatusPedido.FINALIZADO) {
+                    totalGastoJoao += p.getValorTotal();
+                }
+            }
+        }
+        System.out.println("Total em pedidos finalizados: " + formatarMoeda(totalGastoJoao));
+
+        // 9. Estoque final
+        System.out.println("\n=== ESTOQUE FINAL DA TECHSTORE ===");
+        System.out.println(mouse);
+        System.out.println(teclado);
+        System.out.println(monitor);
+    }
+
+    private static String formatarMoeda(double valor) {
+        return String.format(LOCALE_BR, "R$ %,.2f", valor);
+    }
+}
