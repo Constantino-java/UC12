@@ -72,9 +72,9 @@ jobs:
           java -cp build Atividade03 | grep -q "PEDIDO 20 APROVADO"
           java -cp build ExemplosRepeticao | grep -q "DO-WHILE:"
           resultado="$(java -cp build DesafiodaAula)"
-          test "$(printf '%s\\n' "$resultado" | grep -c '^NOTEBOOK-')" -eq 50
-          test "$(printf '%s\\n' "$resultado" | grep -c '^LOTE .* FINALIZADO$')" -eq 5
-          printf '%s\\n' "$resultado" | grep -q "TOTAL PROCESSADO: 50 EQUIPAMENTOS"
+          test "$(printf '%s\n' "$resultado" | grep -c '^NOTEBOOK-')" -eq 50
+          test "$(printf '%s\n' "$resultado" | grep -c '^LOTE .* FINALIZADO$')" -eq 5
+          printf '%s\n' "$resultado" | grep -q "TOTAL PROCESSADO: 50 EQUIPAMENTOS"
 
       - name: Compilar exercícios da Aula 11
         working-directory: Projetos/Java/Aula11
