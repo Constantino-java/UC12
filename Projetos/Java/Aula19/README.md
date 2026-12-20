@@ -8,18 +8,21 @@ Aplicação Java de terminal organizada em Model, View e Controller, com DAO em 
 src/techstore/
 ├── Main.java
 ├── controller/ProdutoController.java
+├── controller/ClienteController.java
 ├── dao/ProdutoDAO.java
 ├── dao/ProdutoEmMemoriaDAO.java
 ├── model/Produto.java
+├── model/Cliente.java
 ├── util/FormatadorUtil.java
-└── view/ProdutoView.java
+├── view/ProdutoView.java
+└── view/ClienteView.java
 ```
 
 ## Responsabilidades
 
-- **Model — Produto:** encapsula dados e protege a regra de venda e estoque.
-- **View — ProdutoView:** recebe entradas e apresenta mensagens; não altera diretamente o domínio.
-- **Controller — ProdutoController:** coordena consulta e venda, sem duplicar a regra de estoque.
+- **Model — Produto e Cliente:** encapsulam dados; Produto protege a regra de venda e estoque.
+- **View — ProdutoView e ClienteView:** recebem/apresentam informações; não alteram diretamente o domínio.
+- **Controller — ProdutoController:** coordena consulta e venda, sem duplicar a regra de estoque. **ClienteController** demonstra coordenação de consulta de cliente.
 - **DAO — ProdutoDAO:** define operações de acesso aos produtos. **ProdutoEmMemoriaDAO** usa uma coleção local; não afirma persistir em banco de dados.
 - **Util — FormatadorUtil:** contém apenas formatação monetária reutilizável.
 - **Main:** compõe os objetos e inicia a aplicação.
