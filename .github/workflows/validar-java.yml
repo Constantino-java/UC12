@@ -58,6 +58,18 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
 
+      - name: Compilar desafio intermediário da Aula 17
+        working-directory: Projetos/Java/Aula17/DesafioIntermediarioAula17
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Comprovante.java Venda.java Servico.java DesafioIntermediarioMain.java
+
+      - name: Compilar desafio avançado da Aula 18
+        working-directory: Projetos/Java/Aula18/DesafioIntermediário
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java LicencaSoftware.java ServicoInstalacao.java DesafioAvancadoMain.java
+
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
