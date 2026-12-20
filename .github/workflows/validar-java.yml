@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "correcao/**"
+      - "revisao-completa"
   pull_request:
     branches:
       - main
