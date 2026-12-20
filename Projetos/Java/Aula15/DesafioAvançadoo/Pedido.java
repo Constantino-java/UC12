@@ -64,9 +64,26 @@ public class Pedido {
             throw new IllegalArgumentException("Estoque insuficiente para " + produto.getNome() + ". Disponível: " + produto.getEstoque() + ".");
         }
 
-        if (existente == null) itens.add(new ItemPedido(produto, quantidade));
-        else existente.adicionarQuantidade(quantidade);
-        recalcularTotal();
+        // Calcula o total candidato antes de alterar a lista: uma falha numérica
+        // não pode deixar o pedido parcialmente modificado.
+        double novoTotal = 0.0;
+        for (ItemPedido item : itens) {
+            int qtd = item == existente ? novaQuantidade : item.getQuantidade();
+            novoTotal += item.getPrecoUnitario() * qtd;
+            if (!Double.isFinite(novoTotal)) {
+                throw new IllegalStateException("O valor total do pedido excede o limite numérico.");
+            }
+        }
+        if (existente == null) {
+            novoTotal += produto.getPreco() * quantidade;
+            if (!Double.isFinite(novoTotal)) {
+                throw new IllegalStateException("O valor total do pedido excede o limite numérico.");
+            }
+            itens.add(new ItemPedido(produto, quantidade));
+        } else {
+            existente.adicionarQuantidade(quantidade);
+        }
+        valorTotal = novoTotal;
     }
 
     public boolean removerItem(int codigoProduto) {
