@@ -22,7 +22,12 @@ public class ProdutoIntegracaoTestes {
         verificarExcecao(() -> mouse.vender(4), IllegalStateException.class);
         verificar(mouse.getEstoque() == 3, "Venda recusada não pode alterar o estoque.");
 
-        // Cenário 4: código inexistente retorna Optional vazio.
+        // Cenário 4: quantidades inválidas são recusadas sem movimentar o estoque.
+        verificarExcecao(() -> mouse.vender(0), IllegalArgumentException.class);
+        verificarExcecao(() -> mouse.vender(-1), IllegalArgumentException.class);
+        verificar(mouse.getEstoque() == 3, "Quantidade inválida não pode alterar o estoque.");
+
+        // Cenário 5: código inexistente retorna Optional vazio.
         verificar(!dao.buscarPorCodigo(999).isPresent(), "Código inexistente deve retornar vazio.");
 
         // Cenário 5: código duplicado não pode sobrescrever o cadastro.
@@ -42,11 +47,14 @@ public class ProdutoIntegracaoTestes {
         dao.listarTodos().clear();
         verificar(dao.listarTodos().size() == 1, "Alterar a lista retornada não pode apagar o cadastro.");
 
-        // Cenário 8: construtor rejeita campos inválidos.
+        // Cenário 9: construtor rejeita campos inválidos, inclusive preço não finito ou não positivo.
         verificarExcecao(() -> new Produto(0, "Inválido", 10.0, 1), IllegalArgumentException.class);
         verificarExcecao(() -> new Produto(203, " ", 10.0, 1), IllegalArgumentException.class);
         verificarExcecao(() -> new Produto(204, "Preço inválido", Double.NaN, 1), IllegalArgumentException.class);
+        verificarExcecao(() -> new Produto(206, "Preço infinito", Double.POSITIVE_INFINITY, 1), IllegalArgumentException.class);
+        verificarExcecao(() -> new Produto(207, "Preço zero", 0.0, 1), IllegalArgumentException.class);
         verificarExcecao(() -> new Produto(205, "Estoque inválido", 10.0, -1), IllegalArgumentException.class);
+        verificar("Mouse", new Produto(208, "  Mouse  ", 10.0, 1).getNome());
 
         System.out.println("Todos os testes de integração MVC/DAO passaram.");
     }
