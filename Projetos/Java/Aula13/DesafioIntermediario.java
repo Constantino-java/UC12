@@ -56,7 +56,7 @@ public class DesafioIntermediario {
         double menor = Double.POSITIVE_INFINITY;
         double soma = 0;
         for (int i = 0; i < precos.size(); i++) {
-            double preco = precos.get(i);
+            Double preco = precos.get(i);
             if (preco == null || !Double.isFinite(preco) || preco < 0) throw new IllegalArgumentException("Preço inválido.");
             maior = Math.max(maior, preco);
             menor = Math.min(menor, preco);
