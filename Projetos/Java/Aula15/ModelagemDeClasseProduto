@@ -1,0 +1,117 @@
+import java.util.Locale;
+
+public class Produto {
+    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
+
+    private String nome;
+    private double preco;
+    private int estoque;
+    private String categoria;
+
+    public Produto(String nome, double preco, int estoque, String categoria) {
+        this.nome = (nome != null && !nome.trim().isEmpty()) ? nome.trim() : "Sem nome";
+        this.preco = (preco >= 0) ? preco : 0.0;
+        this.estoque = (estoque >= 0) ? estoque : 0;
+        this.categoria = (categoria != null && !categoria.trim().isEmpty())
+                ? categoria.trim()
+                : "Sem categoria";
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            System.out.println("Nome inválido: o campo não pode ficar em branco.");
+            return;
+        }
+        this.nome = nome.trim();
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public void setPreco(double preco) {
+        if (preco < 0) {
+            System.out.println("Preço inválido: o valor não pode ser negativo.");
+            return;
+        }
+        this.preco = preco;
+    }
+
+    public int getEstoque() {
+        return estoque;
+    }
+
+    public void setEstoque(int estoque) {
+        if (estoque < 0) {
+            System.out.println("Estoque inválido: a quantidade não pode ser negativa.");
+            return;
+        }
+        this.estoque = estoque;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        if (categoria == null || categoria.trim().isEmpty()) {
+            System.out.println("Categoria inválida: o campo não pode ficar em branco.");
+            return;
+        }
+        this.categoria = categoria.trim();
+    }
+
+    public boolean vender(int quantidade) {
+        if (quantidade <= 0) {
+            System.out.println("Venda inválida: a quantidade deve ser maior que zero.");
+            return false;
+        }
+        if (quantidade > estoque) {
+            System.out.println(
+                "Estoque insuficiente para \"" + nome + "\". Disponível: " + estoque + "."
+            );
+            return false;
+        }
+        estoque -= quantidade;
+        System.out.println(
+            "Venda realizada: " + quantidade + "x " + nome
+                + " (estoque restante: " + estoque + ")."
+        );
+        return true;
+    }
+
+    public void reporEstoque(int quantidade) {
+        if (quantidade <= 0) {
+            System.out.println("Reposição inválida: a quantidade deve ser maior que zero.");
+            return;
+        }
+        estoque += quantidade;
+        System.out.println(
+            "Estoque reposto: +" + quantidade + "x " + nome
+                + " (estoque atual: " + estoque + ")."
+        );
+    }
+
+    public void alterarPreco(double novoPreco) {
+        if (novoPreco < 0) {
+            System.out.println("Alteração inválida: o preço não pode ser negativo.");
+            return;
+        }
+        this.preco = novoPreco;
+        System.out.println(
+            "Preço de \"" + nome + "\" atualizado para "
+                + String.format(LOCALE_BR, "R$ %.2f", preco) + "."
+        );
+    }
+
+    public void exibirDados() {
+        System.out.println("Produto: " + nome);
+        System.out.println("Categoria: " + categoria);
+        System.out.println("Preço: " + String.format(LOCALE_BR, "R$ %.2f", preco));
+        System.out.println("Estoque: " + estoque + " unidade(s)");
+    }
+}

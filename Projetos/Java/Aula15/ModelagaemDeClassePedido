@@ -1,0 +1,74 @@
+import java.util.Locale;
+
+public class Pedido {
+    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
+
+    private int numero;
+    private Cliente cliente;
+    private Produto produto;
+    private double valor;
+
+    public Pedido(int numero, Cliente cliente, Produto produto) {
+        this.numero = (numero > 0) ? numero : 1;
+        this.cliente = cliente;
+        this.produto = produto;
+        this.valor = (produto != null) ? produto.getPreco() : 0.0;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public void setNumero(int numero) {
+        if (numero <= 0) {
+            System.out.println("Número inválido: o número do pedido deve ser maior que zero.");
+            return;
+        }
+        this.numero = numero;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            System.out.println("Cliente inválido: o pedido precisa de um cliente associado.");
+            return;
+        }
+        this.cliente = cliente;
+    }
+
+    public Produto getProduto() {
+        return produto;
+    }
+
+    public void setProduto(Produto produto) {
+        if (produto == null) {
+            System.out.println("Produto inválido: o pedido precisa de um produto associado.");
+            return;
+        }
+        this.produto = produto;
+        this.valor = produto.getPreco();
+    }
+
+    public double getValor() {
+        return valor;
+    }
+
+    public void setValor(double valor) {
+        if (valor < 0) {
+            System.out.println("Valor inválido: o valor do pedido não pode ser negativo.");
+            return;
+        }
+        this.valor = valor;
+    }
+
+    public void exibirDados() {
+        System.out.println("Pedido #" + numero);
+        System.out.println("Cliente: " + (cliente != null ? cliente.getNome() : "Não informado"));
+        System.out.println("CPF: " + (cliente != null ? cliente.getCpf() : "Não informado"));
+        System.out.println("Produto: " + (produto != null ? produto.getNome() : "Não informado"));
+        System.out.println("Valor: " + String.format(LOCALE_BR, "R$ %.2f", valor));
+    }
+}
