@@ -8,6 +8,10 @@ public class HistoricoOperacoesTechStore {
             int opcao;
             do {
                 exibirMenu();
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nEntrada encerrada. Histórico finalizado.");
+                    break;
+                }
                 try { opcao = Integer.parseInt(scanner.nextLine().trim()); }
                 catch (NumberFormatException e) { opcao = -1; System.out.println("Entrada inválida. Digite apenas números."); continue; }
                 switch (opcao) {
