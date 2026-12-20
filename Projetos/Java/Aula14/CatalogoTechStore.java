@@ -8,6 +8,10 @@ public class CatalogoTechStore {
             int opcao;
             do {
                 exibirMenu();
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nEntrada encerrada. Catálogo finalizado.");
+                    break;
+                }
                 opcao = lerOpcao(scanner);
                 switch (opcao) {
                     case 1: cadastrarProduto(produtos, scanner); break;
