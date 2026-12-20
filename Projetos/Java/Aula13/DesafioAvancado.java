@@ -66,6 +66,9 @@ public class DesafioAvancado {
                 categoria = "PREMIUM"; premium++; produtosPremium.add(produto.nome);
             }
             soma += produto.preco;
+            if (!Double.isFinite(soma)) {
+                throw new IllegalArgumentException("A soma dos preços excede o limite numérico suportado.");
+            }
             System.out.println(produto.nome + " | " + moeda(produto.preco)
                 + " | Estoque: " + produto.estoque + " | " + categoria);
         }
