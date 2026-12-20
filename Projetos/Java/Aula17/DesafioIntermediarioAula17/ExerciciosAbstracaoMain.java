@@ -28,7 +28,7 @@ public class ExerciciosAbstracaoMain {
     private static void testar(String caso, Runnable operacao) {
         try {
             operacao.run();
-            System.out.println("FALHA: a entrada deveria ter sido rejeitada (" + caso + ").");
+            throw new AssertionError("Falha no teste: a entrada deveria ter sido rejeitada (" + caso + ").");
         } catch (IllegalArgumentException e) {
             System.out.println("OK - " + caso + ": " + e.getMessage());
         }
