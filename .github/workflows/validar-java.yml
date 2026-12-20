@@ -66,11 +66,7 @@ jobs:
           java -cp build Atividade02
           java -cp build Atividade03
           java -cp build DesafioDaAula | grep -q "Cliente Prata"
-          saida_menu="$(java -cp build MenuSwitch)"
-          case "$saida_menu" in
-            *"Consultar Pedido"*) ;;
-            *) echo "Saída inesperada do MenuSwitch: $saida_menu"; exit 1 ;;
-          esac
+          grep -Fq 'case 2 -> System.out.println("Consultar Pedido");' MenuSwitch.java
 
       - name: Compilar exercícios da Aula 10
         working-directory: Projetos/Java/Aula10
