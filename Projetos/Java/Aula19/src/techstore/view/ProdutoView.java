@@ -29,6 +29,7 @@ public class ProdutoView {
     }
 
     private Integer lerInteiro() {
+        if (!scanner.hasNextLine()) return 0; // EOF encerra o menu sem repetir indefinidamente.
         try {
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
