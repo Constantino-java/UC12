@@ -41,7 +41,7 @@ public class CatalogoTechStore {
     public static void cadastrarProduto(TreeSet<String> produtos, Scanner scanner) {
         if (produtos == null || scanner == null) throw new IllegalArgumentException("Catálogo e scanner não podem ser nulos.");
         System.out.print("Nome do produto: ");
-        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; cadastro cancelado."); return; }
+        if (!scanner.hasNextLine()) { System.out.println("\nEntrada encerrada; cadastro cancelado."); return; }
         String produto = scanner.nextLine().trim();
         if (produto.isEmpty()) { System.out.println("Cadastro cancelado: o nome não pode ficar em branco."); return; }
         if (produtos.add(produto)) System.out.println("Produto \"" + produto + "\" cadastrado com sucesso.");
@@ -61,7 +61,7 @@ public class CatalogoTechStore {
         if (produtos == null || scanner == null) throw new IllegalArgumentException("Catálogo e scanner não podem ser nulos.");
         if (produtos.isEmpty()) { System.out.println("Não há produtos cadastrados para remover."); return; }
         System.out.print("Nome do produto a remover: ");
-        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; remoção cancelada."); return; }
+        if (!scanner.hasNextLine()) { System.out.println("\nEntrada encerrada; remoção cancelada."); return; }
         String produto = scanner.nextLine().trim();
         if (produto.isEmpty()) { System.out.println("Remoção cancelada: o nome não pode ficar em branco."); return; }
         if (produtos.remove(produto)) System.out.println("Produto \"" + produto + "\" removido do catálogo.");
