@@ -173,6 +173,7 @@ jobs:
           javac -encoding UTF-8 -d build *.java
           java -cp build DesafioIntermediarioMain
           java -cp build ExerciciosAbstracaoMain
+          java -cp build ComprovanteTestes
 
       - name: Compilar e testar refatoração da Aula 18
         working-directory: Projetos/Java/Aula18/RefatoracaoEstoque
