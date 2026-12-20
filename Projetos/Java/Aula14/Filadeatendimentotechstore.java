@@ -38,7 +38,7 @@ public class Filadeatendimentotechstore {
     public static void cadastrarCliente(Queue<String> fila, Scanner scanner) {
         if (fila == null || scanner == null) throw new IllegalArgumentException("Fila e scanner não podem ser nulos.");
         System.out.print("Nome do cliente: ");
-        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; cadastro cancelado."); return; }
+        if (!scanner.hasNextLine()) { System.out.println("\nEntrada encerrada; cadastro cancelado."); return; }
         String nome = scanner.nextLine().trim();
         if (nome.isEmpty()) { System.out.println("Cadastro cancelado: o nome não pode ficar em branco."); return; }
         fila.add(nome);
