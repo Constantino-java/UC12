@@ -2,7 +2,12 @@ import java.util.Locale;
 
 public class PainelGerencialDeposito {
     public static void main(String[] args) {
-        char[][] deposito = {{'O', 'L', 'O', 'O'}, {'L', 'O', 'O', 'L'}, {'O', 'O', 'L', 'O'}, {'L', 'O', 'L', 'O'}};
+        char[][] deposito = {
+            {'O', 'L', 'O', 'O'},
+            {'L', 'O', 'O', 'L'},
+            {'O', 'O', 'L', 'O'},
+            {'L', 'O', 'L', 'O'}
+        };
         exibirDeposito(deposito);
         exibirResumo(deposito);
     }
