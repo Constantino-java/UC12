@@ -1,21 +1,27 @@
 package techstore.view;
 
-import java.util.Locale;
+import java.util.List;
 import java.util.Scanner;
+import techstore.model.Produto;
+import techstore.util.FormatadorUtil;
 
 public class ProdutoView {
-    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
     private final Scanner scanner = new Scanner(System.in);
 
     public void exibirMenu() {
         System.out.println("\n=== MÓDULO DE ESTOQUE TECHSTORE (MVC) ===");
-        System.out.println("1 - Consultar estoque");
+        System.out.println("1 - Consultar catálogo e estoque");
         System.out.println("2 - Registrar venda");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opção: ");
     }
 
     public Integer lerOpcao() { return lerInteiro(); }
+
+    public Integer lerCodigoProduto() {
+        System.out.print("Código do produto: ");
+        return lerInteiro();
+    }
 
     public Integer lerQuantidadeVenda() {
         System.out.print("Quantidade a vender: ");
@@ -31,18 +37,24 @@ public class ProdutoView {
         }
     }
 
-    public void exibirEstoque(int codigo, String nome, double preco, int estoque) {
-        System.out.println("\n--- Consulta de Estoque ---");
-        System.out.println("Produto: [" + codigo + "] " + nome);
-        System.out.println("Preço unitário: " + formatarMoeda(preco));
-        System.out.println("Estoque disponível: " + estoque + " unidade(s)");
+    public void exibirProdutos(List<Produto> produtos) {
+        System.out.println("\n--- Catálogo e Estoque ---");
+        if (produtos == null || produtos.isEmpty()) {
+            System.out.println("Nenhum produto cadastrado.");
+            return;
+        }
+        for (Produto produto : produtos) {
+            System.out.println("[" + produto.getCodigo() + "] " + produto.getNome()
+                + " | " + FormatadorUtil.moeda(produto.getPreco())
+                + " | Estoque: " + produto.getEstoque());
+        }
     }
 
     public void exibirVendaRealizada(String nome, int quantidade, double valorTotal, int estoqueRestante) {
         System.out.println("\nVenda registrada com sucesso!");
         System.out.println("Produto: " + nome);
         System.out.println("Quantidade vendida: " + quantidade + " unidade(s)");
-        System.out.println("Valor total: " + formatarMoeda(valorTotal));
+        System.out.println("Valor total: " + FormatadorUtil.moeda(valorTotal));
         System.out.println("Estoque restante: " + estoqueRestante + " unidade(s)");
     }
 
@@ -50,8 +62,4 @@ public class ProdutoView {
     public void exibirMensagem(String mensagem) { System.out.println(mensagem); }
     public void exibirErro(String mensagem) { System.out.println("Erro: " + mensagem); }
     public void fechar() { scanner.close(); }
-
-    private String formatarMoeda(double valor) {
-        return String.format(LOCALE_BR, "R$ %,.2f", valor);
-    }
 }
