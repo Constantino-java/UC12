@@ -22,6 +22,10 @@ public class CentralOperacionalTechStore {
             int opcao = -1;
             while (opcao != 0) {
                 exibirMenu();
+                if (!scanner.hasNextLine()) {
+                    System.out.println("\nEntrada encerrada. Central finalizada.");
+                    break;
+                }
                 try {
                     opcao = Integer.parseInt(scanner.nextLine().trim());
                 } catch (NumberFormatException e) {
