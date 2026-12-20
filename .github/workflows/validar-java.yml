@@ -101,6 +101,11 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java
           java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
+          printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
+          printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
+          printf '1\nMouse\n100\n5\n' | java -cp build CatálogoComercial | grep -q "Mouse"
+          printf '2\nMouse\n100\nTeclado\n200\n' | java -cp build DesafioIntermediario | grep -q "Preço médio: R$ 150,00"
+          printf '2\nMouse\n100\n5\nMonitor\n600\n2\n' | java -cp build DesafioAvancado | grep -q "Produtos premium: 1 [Monitor]"
 
       - name: Compilar exercícios da Aula 14
         working-directory: Projetos/Java/Aula14
