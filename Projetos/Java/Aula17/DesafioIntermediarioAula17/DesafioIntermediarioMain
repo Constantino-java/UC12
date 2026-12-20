@@ -1,0 +1,67 @@
+import java.util.ArrayList;
+
+public class DesafioIntermediarioMain {
+
+    public static void main(String[] args) {
+        ArrayList<Comprovante> comprovantes = new ArrayList<>();
+
+        // Registro de quatro operações de tipos diferentes pelo mesmo contrato
+        comprovantes.add(new Venda(1001, "Ana Souza", "Mouse Gamer", 2, 199.90));
+        comprovantes.add(new Venda(1002, "Bruno Lima", "Monitor 24\"", 1, 899.00));
+        comprovantes.add(new Servico(2001, "Carla Mendes", "Instalação de SSD", 60, 120.00));
+        comprovantes.add(new Servico(2002, "Diego Alves", "Configuração de Rede Wi-Fi", 90, 180.00));
+
+        gerarRelatorio(comprovantes);
+
+        System.out.println("\n=== TESTES DE LISTA VAZIA E VALIDAÇÃO ===");
+        gerarRelatorio(new ArrayList<>());
+        executarTestesValidacao();
+    }
+
+    // Depende exclusivamente da interface Comprovante (sem if / instanceof por tipo)
+    public static void gerarRelatorio(ArrayList<Comprovante> comprovantes) {
+        System.out.println("=== CENTRAL DE COMPROVANTES TECHSTORE ===");
+        if (comprovantes == null || comprovantes.isEmpty()) {
+            System.out.println("Nenhum comprovante registrado.");
+            return;
+        }
+
+        for (int i = 0; i < comprovantes.size(); i++) {
+            Comprovante comprovante = comprovantes.get(i);
+            System.out.println((i + 1) + ". " + comprovante.gerarDescricao());
+        }
+        System.out.println("Total de comprovantes emitidos: " + comprovantes.size());
+    }
+
+    public static void executarTestesValidacao() {
+        try {
+            new Venda(0, "Ana Souza", "Mouse Gamer", 1, 199.90);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (venda inválida): " + e.getMessage());
+        }
+
+        try {
+            new Venda(1003, "Bruno Lima", "   ", 1, 50.00);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (produto em branco): " + e.getMessage());
+        }
+
+        try {
+            new Venda(1004, "Bruno Lima", "Teclado", 0, 150.00);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (quantidade inválida): " + e.getMessage());
+        }
+
+        try {
+            new Servico(2003, "Carla Mendes", "Limpeza interna", 0, 80.00);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (duração inválida): " + e.getMessage());
+        }
+
+        try {
+            new Servico(2004, "Diego Alves", "Formatação", 60, -100.00);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bloqueado (valor inválido): " + e.getMessage());
+        }
+    }
+}

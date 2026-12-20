@@ -1,0 +1,12 @@
+//Solução selecionada das aulas anteriores: o módulo aula16-avancado/ da Aula 16 (ItemCatalogo, ProdutoFisico com controle de estoque, ServicoInstalacao, LicencaSoftware e DesafioAvancadoMain), que já contém classes, ArrayList, estrutura de repetição (for) e múltiplas regras de negócio (descrição não vazia, preço > 0, estoque >= 0, duração > 0, modalidades permitidas, validade e dispositivos > 0).//
+
+
+Melhorias aplicadas e justificadas (4 melhorias):
+
+Centralização de formatarMoeda em ItemCatalogo: elimina a duplicação de LOCALE_BR e do padrão "R$ %,.2f" entre ItemCatalogo e DesafioAvancadoMain.
+
+Centralização de validarInteiroPositivo em ItemCatalogo: remove a duplicação da regra valor <= 0 entre ServicoInstalacao.validarDuracao e LicencaSoftware.validarPositivo. (ProdutoFisico.validarEstoque foi mantido separado propositalmente porque aceita estoque 0.)
+
+Constante MODALIDADES_VALIDAS e laço em ServicoInstalacao: elimina a repetição dos nomes das modalidades em três ifs e na mensagem de erro, preservando a frase em português (Laboratório, No local ou Remoto).
+
+Separação de responsabilidades em DesafioAvancadoMain: extrai calcularSomaPrecos de gerarRelatorio e executarTestesValidacao de main, deixando o fluxo principal enxuto e o cálculo reutilizável.

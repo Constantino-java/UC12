@@ -1,0 +1,50 @@
+public class ServicoInstalacao extends ItemCatalogo {
+    private static final String[] MODALIDADES_VALIDAS = {"Laboratório", "No local", "Remoto"};
+
+    private int duracaoMinutos;
+    private String modalidade;
+
+    public ServicoInstalacao(String descricao, double preco, int duracaoMinutos, String modalidade) {
+        super(descricao, preco);
+        this.duracaoMinutos = validarInteiroPositivo(duracaoMinutos, "Duração estimada");
+        this.modalidade = validarModalidade(modalidade);
+    }
+
+    private static String validarModalidade(String modalidade) {
+        String limpa = validarTexto(modalidade, "Modalidade");
+        for (String permitida : MODALIDADES_VALIDAS) {
+            if (limpa.equalsIgnoreCase(permitida)) {
+                return permitida;
+            }
+        }
+        throw new IllegalArgumentException(
+            "Modalidade inválida: \"" + limpa + "\". Use: " + listarModalidadesAceitas() + "."
+        );
+    }
+
+    private static String listarModalidadesAceitas() {
+        StringBuilder texto = new StringBuilder();
+        for (int i = 0; i < MODALIDADES_VALIDAS.length; i++) {
+            if (i > 0) {
+                texto.append(i == MODALIDADES_VALIDAS.length - 1 ? " ou " : ", ");
+            }
+            texto.append(MODALIDADES_VALIDAS[i]);
+        }
+        return texto.toString();
+    }
+
+    public int getDuracaoMinutos() {
+        return duracaoMinutos;
+    }
+
+    public String getModalidade() {
+        return modalidade;
+    }
+
+    @Override
+    public String apresentar() {
+        return super.apresentar()
+            + " | Tipo: Serviço de instalação | Duração estimada: "
+            + duracaoMinutos + " min | Modalidade: " + modalidade;
+    }
+}
