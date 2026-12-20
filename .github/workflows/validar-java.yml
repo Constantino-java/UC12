@@ -1,0 +1,35 @@
+name: Validar projetos Java
+
+on:
+  push:
+    branches:
+      - main
+      - "correcao/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compilar desafio avançado da Aula 15
+        working-directory: Projetos/Java/Aula15/DesafioAvançadoo
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java
+
+      - name: Compilar módulo MVC da Aula 19
+        working-directory: Projetos/Java/Aula19
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build src/techstore/model/Produto.java src/techstore/view/ProdutoView.java src/techstore/controller/ProdutoController.java src/techstore/Main.java
