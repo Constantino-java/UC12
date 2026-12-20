@@ -26,6 +26,8 @@ public class ModuloEstoqueTestes {
         verificarExcecao(() -> new ModuloEstoque.Produto(" ", 5));
         verificarExcecao(() -> new ModuloEstoque.Produto("Mouse", -1));
         verificarExcecao(() -> modulo.gerarRelatorio(null));
+        verificarExcecao(() -> modulo.gerarRelatorio(Arrays.asList((ModuloEstoque.Produto) null)));
+        verificarExcecao(() -> relatorio.add("linha indevida"));
 
         System.out.println("Todos os testes da refatoração passaram.");
     }
