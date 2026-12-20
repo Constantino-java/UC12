@@ -118,11 +118,12 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -d build *.java
 
-      - name: Compilar desafio avançado da Aula 18
-        working-directory: Projetos/Java/Aula18/DesafioIntermediário
+      - name: Compilar e testar refatoração da Aula 18
+        working-directory: Projetos/Java/Aula18/RefatoracaoEstoque
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java LicencaSoftware.java ServicoInstalacao.java DesafioAvancadoMain.java
+          javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
+          java -cp build ModuloEstoqueTestes
 
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
