@@ -32,14 +32,20 @@ jobs:
         working-directory: Projetos/Java/Aula06
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Main.java
+          javac -encoding UTF-8 -d build Main.java Atividade05.java PerfilDesenvolvedor.java
           test "$(java -cp build Main)" = "Olá UC12"
+          java -cp build Atividade05 | grep -q "Turma:"
+          java -cp build PerfilDesenvolvedor | grep -q "Objetivo Profissional:"
 
       - name: Compilar exercícios da Aula 7
         working-directory: Projetos/Java/Aula07
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java Desafiodaaula.java
+          java -cp build Atividade01 | grep -q "Telefone:"
+          java -cp build Atividade02 | grep -q "Notebook"
+          java -cp build Atividade03 | grep -q "CPF fictício"
+          java -cp build Desafiodaaula | grep -q "Cliente ativo:"
 
       - name: Compilar exercícios da Aula 8
         working-directory: Projetos/Java/Aula08
