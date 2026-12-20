@@ -6,11 +6,7 @@ import java.util.Locale;
 public class Pedido {
     private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
 
-    public enum StatusPedido {
-        ABERTO,
-        FINALIZADO,
-        CANCELADO
-    }
+    public enum StatusPedido { ABERTO, FINALIZADO, CANCELADO }
 
     public static class ItemPedido {
         private final Produto produto;
@@ -24,91 +20,52 @@ public class Pedido {
         }
 
         private void adicionarQuantidade(int adicional) {
-            this.quantidade += adicional;
+            this.quantidade = Math.addExact(this.quantidade, adicional);
         }
 
-        public Produto getProduto() {
-            return produto;
-        }
-
-        public int getQuantidade() {
-            return quantidade;
-        }
-
-        public double getPrecoUnitario() {
-            return precoUnitario;
-        }
-
-        public double getSubtotal() {
-            return precoUnitario * quantidade;
-        }
+        public Produto getProduto() { return produto; }
+        public int getQuantidade() { return quantidade; }
+        public double getPrecoUnitario() { return precoUnitario; }
+        public double getSubtotal() { return precoUnitario * quantidade; }
     }
 
     private final int numero;
     private final Cliente cliente;
-    private final List<ItemPedido> itens;
+    private final List<ItemPedido> itens = new ArrayList<>();
     private double valorTotal;
-    private StatusPedido status;
+    private StatusPedido status = StatusPedido.ABERTO;
 
     public Pedido(int numero, Cliente cliente) {
-        if (numero <= 0) {
-            throw new IllegalArgumentException("Número do pedido deve ser maior que zero.");
-        }
-        if (cliente == null) {
-            throw new IllegalArgumentException("O pedido precisa estar vinculado a um cliente.");
-        }
+        if (numero <= 0) throw new IllegalArgumentException("Número do pedido deve ser maior que zero.");
+        if (cliente == null) throw new IllegalArgumentException("O pedido precisa estar vinculado a um cliente.");
         this.numero = numero;
         this.cliente = cliente;
-        this.itens = new ArrayList<>();
-        this.valorTotal = 0.0;
-        this.status = StatusPedido.ABERTO;
     }
 
-    public int getNumero() {
-        return numero;
-    }
-
-    public Cliente getCliente() {
-        return cliente;
-    }
-
-    public List<ItemPedido> getItens() {
-        return Collections.unmodifiableList(itens);
-    }
-
-    public double getValorTotal() {
-        return valorTotal;
-    }
-
-    public StatusPedido getStatus() {
-        return status;
-    }
+    public int getNumero() { return numero; }
+    public Cliente getCliente() { return cliente; }
+    public List<ItemPedido> getItens() { return Collections.unmodifiableList(itens); }
+    public double getValorTotal() { return valorTotal; }
+    public StatusPedido getStatus() { return status; }
 
     public void adicionarItem(Produto produto, int quantidade) {
         validarPedidoAberto();
-        if (produto == null) {
-            throw new IllegalArgumentException("Produto não pode ser nulo.");
-        }
-        if (quantidade <= 0) {
-            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
-        }
+        if (produto == null) throw new IllegalArgumentException("Produto não pode ser nulo.");
+        if (quantidade <= 0) throw new IllegalArgumentException("Quantidade deve ser maior que zero.");
 
         ItemPedido existente = buscarItemPorCodigo(produto.getCodigo());
-        int novaQuantidade = (existente != null ? existente.getQuantidade() : 0) + quantidade;
-
+        final int novaQuantidade;
+        try {
+            novaQuantidade = Math.addExact(existente == null ? 0 : existente.getQuantidade(), quantidade);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Quantidade total do item excede o limite permitido.", e);
+        }
         if (!produto.temEstoque(novaQuantidade)) {
-            throw new IllegalArgumentException(
-                "Estoque insuficiente para " + produto.getNome()
-                    + ". Disponível: " + produto.getEstoque() + "."
-            );
+            throw new IllegalArgumentException("Estoque insuficiente para " + produto.getNome() + ". Disponível: " + produto.getEstoque() + ".");
         }
 
-        if (existente != null) {
-            existente.adicionarQuantidade(quantidade);
-        } else {
-            itens.add(new ItemPedido(produto, quantidade));
-        }
-
+        if (existente == null) itens.add(new ItemPedido(produto, quantidade));
+        else existente.adicionarQuantidade(quantidade);
         recalcularTotal();
     }
 
@@ -126,53 +83,36 @@ public class Pedido {
 
     public void finalizar() {
         validarPedidoAberto();
-        if (itens.isEmpty()) {
-            throw new IllegalStateException("Não é possível finalizar um pedido sem itens.");
-        }
-
-        // Valida todos os itens antes de debitar o estoque (evita baixa parcial)
+        if (itens.isEmpty()) throw new IllegalStateException("Não é possível finalizar um pedido sem itens.");
         for (ItemPedido item : itens) {
             if (!item.getProduto().temEstoque(item.getQuantidade())) {
-                throw new IllegalStateException(
-                    "Estoque insuficiente para finalizar o pedido: "
-                        + item.getProduto().getNome() + "."
-                );
+                throw new IllegalStateException("Estoque insuficiente para finalizar: " + item.getProduto().getNome() + ".");
             }
         }
-
-        for (ItemPedido item : itens) {
-            item.getProduto().vender(item.getQuantidade());
-        }
-
+        for (ItemPedido item : itens) item.getProduto().vender(item.getQuantidade());
         status = StatusPedido.FINALIZADO;
     }
 
     public void cancelar() {
-        if (status == StatusPedido.CANCELADO) {
-            throw new IllegalStateException("O pedido já está cancelado.");
-        }
+        if (status == StatusPedido.CANCELADO) throw new IllegalStateException("O pedido já está cancelado.");
         if (status == StatusPedido.FINALIZADO) {
+            // Pré-valida todas as reposições para não estornar parcialmente o pedido.
             for (ItemPedido item : itens) {
-                item.getProduto().reporEstoque(item.getQuantidade());
+                if (item.getQuantidade() > Integer.MAX_VALUE - item.getProduto().getEstoque()) {
+                    throw new IllegalStateException("Não foi possível estornar o estoque de " + item.getProduto().getNome() + ": limite excedido.");
+                }
             }
+            for (ItemPedido item : itens) item.getProduto().reporEstoque(item.getQuantidade());
         }
         status = StatusPedido.CANCELADO;
     }
 
     private void validarPedidoAberto() {
-        if (status != StatusPedido.ABERTO) {
-            throw new IllegalStateException(
-                "Não é possível alterar um pedido com status " + status + "."
-            );
-        }
+        if (status != StatusPedido.ABERTO) throw new IllegalStateException("Não é possível alterar pedido com status " + status + ".");
     }
 
-    private ItemPedido buscarItemPorCodigo(int codigoProduto) {
-        for (ItemPedido item : itens) {
-            if (item.getProduto().getCodigo() == codigoProduto) {
-                return item;
-            }
-        }
+    private ItemPedido buscarItemPorCodigo(int codigo) {
+        for (ItemPedido item : itens) if (item.getProduto().getCodigo() == codigo) return item;
         return null;
     }
 
@@ -180,26 +120,22 @@ public class Pedido {
         double soma = 0.0;
         for (ItemPedido item : itens) {
             soma += item.getSubtotal();
+            if (!Double.isFinite(soma)) throw new IllegalStateException("O valor total do pedido excede o limite numérico.");
         }
-        this.valorTotal = soma;
+        valorTotal = soma;
     }
 
     public void exibirDados() {
         System.out.println("Pedido #" + numero + " | Status: " + status);
         System.out.println("Cliente: " + cliente);
         System.out.println("Itens:");
-        if (itens.isEmpty()) {
-            System.out.println("  (nenhum item)");
-        } else {
-            for (ItemPedido item : itens) {
-                Produto p = item.getProduto();
-                System.out.println(
-                    "  - [" + p.getCodigo() + "] " + p.getNome()
-                        + " | Qtd: " + item.getQuantidade()
-                        + " | Unit.: " + String.format(LOCALE_BR, "R$ %,.2f", item.getPrecoUnitario())
-                        + " | Subtotal: " + String.format(LOCALE_BR, "R$ %,.2f", item.getSubtotal())
-                );
-            }
+        if (itens.isEmpty()) System.out.println("  (nenhum item)");
+        for (ItemPedido item : itens) {
+            Produto p = item.getProduto();
+            System.out.println("  - [" + p.getCodigo() + "] " + p.getNome()
+                + " | Qtd: " + item.getQuantidade()
+                + " | Unit.: " + String.format(LOCALE_BR, "R$ %,.2f", item.getPrecoUnitario())
+                + " | Subtotal: " + String.format(LOCALE_BR, "R$ %,.2f", item.getSubtotal()));
         }
         System.out.println("Valor total: " + String.format(LOCALE_BR, "R$ %,.2f", valorTotal));
     }
