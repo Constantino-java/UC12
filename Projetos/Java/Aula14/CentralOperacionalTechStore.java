@@ -58,6 +58,7 @@ public class CentralOperacionalTechStore {
 
     private static void adicionarCliente(Queue<String> fila, Scanner scanner) {
         System.out.print("Nome do cliente: ");
+        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; cadastro cancelado."); return; }
         String nome = scanner.nextLine().trim();
         if (nome.isEmpty()) { System.out.println("Nome obrigatório."); return; }
         fila.offer(nome);
@@ -74,6 +75,7 @@ public class CentralOperacionalTechStore {
 
     private static void registrarOperacao(Stack<String> historico, Scanner scanner) {
         System.out.print("Descrição da operação: ");
+        if (!scanner.hasNextLine()) { System.out.println("\\nEntrada encerrada; operação não registrada."); return; }
         String descricao = scanner.nextLine().trim();
         if (descricao.isEmpty()) { System.out.println("Descrição obrigatória."); return; }
         historico.push(descricao);
