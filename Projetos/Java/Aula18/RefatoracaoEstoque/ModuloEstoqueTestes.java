@@ -27,7 +27,7 @@ public class ModuloEstoqueTestes {
         verificarExcecao(() -> new ModuloEstoque.Produto("Mouse", -1));
         verificarExcecao(() -> modulo.gerarRelatorio(null));
         verificarExcecao(() -> modulo.gerarRelatorio(Arrays.asList((ModuloEstoque.Produto) null)));
-        verificarExcecao(() -> relatorio.add("linha indevida"));
+        verificarImutabilidade(relatorio);
 
         System.out.println("Todos os testes da refatoração passaram.");
     }
@@ -40,6 +40,15 @@ public class ModuloEstoqueTestes {
 
     private static void verificar(int esperado, int obtido) {
         if (esperado != obtido) throw new AssertionError("Esperado: " + esperado + " | obtido: " + obtido);
+    }
+
+    private static void verificarImutabilidade(List<String> relatorio) {
+        try {
+            relatorio.add("linha indevida");
+            throw new AssertionError("O relatório deveria ser imutável.");
+        } catch (UnsupportedOperationException esperado) {
+            // Resultado esperado: a lista do relatório não pode ser alterada.
+        }
     }
 
     private static void verificarExcecao(Runnable acao) {
