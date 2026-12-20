@@ -21,6 +21,19 @@ public class PedidoTestes {
         verificar(pedido.getItens().get(0).getQuantidade() == 3, "Adição válida deve acumular quantidade.");
         verificar(pedido.getValorTotal() == 150.0, "Total deve ser recalculado após adição válida.");
 
+        // Um segundo objeto com o mesmo código não pode fornecer um estoque
+        // artificialmente maior para a linha já existente no pedido.
+        Produto produtoLimitado = new Produto(4, "Teclado", 25.0, 10, "Periféricos");
+        Pedido pedidoComCodigoRepetido = new Pedido(2, cliente);
+        pedidoComCodigoRepetido.adicionarItem(produtoLimitado, 2);
+        Produto mesmoCodigoOutroObjeto = new Produto(4, "Teclado alternativo", 1.0, 100, "Teste");
+        esperarExcecao(() -> pedidoComCodigoRepetido.adicionarItem(mesmoCodigoOutroObjeto, 9),
+            IllegalArgumentException.class);
+        verificar(pedidoComCodigoRepetido.getItens().get(0).getQuantidade() == 2,
+            "Código repetido não pode contornar o estoque da instância original.");
+        verificar(pedidoComCodigoRepetido.getValorTotal() == 50.0,
+            "Tentativa com código repetido não pode alterar o total.");
+
         pedido.finalizar();
         verificar(pedido.getStatus() == Pedido.StatusPedido.FINALIZADO, "Pedido deve ser finalizado.");
         verificar(comum.getEstoque() == 7, "Finalização deve baixar estoque.");

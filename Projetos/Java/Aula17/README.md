@@ -1,7 +1,7 @@
 # Aula 17 — Interfaces e classes abstratas
 
 ## Interface e polimorfismo
-`Comprovante` define o contrato `gerarDescricao()`, implementado por `Venda` e `Servico`. `DesafioIntermediarioMain` armazena pelo menos quatro operações de tipos diferentes em uma lista de `Comprovante` e gera um relatório sem testar tipos concretos.
+`Comprovante` define o contrato `gerarDescricao()`, implementado por quatro modalidades: `Venda`, `Servico`, `Devolucao` e `Garantia`. `DesafioIntermediarioMain` reúne as quatro modalidades em uma lista de `Comprovante` e gera um relatório sem testar tipos concretos. As classes novas validam os dados específicos de devolução e garantia.
 
 ## Exercícios de abstração
 `Identificavel` é implementada por `ProdutoIdentificavel` e `ClienteIdentificavel`. A classe abstrata `Registro` concentra o código validado e exige o método `resumir()`. `RegistroVenda`, `RegistroServico` e `RegistroAcesso` demonstram três especializações e polimorfismo. Como `Registro` é abstrata, não pode ser instanciada diretamente; seus construtores inicializam a parte comum das subclasses.
