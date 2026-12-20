@@ -1,4 +1,4 @@
-public class Aula08 {
+public class Atividade {
     public static void main(String[] args) {
     int teclado = 20;
     int mouse = 10;
