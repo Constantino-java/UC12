@@ -12,7 +12,7 @@ public class ModuloEstoqueTestes {
         verificar("ESTOQUE CRÍTICO", modulo.classificarEstoque(9));
         verificar("ESTOQUE NORMAL", modulo.classificarEstoque(10));
         verificar("ESTOQUE NORMAL", modulo.classificarEstoque(20));
-        verificar("ACIMA DO LIMITE DEFINIDO", modulo.classificarEstoque(21));
+        verificarExcecao(() -> modulo.classificarEstoque(21));
 
         List<ModuloEstoque.Produto> produtos = Arrays.asList(
             new ModuloEstoque.Produto("Mouse", 15),
