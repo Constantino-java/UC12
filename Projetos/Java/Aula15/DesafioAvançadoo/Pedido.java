@@ -54,14 +54,18 @@ public class Pedido {
         if (quantidade <= 0) throw new IllegalArgumentException("Quantidade deve ser maior que zero.");
 
         ItemPedido existente = buscarItemPorCodigo(produto.getCodigo());
+        // O código identifica o produto dentro do pedido. Se já houver uma linha,
+        // usa-se a mesma instância cadastrada nela, evitando validar estoque em
+        // outro objeto que apenas reutilize o código.
+        Produto produtoDoPedido = existente == null ? produto : existente.getProduto();
         final int novaQuantidade;
         try {
             novaQuantidade = Math.addExact(existente == null ? 0 : existente.getQuantidade(), quantidade);
         } catch (ArithmeticException e) {
             throw new IllegalArgumentException("Quantidade total do item excede o limite permitido.", e);
         }
-        if (!produto.temEstoque(novaQuantidade)) {
-            throw new IllegalArgumentException("Estoque insuficiente para " + produto.getNome() + ". Disponível: " + produto.getEstoque() + ".");
+        if (!produtoDoPedido.temEstoque(novaQuantidade)) {
+            throw new IllegalArgumentException("Estoque insuficiente para " + produtoDoPedido.getNome() + ". Disponível: " + produtoDoPedido.getEstoque() + ".");
         }
 
         // Calcula o total candidato antes de alterar a lista: uma falha numérica

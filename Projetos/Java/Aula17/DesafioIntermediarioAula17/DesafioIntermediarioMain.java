@@ -8,6 +8,8 @@ public class DesafioIntermediarioMain {
         comprovantes.add(new Venda(1002, "Bruno Lima", "Monitor 24\"", 1, 899.00));
         comprovantes.add(new Servico(2001, "Carla Mendes", "Instalação de SSD", 60, 120.00));
         comprovantes.add(new Servico(2002, "Diego Alves", "Configuração de Rede Wi-Fi", 90, 180.00));
+        comprovantes.add(new Devolucao(3001, "Ana Souza", "Mouse Gamer", "Produto com defeito", 399.80));
+        comprovantes.add(new Garantia(4001, "Bruno Lima", "Monitor 24\"", 365));
 
         gerarRelatorio(comprovantes);
         System.out.println("\n=== TESTES DE LISTA VAZIA E VALIDAÇÃO ===");
@@ -40,5 +42,9 @@ public class DesafioIntermediarioMain {
         catch (IllegalArgumentException e) { System.out.println("Bloqueado (duração inválida): " + e.getMessage()); }
         try { new Servico(2004, "Diego Alves", "Formatação", 60, -100.00); }
         catch (IllegalArgumentException e) { System.out.println("Bloqueado (valor inválido): " + e.getMessage()); }
+        try { new Devolucao(3002, "Ana Souza", "Mouse", "Defeito", Double.NaN); }
+        catch (IllegalArgumentException e) { System.out.println("Bloqueado (estorno inválido): " + e.getMessage()); }
+        try { new Garantia(4002, "Bruno Lima", "Monitor", 0); }
+        catch (IllegalArgumentException e) { System.out.println("Bloqueado (garantia inválida): " + e.getMessage()); }
     }
 }

@@ -88,12 +88,19 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java
+          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL ANALISADOS: 6"
+          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL SEM ESTOQUE: 1"
+          java -cp build DesafioIntermediario | grep -q "Total de produtos aprovados: 3"
 
       - name: Compilar exercícios da Aula 12
         working-directory: Projetos/Java/Aula12
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build BibliotecaTechStore.java Atividadepratica02.java Atividadepratica03.java MapaOcupacaoCentroDistribuicao.java PainelGerencialDeposito.java
+          java -cp build MapaOcupacaoCentroDistribuicao | grep -q "Corredor 4:"
+          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES LIVRES: 6"
+          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES OCUPADAS: 10"
+          java -cp build PainelGerencialDeposito | grep -q "OCUPAÇÃO: 62.5%"
 
       - name: Compilar exercícios da Aula 13
         working-directory: Projetos/Java/Aula13
@@ -101,6 +108,11 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java
           java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
+          printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
+          printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
+          printf '1\nMouse\n100\n5\n' | java -cp build CatálogoComercial | grep -q "Mouse"
+          printf '2\nMouse\n100\nTeclado\n200\n' | java -cp build DesafioIntermediario | grep -Fq "Preço médio: R$ 150,00"
+          printf '2\nMouse\n100\n5\nMonitor\n600\n2\n' | java -cp build DesafioAvancado | grep -Fq "Produtos premium: 1 [Monitor]"
 
       - name: Compilar exercícios da Aula 14
         working-directory: Projetos/Java/Aula14
@@ -137,6 +149,10 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java LicencaSoftware.java DesafioIntermediarioMain.java DesafioAvancadoMain.java
+          java -cp build DesafioIntermediarioMain | grep -q "Total de itens: 4"
+          java -cp build DesafioIntermediarioMain | grep -q "Serviço de instalação"
+          java -cp build DesafioAvancadoMain | grep -q "Licença de software"
+          java -cp build DesafioAvancadoMain | grep -q "Total de itens: 6"
 
       - name: Compilar catálogo especializado da Aula 16
         working-directory: Projetos/Java/Aula16/CatalagoEspecializado
@@ -157,6 +173,7 @@ jobs:
           javac -encoding UTF-8 -d build *.java
           java -cp build DesafioIntermediarioMain
           java -cp build ExerciciosAbstracaoMain
+          java -cp build ComprovanteTestes
 
       - name: Compilar e testar refatoração da Aula 18
         working-directory: Projetos/Java/Aula18/RefatoracaoEstoque
