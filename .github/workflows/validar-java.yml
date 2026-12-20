@@ -28,6 +28,13 @@ jobs:
           mkdir -p build
           javac -encoding UTF-8 -d build Aula05.java
 
+      - name: Compilar e executar exemplo da Aula 6
+        working-directory: Projetos/Java/Aula06
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Main.java
+          test "$(java -cp build Main)" = "Olá UC12"
+
       - name: Compilar exercícios da Aula 7
         working-directory: Projetos/Java/Aula07
         run: |
@@ -35,19 +42,19 @@ jobs:
           javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java Desafiodaaula.java
 
       - name: Compilar exercícios da Aula 8
-        working-directory: Projetos/Java/Aula 08
+        working-directory: Projetos/Java/Aula08
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividade.java Atividadepratica02.java Atividadepratica03.java Desafiodaaula.java
 
       - name: Compilar exercícios da Aula 9
-        working-directory: Projetos/Java/Aula 09
+        working-directory: Projetos/Java/Aula09
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
 
       - name: Compilar exercícios da Aula 10
-        working-directory: Projetos/Java/Aula 10
+        working-directory: Projetos/Java/Aula10
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java
