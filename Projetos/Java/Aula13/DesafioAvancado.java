@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -51,21 +52,27 @@ public class DesafioAvancado {
         if (produtos == null) throw new IllegalArgumentException("Lista não pode ser nula.");
         int promocoes = 0, normais = 0, premium = 0;
         double soma = 0;
+        LinkedList<String> produtosPremium = new LinkedList<>();
+        LinkedList<String> produtosEmPromocao = new LinkedList<>();
         System.out.println("\n=== CATÁLOGO COMERCIAL TECHSTORE ===");
         for (Produto produto : produtos) {
             if (produto == null) throw new IllegalArgumentException("Lista não pode conter produto nulo.");
             String categoria;
-            if (produto.preco <= 100) { categoria = "PROMOÇÃO"; promocoes++; }
-            else if (produto.preco <= 500) { categoria = "NORMAL"; normais++; }
-            else { categoria = "PREMIUM"; premium++; }
+            if (produto.preco <= 100) {
+                categoria = "PROMOÇÃO"; promocoes++; produtosEmPromocao.add(produto.nome);
+            } else if (produto.preco <= 500) {
+                categoria = "NORMAL"; normais++;
+            } else {
+                categoria = "PREMIUM"; premium++; produtosPremium.add(produto.nome);
+            }
             soma += produto.preco;
             System.out.println(produto.nome + " | " + moeda(produto.preco)
                 + " | Estoque: " + produto.estoque + " | " + categoria);
         }
         System.out.println("Quantidade cadastrada: " + produtos.size());
         System.out.println("Preço médio: " + (produtos.isEmpty() ? moeda(0) : moeda(soma / produtos.size())));
-        System.out.println("Produtos premium: " + premium);
-        System.out.println("Produtos em promoção: " + promocoes);
+        System.out.println("Produtos premium: " + premium + " " + produtosPremium);
+        System.out.println("Produtos em promoção: " + promocoes + " " + produtosEmPromocao);
         System.out.println("Produtos normais: " + normais);
     }
 
