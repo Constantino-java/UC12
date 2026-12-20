@@ -99,13 +99,15 @@ jobs:
         working-directory: Projetos/Java/Aula13
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java
+          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java
+          java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
 
       - name: Compilar exercícios da Aula 14
         working-directory: Projetos/Java/Aula14
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java
+          javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java ExemploTryCatchFinally.java
+          java -cp build ExemploTryCatchFinally | grep -q "Fim do processamento da conversão."
           printf '' | java -cp build CatalogoTechStore
           printf '' | java -cp build Filadeatendimentotechstore
           printf '' | java -cp build HistoricoOperacoesTechStore
