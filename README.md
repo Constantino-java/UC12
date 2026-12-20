@@ -68,7 +68,6 @@ Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiv
         │   └── Modelagem/
         ├── Aula16/
         │   ├── DesafioIntermediario/
-        │   ├── CatalagoEspecializado/
         │   └── RelatorioSemCondicionais/
         ├── Aula17/
         │   └── DesafioIntermediarioAula17/
