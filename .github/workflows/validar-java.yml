@@ -55,20 +55,22 @@ jobs:
         working-directory: Projetos/Java/Aula09
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java MenuSwitch.java
           java -cp build Atividade01
           java -cp build Atividade02
           java -cp build Atividade03
           java -cp build DesafioDaAula | grep -q "Cliente Ouro"
+          java -cp build MenuSwitch | grep -q "Consultar Pedido"
 
       - name: Compilar exercícios da Aula 10
         working-directory: Projetos/Java/Aula10
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java ExemplosRepeticao.java
           java -cp build Atividade01 | grep -q "PRATELEIRA 15"
           java -cp build Atividade02 | grep -q "MONITOR-025"
           java -cp build Atividade03 | grep -q "PEDIDO 20 APROVADO"
+          java -cp build ExemplosRepeticao | grep -q "DO-WHILE:"
           resultado="$(java -cp build DesafiodaAula)"
           test "$(printf '%s\\n' "$resultado" | grep -c '^NOTEBOOK-')" -eq 50
           test "$(printf '%s\\n' "$resultado" | grep -c '^LOTE .* FINALIZADO
