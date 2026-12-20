@@ -54,7 +54,8 @@ public class ProdutoIntegracaoTestes {
         verificarExcecao(() -> new Produto(206, "Preço infinito", Double.POSITIVE_INFINITY, 1), IllegalArgumentException.class);
         verificarExcecao(() -> new Produto(207, "Preço zero", 0.0, 1), IllegalArgumentException.class);
         verificarExcecao(() -> new Produto(205, "Estoque inválido", 10.0, -1), IllegalArgumentException.class);
-        verificar("Mouse", new Produto(208, "  Mouse  ", 10.0, 1).getNome());
+        verificar("Mouse".equals(new Produto(208, "  Mouse  ", 10.0, 1).getNome()),
+            "Nome do produto deve ser normalizado removendo espaços externos.");
 
         System.out.println("Todos os testes de integração MVC/DAO passaram.");
     }
