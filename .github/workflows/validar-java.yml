@@ -40,6 +40,24 @@ jobs:
           mkdir -p build-modelagem
           javac -encoding UTF-8 -d build-modelagem ModelagemDeClasseCliente.java ModelagemDeClasseProduto.java ModelagaemDeClassePedido.java
 
+      - name: Compilar desafio intermediário da Aula 16
+        working-directory: Projetos/Java/Aula16/DesafioIntermediario
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java DesafioIntermediarioMain.java
+
+      - name: Compilar catálogo especializado da Aula 16
+        working-directory: Projetos/Java/Aula16/CatalagoEspecializado
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java
+
+      - name: Compilar relatório polimórfico da Aula 16
+        working-directory: Projetos/Java/Aula16/RelatorioSemCondicionais
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
+
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
