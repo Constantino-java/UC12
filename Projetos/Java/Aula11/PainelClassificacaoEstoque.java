@@ -25,7 +25,9 @@ public class PainelClassificacaoEstoque {
             if (produtos[i] == null || produtos[i].trim().isEmpty()) {
                 throw new IllegalArgumentException("Nome inválido na posição " + i + ".");
             }
-            if (estoques[i] < 0) throw new IllegalArgumentException("Estoque negativo para " + produtos[i] + ".");
+            if (estoques[i] < 0 || estoques[i] > LIMITE_ESTOQUE_NORMAL) {
+                throw new IllegalArgumentException("Estoque deve estar entre 0 e " + LIMITE_ESTOQUE_NORMAL + " para " + produtos[i] + ".");
+            }
         }
     }
 
