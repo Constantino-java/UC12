@@ -1,7 +1,7 @@
 public class Atividade01 {
     public static void main(String[] args) {
-        for (int prateleira = 1; prateleira <= 15; prateleira++) {
-            System.out.println("Prateleira " + prateleira);
+        for (int posicao = 1; posicao <= 15; posicao++) {
+            System.out.printf("PRATELEIRA %02d%n", posicao);
         }
     }
 }
