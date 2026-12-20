@@ -37,9 +37,24 @@ public class PedidoTestes {
         pedido.finalizar();
         verificar(pedido.getStatus() == Pedido.StatusPedido.FINALIZADO, "Pedido deve ser finalizado.");
         verificar(comum.getEstoque() == 7, "Finalização deve baixar estoque.");
+        esperarExcecao(pedido::finalizar, IllegalStateException.class);
+        verificar(comum.getEstoque() == 7, "Tentar finalizar novamente não pode baixar estoque outra vez.");
         pedido.cancelar();
         verificar(comum.getEstoque() == 10, "Cancelamento deve estornar estoque.");
         verificar(pedido.getStatus() == Pedido.StatusPedido.CANCELADO, "Status deve ser cancelado.");
+        esperarExcecao(pedido::cancelar, IllegalStateException.class);
+        esperarExcecao(pedido::finalizar, IllegalStateException.class);
+        esperarExcecao(() -> pedido.adicionarItem(comum, 1), IllegalStateException.class);
+        verificar(comum.getEstoque() == 10, "Operações repetidas após cancelamento não podem alterar estoque.");
+
+        Produto produtoSemMovimento = new Produto(5, "Webcam", 120.0, 4, "Periféricos");
+        Pedido pedidoAberto = new Pedido(3, cliente);
+        pedidoAberto.adicionarItem(produtoSemMovimento, 2);
+        pedidoAberto.cancelar();
+        verificar(produtoSemMovimento.getEstoque() == 4,
+            "Cancelar pedido ainda aberto não pode movimentar o estoque.");
+        verificar(pedidoAberto.getStatus() == Pedido.StatusPedido.CANCELADO,
+            "Pedido aberto cancelado deve assumir status CANCELADO.");
 
         System.out.println("Todos os testes do pedido passaram.");
     }
