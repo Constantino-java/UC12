@@ -22,6 +22,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Compilar desafio intermediário da Aula 15
+        working-directory: Projetos/Java/Aula15/DesafioIntermediario
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build Cliente.java Produto.java
+
       - name: Compilar desafio avançado da Aula 15
         working-directory: Projetos/Java/Aula15/DesafioAvançadoo
         run: |
