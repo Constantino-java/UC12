@@ -6,6 +6,13 @@ O catálogo especializado usa `ItemCatalogo` como classe-base e `ProdutoFisico` 
 ## Desafio avançado
 `LicencaSoftware` acrescenta uma terceira especialização. `DesafioAvancadoMain` gera relatório com seis itens sem alterar o laço de apresentação.
 
+## Especialização e comportamento
+
+- `ItemCatalogo` centraliza descrição e preço, comuns a todos os itens.
+- `ProdutoFisico` acrescenta a quantidade em estoque.
+- `ServicoInstalacao` acrescenta duração e modalidade de atendimento.
+- As subclasses sobrescrevem `apresentar()` com `@Override`, reutilizam `super.apresentar()` e acrescentam apenas seus dados específicos.
+
 ## Justificativa
 A relação é de especialização: um produto físico, um serviço de instalação e uma licença de software são itens comercializáveis do catálogo. Um pedido, por outro lado, não é um produto; ele contém itens e deve ser modelado por composição.
 
