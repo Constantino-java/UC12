@@ -13,7 +13,7 @@ public class ModuloEstoque {
         if (quantidade <= LIMITE_REPOSICAO_URGENTE) return "REPOSIÇÃO URGENTE";
         if (quantidade <= LIMITE_ESTOQUE_CRITICO) return "ESTOQUE CRÍTICO";
         if (quantidade <= LIMITE_ESTOQUE_NORMAL) return "ESTOQUE NORMAL";
-        return "ACIMA DO LIMITE DEFINIDO";
+        throw new IllegalArgumentException("Quantidade acima da faixa definida para esta atividade.");
     }
 
     public List<String> gerarRelatorio(List<Produto> produtos) {
