@@ -9,7 +9,7 @@ public class Produto {
     public Produto(int codigo, String nome, double preco, int estoque) {
         if (codigo <= 0) throw new IllegalArgumentException("Código do produto deve ser maior que zero.");
         if (nome == null || nome.trim().isEmpty()) throw new IllegalArgumentException("Nome do produto não pode ficar em branco.");
-        if (Double.isNaN(preco) || Double.isInfinite(preco) || preco <= 0) throw new IllegalArgumentException("Preço do produto deve ser maior que zero.");
+        if (!Double.isFinite(preco) || preco <= 0) throw new IllegalArgumentException("Preço do produto deve ser maior que zero e finito.");
         if (estoque < 0) throw new IllegalArgumentException("Estoque inicial não pode ser negativo.");
         this.codigo = codigo;
         this.nome = nome.trim();
@@ -27,7 +27,11 @@ public class Produto {
         if (quantidade > estoque) {
             throw new IllegalStateException("Estoque insuficiente para \"" + nome + "\". Disponível: " + estoque + " unidade(s).");
         }
+        double total = preco * quantidade;
+        if (!Double.isFinite(total)) {
+            throw new IllegalStateException("O valor total da venda excede o limite numérico suportado.");
+        }
         estoque -= quantidade;
-        return preco * quantidade;
+        return total;
     }
 }
