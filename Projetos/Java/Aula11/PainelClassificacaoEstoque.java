@@ -1,26 +1,63 @@
 public class PainelClassificacaoEstoque {
+    private static final int LIMITE_REPOSICAO_URGENTE = 4;
+    private static final int LIMITE_ESTOQUE_CRITICO = 9;
+    private static final int LIMITE_ESTOQUE_NORMAL = 20;
+
     public static void main(String[] args) {
         String[] produtos = {"Mouse", "Teclado", "Monitor", "Headset", "Webcam", "Notebook"};
         int[] estoques = {15, 0, 12, 4, 20, 7};
-        if (produtos.length != estoques.length) throw new IllegalStateException("Produtos e estoques devem ter o mesmo tamanho.");
+        validarDados(produtos, estoques);
 
-        int semEstoque = 0, reposicaoUrgente = 0, estoqueCritico = 0, estoqueNormal = 0;
+        int[] totaisPorStatus = new int[4];
         for (int i = 0; i < produtos.length; i++) {
-            int qtd = estoques[i];
-            if (qtd < 0) throw new IllegalArgumentException("Estoque negativo para " + produtos[i] + ".");
-            String status;
-            if (qtd == 0) { status = "SEM ESTOQUE"; semEstoque++; }
-            else if (qtd <= 4) { status = "REPOSIÇÃO URGENTE"; reposicaoUrgente++; }
-            else if (qtd <= 9) { status = "ESTOQUE CRÍTICO"; estoqueCritico++; }
-            else { status = "ESTOQUE NORMAL"; estoqueNormal++; }
-            System.out.println("PRODUTO: " + produtos[i].toUpperCase());
-            System.out.println("ESTOQUE: " + qtd);
-            System.out.println("STATUS: " + status + "\n");
+            String status = classificarEstoque(estoques[i]);
+            registrarContagem(totaisPorStatus, status);
+            exibirProduto(produtos[i], estoques[i], status);
         }
-        System.out.println("TOTAL ANALISADOS: " + produtos.length);
-        System.out.println("TOTAL SEM ESTOQUE: " + semEstoque);
-        System.out.println("TOTAL REPOSIÇÃO URGENTE: " + reposicaoUrgente);
-        System.out.println("TOTAL ESTOQUE CRÍTICO: " + estoqueCritico);
-        System.out.println("TOTAL ESTOQUE NORMAL: " + estoqueNormal);
+        exibirResumo(produtos.length, totaisPorStatus);
+    }
+
+    private static void validarDados(String[] produtos, int[] estoques) {
+        if (produtos == null || estoques == null || produtos.length != estoques.length) {
+            throw new IllegalArgumentException("Produtos e estoques devem existir e ter o mesmo tamanho.");
+        }
+        for (int i = 0; i < produtos.length; i++) {
+            if (produtos[i] == null || produtos[i].trim().isEmpty()) {
+                throw new IllegalArgumentException("Nome inválido na posição " + i + ".");
+            }
+            if (estoques[i] < 0) throw new IllegalArgumentException("Estoque negativo para " + produtos[i] + ".");
+        }
+    }
+
+    private static String classificarEstoque(int quantidade) {
+        if (quantidade == 0) return "SEM ESTOQUE";
+        if (quantidade <= LIMITE_REPOSICAO_URGENTE) return "REPOSIÇÃO URGENTE";
+        if (quantidade <= LIMITE_ESTOQUE_CRITICO) return "ESTOQUE CRÍTICO";
+        if (quantidade <= LIMITE_ESTOQUE_NORMAL) return "ESTOQUE NORMAL";
+        return "ACIMA DO ESTOQUE NORMAL";
+    }
+
+    private static void registrarContagem(int[] totais, String status) {
+        switch (status) {
+            case "SEM ESTOQUE": totais[0]++; break;
+            case "REPOSIÇÃO URGENTE": totais[1]++; break;
+            case "ESTOQUE CRÍTICO": totais[2]++; break;
+            case "ESTOQUE NORMAL": totais[3]++; break;
+            default: break;
+        }
+    }
+
+    private static void exibirProduto(String nome, int quantidade, String status) {
+        System.out.println("PRODUTO: " + nome.toUpperCase());
+        System.out.println("ESTOQUE: " + quantidade);
+        System.out.println("STATUS: " + status + "\n");
+    }
+
+    private static void exibirResumo(int total, int[] totais) {
+        System.out.println("TOTAL ANALISADOS: " + total);
+        System.out.println("TOTAL SEM ESTOQUE: " + totais[0]);
+        System.out.println("TOTAL REPOSIÇÃO URGENTE: " + totais[1]);
+        System.out.println("TOTAL ESTOQUE CRÍTICO: " + totais[2]);
+        System.out.println("TOTAL ESTOQUE NORMAL: " + totais[3]);
     }
 }
