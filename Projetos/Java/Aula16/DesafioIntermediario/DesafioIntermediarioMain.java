@@ -18,7 +18,6 @@ public class DesafioIntermediarioMain {
             return;
         }
 
-        validarCatalogo(catalogo);
         double somaPrecos = calcularSomaPrecos(catalogo);
         int indice = 1;
         for (ItemCatalogo item : catalogo) {
@@ -28,7 +27,7 @@ public class DesafioIntermediarioMain {
         System.out.println("Soma dos preços unitários: " + ItemCatalogo.formatarMoeda(somaPrecos));
     }
 
-    static void validarCatalogo(List<ItemCatalogo> catalogo) {
+    private static void validarCatalogo(List<ItemCatalogo> catalogo) {
         if (catalogo == null) {
             throw new IllegalArgumentException("O catálogo não pode ser nulo.");
         }
@@ -39,7 +38,7 @@ public class DesafioIntermediarioMain {
         }
     }
 
-    static double calcularSomaPrecos(List<ItemCatalogo> catalogo) {
+    private static double calcularSomaPrecos(List<ItemCatalogo> catalogo) {
         validarCatalogo(catalogo);
         double somaPrecos = 0.0;
         for (ItemCatalogo item : catalogo) {
