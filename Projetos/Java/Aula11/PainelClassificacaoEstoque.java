@@ -17,7 +17,7 @@ public class PainelClassificacaoEstoque {
         exibirResumo(produtos.length, totaisPorStatus);
     }
 
-    private static void validarDados(String[] produtos, int[] estoques) {
+    static void validarDados(String[] produtos, int[] estoques) {
         if (produtos == null || estoques == null || produtos.length != estoques.length) {
             throw new IllegalArgumentException("Produtos e estoques devem existir e ter o mesmo tamanho.");
         }
@@ -31,7 +31,10 @@ public class PainelClassificacaoEstoque {
         }
     }
 
-    private static String classificarEstoque(int quantidade) {
+    static String classificarEstoque(int quantidade) {
+        if (quantidade < 0 || quantidade > LIMITE_ESTOQUE_NORMAL) {
+            throw new IllegalArgumentException("Estoque deve estar entre 0 e " + LIMITE_ESTOQUE_NORMAL + ".");
+        }
         if (quantidade == 0) return "SEM ESTOQUE";
         if (quantidade <= LIMITE_REPOSICAO_URGENTE) return "REPOSIÇÃO URGENTE";
         if (quantidade <= LIMITE_ESTOQUE_CRITICO) return "ESTOQUE CRÍTICO";
