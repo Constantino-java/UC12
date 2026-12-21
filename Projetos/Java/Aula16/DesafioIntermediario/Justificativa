@@ -1,0 +1,9 @@
+Na TechStore, equipamentos físicos e serviços de instalação são elementos comercializáveis que compartilham descrição, preço e a necessidade de se apresentarem em um catálogo único. Por isso, a herança é legítima:
+
+
+ProdutoFisico é um tipo de ItemCatalogo: herda descricao, preco e apresentar(), especializando o comportamento com controle de estoque (em unidades).
+
+ServicoInstalacao é um tipo de ItemCatalogo: herda os mesmos dados básicos, mas não possui estoque físico; especializa o item com duracaoMinutos e modalidade de atendimento.   
+
+
+Em contraste, conceitos que não são especializações de item — como Pedido (que tem itens — composição) ou Cliente (que realiza um pedido — associação) — ficam fora dessa hierarquia.
