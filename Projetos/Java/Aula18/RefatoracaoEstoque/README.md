@@ -28,4 +28,4 @@ java ModuloEstoqueTestes
 
 ## Desafio avançado — auditoria
 
-A auditoria complementar está em `AuditoriaQualidadeTechStore.md`, com revisão das classes e collections das Aulas 15 a 17. Não foi introduzido MVC nesta aula.
+A auditoria complementar está em [`AuditoriaQualidadeTechStore.md`](../AuditoriaQualidadeTechStore.md), com revisão das classes e collections das Aulas 15 a 17. Não foi introduzido MVC nesta aula.
