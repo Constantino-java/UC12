@@ -16,6 +16,14 @@ O projeto reúne atividades práticas, exercícios, desafios e implementações 
 - [Workflow de validação](.github/workflows/validar-java.yml)
 - [Licença](LICENSE)
 
+## Autoria e processo de desenvolvimento
+
+Os exercícios, atividades práticas e desafios de Java deste repositório foram **realizados manualmente por Rafael Constantino**, como parte dos estudos e das atividades da Unidade Curricular 12 (UC12).
+
+O **GitHub Actions foi utilizado como ferramenta de apoio à revisão e à validação do código**. Sua finalidade foi ajudar a identificar erros que poderiam ter passado despercebidos durante o desenvolvimento manual, executar compilações e verificações automatizadas e apoiar a correção dos problemas encontrados.
+
+Portanto, a automação não criou nem realizou os exercícios no lugar do autor: ela foi empregada como recurso complementar de conferência, depuração e melhoria da qualidade do projeto. As decisões sobre as alterações e correções foram incorporadas ao repositório durante o processo de revisão.
+
 ## Objetivos de aprendizagem
 
 Ao longo das atividades, o repositório registra a prática de:
