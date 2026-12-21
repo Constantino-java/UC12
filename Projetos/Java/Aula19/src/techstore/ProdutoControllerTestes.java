@@ -19,6 +19,12 @@ public class ProdutoControllerTestes {
         testarVendaAcimaDoEstoque();
         testarProdutoInexistente();
         testarOpcaoNaoNumerica();
+<<<<<<< HEAD
+=======
+        testarQuantidadeInvalida();
+        testarCatalogoVazio();
+        testarDependenciasNulas();
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
         System.out.println("Todos os " + testes + " testes do Controller e da View passaram.");
     }
 
@@ -56,6 +62,36 @@ public class ProdutoControllerTestes {
         verificar(saida.contains("Entrada inválida"), "Menu deve tratar opção não numérica.");
     }
 
+<<<<<<< HEAD
+=======
+    private static void testarQuantidadeInvalida() {
+        ProdutoDAO dao = new ProdutoEmMemoriaDAO();
+        Produto produto = new Produto(303, "Monitor", 700.00, 4);
+        dao.salvar(produto);
+
+        String saida = executarController(dao, "2\n303\n0\n2\n303\n-1\n0\n");
+        verificar(saida.contains("Venda recusada"), "Quantidade zero ou negativa deve ser recusada.");
+        verificar(produto.getEstoque() == 4, "Quantidade inválida não pode alterar o estoque.");
+    }
+
+    private static void testarCatalogoVazio() {
+        String saida = executarController(new ProdutoEmMemoriaDAO(), "1\n0\n");
+        verificar(saida.contains("Nenhum produto cadastrado"), "Catálogo vazio deve ser informado.");
+    }
+
+    private static void testarDependenciasNulas() {
+        ProdutoView view = new ProdutoView();
+        try {
+            verificarExcecao(() -> new ProdutoController(null, view),
+                "Controller deve rejeitar DAO nulo.");
+            verificarExcecao(() -> new ProdutoController(new ProdutoEmMemoriaDAO(), null),
+                "Controller deve rejeitar View nula.");
+        } finally {
+            view.fechar();
+        }
+    }
+
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
     private static String executarController(ProdutoDAO dao, String entrada) {
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
@@ -75,6 +111,19 @@ public class ProdutoControllerTestes {
         return bytes.toString(StandardCharsets.UTF_8);
     }
 
+<<<<<<< HEAD
+=======
+    private static void verificarExcecao(Runnable acao, String mensagem) {
+        testes++;
+        try {
+            acao.run();
+        } catch (IllegalArgumentException esperado) {
+            return;
+        }
+        throw new AssertionError(mensagem);
+    }
+
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
     private static void verificar(boolean condicao, String mensagem) {
         testes++;
         if (!condicao) throw new AssertionError(mensagem);

@@ -66,11 +66,11 @@ jobs:
         working-directory: Projetos/Java/Aula07
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java Desafiodaaula.java
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
           java -cp build Atividade01 | grep -q "Telefone:"
           java -cp build Atividade02 | grep -q "Notebook"
           java -cp build Atividade03 | grep -q "CPF de teste"
-          java -cp build Desafiodaaula | grep -q "Cliente ativo:"
+          java -cp build DesafioDaAula | grep -q "Cliente ativo:"
 
       - name: Compilar exercícios da Aula 8
         working-directory: Projetos/Java/Aula08
@@ -218,10 +218,11 @@ jobs:
           javac -encoding UTF-8 -cp ../../Aula16/DesafioIntermediario/build -d build TestesSolucaoAula18.java
           java -cp build:../../Aula16/DesafioIntermediario/build TestesSolucaoAula18
 
-      - name: Compilar módulo MVC da Aula 19
+      - name: Compilar e testar aplicação MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
           mkdir -p build
           find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
           java -cp build techstore.ProdutoIntegracaoTestes
           java -cp build techstore.ProdutoControllerTestes
+          java -cp build techstore.ClienteTestes
