@@ -1,12 +1,16 @@
 name: Validar projetos Java
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-java-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
       - main
-      - "correcao/**"
-      - "revisao-completa"
-      - "revisao/**"
   pull_request:
     branches:
       - main
@@ -14,6 +18,7 @@ on:
 jobs:
   compilar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
@@ -164,6 +169,7 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
+          java -cp build:../DesafioIntermediario/build AtividadesIntegradorasMain | grep -q "Total de itens: 4"
 
       - name: Compilar exercícios e desafios da Aula 17
         working-directory: Projetos/Java/Aula17/DesafioIntermediarioAula17

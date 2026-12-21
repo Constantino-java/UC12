@@ -16,6 +16,13 @@ O catálogo especializado usa `ItemCatalogo` como classe-base e `ProdutoFisico` 
 ## Justificativa
 A relação é de especialização: um produto físico, um serviço de instalação e uma licença de software são itens comercializáveis do catálogo. Um pedido, por outro lado, não é um produto; ele contém itens e deve ser modelado por composição.
 
+## Materiais complementares
+
+- `DesafioIntermediario/Justificativa.md`: explica a hierarquia de catálogo e distingue herança, composição e associação.
+- `ExerciciosDeCompreensão.md`: registra os conceitos de herança, construtores, sobrescrita, polimorfismo e riscos de modelagem.
+- `RelatorioSemCondicionais/Relatorio-sem-condicionais.md`: descreve a estratégia do relatório polimórfico.
+- `Revisao-de-modelagem.md`: justifica por que Pedido não deve herdar de Produto.
+
 ## Execução
 A partir da pasta `DesafioIntermediario`:
 

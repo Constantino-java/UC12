@@ -1,7 +1,0 @@
-/*Veredito técnico: rejeitar a proposta
-
-Não existe relação "é um tipo de": herança exige especialização legítima. Um Pedido não é um Produto; ele agrupa produtos (e, no catálogo atual, também serviços) — uma relação de "tem um".
-
- Quebra de substituição: se Pedido estendesse Produto, qualquer método que espera um Produto passaria a aceitar um Pedido. Isso gera comportamentos incompatíveis, já que um pedido não tem estoque unitário nem um único preço de catálogo — ele consolida quantidades e preços de vários itens.
-   
-Acoplamento indevido e limite de herança simples: alterações nas regras de Produto (como controle de estoque ou atributos de logística) afetariam diretamente Pedido, dificultando a manutenção. Além disso, como Java permite apenas uma superclasse direta por classe, desperdiçar a herança com Produto impediria modelar no futuro tipos legítimos de pedido (por exemplo, pedido online e pedido presencial).*/  
