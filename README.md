@@ -41,7 +41,7 @@ Ao longo das atividades, o repositório registra a prática de:
 - testes e validações automatizadas;
 - controle de versão e documentação técnica.
 
-## Organização do repositório
+## Organização das pastas
 
 ```text
 .
