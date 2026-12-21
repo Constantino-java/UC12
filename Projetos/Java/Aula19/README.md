@@ -37,7 +37,14 @@ javac -encoding UTF-8 -d bin $(find src -name "*.java")
 java -cp bin techstore.Main
 ```
 
-## Testes automatizados\n\n- `ProdutoIntegracaoTestes`: verifica regras do domínio Produto e integração com o DAO em memória.\n- `ProdutoControllerTestes`: executa o fluxo do Controller e da View com entradas simuladas, cobrindo consulta, venda válida, venda recusada, produto inexistente e opção não numérica.\n\nO workflow executa as duas classes de teste após compilar todos os arquivos Java do módulo.\n\n## Cenários para validar
+## Testes automatizados
+
+- `ProdutoIntegracaoTestes`: verifica regras do domínio Produto e integração com o DAO em memória.
+- `ProdutoControllerTestes`: executa o fluxo do Controller e da View com entradas simuladas, cobrindo consulta, venda válida, venda recusada, produto inexistente e opção não numérica.
+
+O workflow executa as duas classes de teste após compilar todos os arquivos Java do módulo.
+
+## Cenários para validar
 
 1. Consultar o catálogo e verificar os três produtos iniciais.
 2. Vender quantidade válida do produto 101 e conferir redução do estoque.
