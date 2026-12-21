@@ -70,7 +70,7 @@ Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiv
         ├── Aula14/
         ├── Aula15/
         │   ├── DesafioIntermediario/
-        │   ├── DesafioAvançadoo/
+        │   ├── DesafioAvancado/
         │   └── Modelagem/
         ├── Aula16/
         │   ├── DesafioIntermediario/
