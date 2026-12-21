@@ -1,21 +1,35 @@
-# Java
+# Arquivos compilados e pacotes Java
 *.class
 *.jar
 *.war
 *.ear
 
-# Build e IDE
+# Diretórios de compilação e ferramentas de build
 build/
 out/
 target/
 bin/
+.gradle/
+
+# Configurações e metadados de IDEs
 .vscode/
 .idea/
 *.iml
+.classpath
+.project
+.settings/
+.factorypath
+.metadata/
 
-# Sistema operacional
+# Arquivos temporários e logs
+*.log
+*.tmp
+*.swp
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# Arquivos do sistema operacional
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
+Desktop.ini

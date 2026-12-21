@@ -1,4 +1,4 @@
-public class Desafiodaaula {
+public class DesafioDaAula {
     public static void main(String[] args) {
         String nome = "Lucas Almeida"; // Dados fictícios para demonstração.
         String cpf = "529.982.247-25"; // CPF de teste demonstrativo, não pertence ao autor.

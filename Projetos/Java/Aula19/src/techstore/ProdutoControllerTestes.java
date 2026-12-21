@@ -19,9 +19,12 @@ public class ProdutoControllerTestes {
         testarVendaAcimaDoEstoque();
         testarProdutoInexistente();
         testarOpcaoNaoNumerica();
+<<<<<<< HEAD
+=======
         testarQuantidadeInvalida();
         testarCatalogoVazio();
         testarDependenciasNulas();
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
         System.out.println("Todos os " + testes + " testes do Controller e da View passaram.");
     }
 
@@ -59,6 +62,8 @@ public class ProdutoControllerTestes {
         verificar(saida.contains("Entrada inválida"), "Menu deve tratar opção não numérica.");
     }
 
+<<<<<<< HEAD
+=======
     private static void testarQuantidadeInvalida() {
         ProdutoDAO dao = new ProdutoEmMemoriaDAO();
         Produto produto = new Produto(303, "Monitor", 700.00, 4);
@@ -86,6 +91,7 @@ public class ProdutoControllerTestes {
         }
     }
 
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
     private static String executarController(ProdutoDAO dao, String entrada) {
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
@@ -105,6 +111,8 @@ public class ProdutoControllerTestes {
         return bytes.toString(StandardCharsets.UTF_8);
     }
 
+<<<<<<< HEAD
+=======
     private static void verificarExcecao(Runnable acao, String mensagem) {
         testes++;
         try {
@@ -115,6 +123,7 @@ public class ProdutoControllerTestes {
         throw new AssertionError(mensagem);
     }
 
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
     private static void verificar(boolean condicao, String mensagem) {
         testes++;
         if (!condicao) throw new AssertionError(mensagem);

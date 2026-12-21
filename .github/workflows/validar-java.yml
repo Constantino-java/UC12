@@ -66,11 +66,11 @@ jobs:
         working-directory: Projetos/Java/Aula07
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java Desafiodaaula.java
+          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
           java -cp build Atividade01 | grep -q "Telefone:"
           java -cp build Atividade02 | grep -q "Notebook"
           java -cp build Atividade03 | grep -q "CPF de teste"
-          java -cp build Desafiodaaula | grep -q "Cliente ativo:"
+          java -cp build DesafioDaAula | grep -q "Cliente ativo:"
 
       - name: Compilar exercícios da Aula 8
         working-directory: Projetos/Java/Aula08

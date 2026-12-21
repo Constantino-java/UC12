@@ -149,62 +149,37 @@ Para atualizar a cópia local:
 git pull
 ```
 
-## Compilação e execução
-
-Os exercícios são independentes e devem ser compilados a partir de suas respectivas pastas. Não compile todas as aulas em um único diretório: diferentes atividades podem declarar classes com o mesmo nome.
-
-### Exemplo de compilação e execução — Aula 06
-
-A partir da raiz do repositório:
-
-```bash
-cd "Projetos/Java/Aula06"
-mkdir -p build
-javac -encoding UTF-8 -d build Main.java Atividade05.java PerfilDesenvolvedor.java
-java -cp build Main
-```
-
-O comando compila os três arquivos e executa a classe `Main`. Para executar outra atividade, substitua o nome da classe no comando `java`, mantendo o classpath `build`.
-
-### Compilação e execução — Aula 19
-
-A Aula 19 utiliza diretório `src` e classes organizadas em pacotes. Em ambientes Linux, macOS ou Git Bash, execute a partir da pasta da aula:
-
-```bash
-cd "Projetos/Java/Aula19"
-mkdir -p build
-find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
-java -cp build techstore.Main
-```
-
-No Windows, caso `find` e `xargs` não estejam disponíveis no terminal utilizado, utilize Git Bash ou compile os arquivos pelo terminal integrado do VS Code.
-
-### Execução pelo Visual Studio Code
-
-1. Abra a pasta do repositório ou a pasta da aula desejada.
-2. Aguarde a inicialização do Java Language Server.
-3. Abra a classe que contém `public static void main(String[] args)`.
-4. Selecione **Run** para executar ou **Debug** para depurar.
-5. Confira a saída no terminal integrado.
-
 ## Integração contínua (GitHub Actions)
 
-O workflow [Validar projetos Java](.github/workflows/validar-java.yml) é acionado quando há atualizações na branch `main` e em pull requests direcionados à branch principal.
+O repositório utiliza o **GitHub Actions** para executar verificações automatizadas a cada atualização enviada à branch `main` e em pull requests direcionados a essa branch. O workflow [Validar projetos Java](.github/workflows/validar-java.yml) centraliza essas rotinas e ajuda a identificar problemas de compilação e comportamento antes da integração das alterações.
 
-A rotina utiliza Ubuntu e Java 17 para compilar os exercícios das Aulas 05 a 19. Também executa verificações de saída e testes automatizados em cenários selecionados, incluindo:
+### Etapas da validação
 
-- execução de exemplos e desafios das aulas iniciais;
-- quantidades processadas e fechamento de lotes na Aula 10;
-- encerramento por fim de entrada em programas da Aula 14;
-- regras de pedido e estoque na Aula 15;
-- cenários de herança e polimorfismo na Aula 16;
-- testes de abstração e comprovantes na Aula 17;
-- testes do módulo de estoque e da solução polimórfica refatorada na Aula 18;
-- testes de integração do módulo de produtos na Aula 19.
+A execução ocorre em um ambiente Ubuntu com **Java 17 (Eclipse Temurin)** e contempla:
 
-Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-java/UC12/actions).
+1. **Preparação do ambiente:** checkout do repositório e configuração do JDK 17.
+2. **Comparação de referência da Aula 18:** recuperação de uma versão anterior do exercício e execução dos testes de comparação, permitindo conferir o comportamento da solução refatorada em relação à implementação de referência.
+3. **Compilação:** compilação dos exercícios e projetos Java das Aulas 05 a 19, respeitando a organização de cada atividade.
+4. **Verificações de execução:** execução de programas com entradas controladas e conferência de resultados esperados, como mensagens, totais, quantidades e encerramento de processamento.
+5. **Testes automatizados:** execução das classes de teste existentes para validar regras de negócio, estruturas e comportamentos específicos.
 
-**Como interpretar o resultado:** uma execução bem-sucedida indica que as etapas configuradas no workflow foram concluídas. Isso não representa uma prova formal de ausência de defeitos nem garante que todos os requisitos pedagógicos e todos os cenários possíveis tenham sido testados.
+Entre as verificações incluídas estão os exercícios de estruturas de repetição e processamento em lotes, coleções e tratamento de entradas, regras de pedidos e estoque, herança e polimorfismo, abstração, refatoração do módulo de estoque e testes da aplicação MVC da Aula 19.
+
+### Acompanhamento dos resultados
+
+As execuções podem ser consultadas na aba [Actions do GitHub](https://github.com/Constantino-java/UC12/actions). Cada execução apresenta o resultado das etapas configuradas:
+
+- **Sucesso:** todas as etapas executadas naquele workflow foram concluídas sem falhas.
+- **Falha:** pelo menos uma etapa encontrou um erro; os registros (*logs*) ajudam a localizar o comando ou teste responsável.
+- **Cancelado:** a execução foi interrompida, por exemplo, quando uma execução mais recente da mesma referência substituiu a anterior.
+
+O workflow possui limite de tempo por execução e controle de concorrência para evitar validações redundantes da mesma referência.
+
+### Escopo e limites
+
+A automação é uma **ferramenta complementar de revisão**, não substitui a análise do código nem a conferência dos enunciados e materiais didáticos. Um resultado bem-sucedido confirma somente que as verificações configuradas foram concluídas; não garante ausência total de defeitos, cobertura de todos os cenários possíveis ou atendimento integral a requisitos que não estejam automatizados.
+
+Os exercícios foram desenvolvidos manualmente pelo autor. O GitHub Actions é utilizado para apoiar a compilação, a execução de verificações e a identificação de possíveis erros durante a revisão.
 
 ## Boas práticas adotadas
 
