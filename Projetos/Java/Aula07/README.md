@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Aula 07 — Variáveis, constantes e tipos de dados
 
 Esta aula demonstra a declaração e a utilização de variáveis, tipos primitivos, `String` e constantes em exemplos contextualizados na TechStore.
@@ -33,6 +34,8 @@ java -cp build Desafiodaaula
 - Concatenação e formatação de saída.
 - Nomes descritivos e convenções de nomenclatura.
 =======
+=======
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 # Aula 07 — Variáveis, constantes e tipos de dados em Java
 
 ## Objetivo
@@ -94,4 +97,7 @@ java -cp build DesafioDaAula
 - O desafio utiliza `String`, `int`, `double` e `boolean`.
 - As informações são exibidas com `System.out.println()` ou `System.out.printf()`.
 - A constante de limite de crédito é declarada com `final`.
+<<<<<<< HEAD
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc

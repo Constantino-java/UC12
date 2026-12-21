@@ -1,10 +1,14 @@
 # UC12 — Desenvolvimento de Aplicações com Java
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à manutenção e à documentação de aplicações desktop com Java.
 =======
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à revisão e à documentação de programas e aplicações em Java.
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à revisão e à documentação de programas e aplicações em Java.
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 
 O projeto reúne atividades práticas, exercícios, desafios e implementações organizadas das **Aulas 05 a 19**. Os exemplos utilizam a **TechStore**, uma loja fictícia de tecnologia, como contexto para trabalhar cadastro de produtos, pedidos, estoque, atendimento e regras de negócio.
 
@@ -17,10 +21,14 @@ O projeto reúne atividades práticas, exercícios, desafios e implementações 
 - [Documentação das aulas](Documentação/)
 - [Projetos Java — Aulas 05 a 19](Projetos/Java/)
 <<<<<<< HEAD
+<<<<<<< HEAD
 - [Projeto integrador](Projetointegrador/)
 =======
 - [Projeto integrador](ProjetoIntegrador/)
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+- [Projeto integrador](ProjetoIntegrador/)
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 - [Workflow de validação](.github/workflows/validar-java.yml)
 - [Licença](LICENSE)
 
@@ -50,10 +58,14 @@ Ao longo das atividades, o repositório registra a prática de:
 - controle de versão e documentação técnica.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 ## Organização das pastas
 =======
 ## Organização do repositório
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+## Organização do repositório
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 
 ```text
 .
@@ -63,10 +75,14 @@ Ao longo das atividades, o repositório registra a prática de:
 ├── Documentação/
 │   └── Pacotes do aluno — Aulas 05 a 19 (PDF)
 <<<<<<< HEAD
+<<<<<<< HEAD
 ├── Projetointegrador/
 =======
 ├── ProjetoIntegrador/
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+├── ProjetoIntegrador/
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 │   └── Documentos integradores de Banco de Dados e Algoritmos
 ├── Projetos/
 │   └── Java/
@@ -165,6 +181,7 @@ Para atualizar a cópia local:
 git pull
 ```
 
+<<<<<<< HEAD
 ## Compilação e execução
 
 Os exercícios são independentes e devem ser compilados a partir de suas respectivas pastas. Não compile todas as aulas em um único diretório: diferentes atividades podem declarar classes com o mesmo nome.
@@ -221,6 +238,39 @@ A rotina utiliza Ubuntu e Java 17 para compilar os exercícios das Aulas 05 a 19
 Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-java/UC12/actions).
 
 **Como interpretar o resultado:** uma execução bem-sucedida indica que as etapas configuradas no workflow foram concluídas. Isso não representa uma prova formal de ausência de defeitos nem garante que todos os requisitos pedagógicos e todos os cenários possíveis tenham sido testados.
+=======
+## Integração contínua (GitHub Actions)
+
+O repositório utiliza o **GitHub Actions** para executar verificações automatizadas a cada atualização enviada à branch `main` e em pull requests direcionados a essa branch. O workflow [Validar projetos Java](.github/workflows/validar-java.yml) centraliza essas rotinas e ajuda a identificar problemas de compilação e comportamento antes da integração das alterações.
+
+### Etapas da validação
+
+A execução ocorre em um ambiente Ubuntu com **Java 17 (Eclipse Temurin)** e contempla:
+
+1. **Preparação do ambiente:** checkout do repositório e configuração do JDK 17.
+2. **Comparação de referência da Aula 18:** recuperação de uma versão anterior do exercício e execução dos testes de comparação, permitindo conferir o comportamento da solução refatorada em relação à implementação de referência.
+3. **Compilação:** compilação dos exercícios e projetos Java das Aulas 05 a 19, respeitando a organização de cada atividade.
+4. **Verificações de execução:** execução de programas com entradas controladas e conferência de resultados esperados, como mensagens, totais, quantidades e encerramento de processamento.
+5. **Testes automatizados:** execução das classes de teste existentes para validar regras de negócio, estruturas e comportamentos específicos.
+
+Entre as verificações incluídas estão os exercícios de estruturas de repetição e processamento em lotes, coleções e tratamento de entradas, regras de pedidos e estoque, herança e polimorfismo, abstração, refatoração do módulo de estoque e testes da aplicação MVC da Aula 19.
+
+### Acompanhamento dos resultados
+
+As execuções podem ser consultadas na aba [Actions do GitHub](https://github.com/Constantino-java/UC12/actions). Cada execução apresenta o resultado das etapas configuradas:
+
+- **Sucesso:** todas as etapas executadas naquele workflow foram concluídas sem falhas.
+- **Falha:** pelo menos uma etapa encontrou um erro; os registros (*logs*) ajudam a localizar o comando ou teste responsável.
+- **Cancelado:** a execução foi interrompida, por exemplo, quando uma execução mais recente da mesma referência substituiu a anterior.
+
+O workflow possui limite de tempo por execução e controle de concorrência para evitar validações redundantes da mesma referência.
+
+### Escopo e limites
+
+A automação é uma **ferramenta complementar de revisão**, não substitui a análise do código nem a conferência dos enunciados e materiais didáticos. Um resultado bem-sucedido confirma somente que as verificações configuradas foram concluídas; não garante ausência total de defeitos, cobertura de todos os cenários possíveis ou atendimento integral a requisitos que não estejam automatizados.
+
+Os exercícios foram desenvolvidos manualmente pelo autor. O GitHub Actions é utilizado para apoiar a compilação, a execução de verificações e a identificação de possíveis erros durante a revisão.
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 
 ## Boas práticas adotadas
 
@@ -240,10 +290,14 @@ Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-
 
 - **Documentação das aulas:** a pasta [Documentação](Documentação/) contém os pacotes do aluno em PDF utilizados como referência para as Aulas 05 a 19. Os nomes originais dos arquivos foram preservados.
 <<<<<<< HEAD
+<<<<<<< HEAD
 - **Projeto integrador:** a pasta [Projetointegrador](Projetointegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
 =======
 - **Projeto integrador:** a pasta [ProjetoIntegrador](ProjetoIntegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
 >>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
+=======
+- **Projeto integrador:** a pasta [ProjetoIntegrador](ProjetoIntegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 
 ## Licença
 

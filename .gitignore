@@ -1,14 +1,23 @@
+<<<<<<< HEAD
 # Java
+=======
+# Arquivos compilados e pacotes Java
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 *.class
 *.jar
 *.war
 *.ear
 
+<<<<<<< HEAD
 # Build e IDE
+=======
+# Diretórios de compilação e ferramentas de build
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
 build/
 out/
 target/
 bin/
+<<<<<<< HEAD
 .vscode/
 .idea/
 *.iml
@@ -19,3 +28,29 @@ Thumbs.db
 
 # Logs
 *.log
+=======
+.gradle/
+
+# Configurações e metadados de IDEs
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.metadata/
+
+# Arquivos temporários e logs
+*.log
+*.tmp
+*.swp
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+>>>>>>> 45e3c80359b24f53bf86d9710faea1288254c5fc
