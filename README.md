@@ -1,43 +1,117 @@
 # UC12 — Desenvolvimento de Aplicativos Desktop em Java
 
-Repositório de estudos, atividades práticas, desafios e projetos desenvolvidos na **Unidade Curricular 12 (UC12)**, relacionada à codificação, manutenção e documentação de aplicativos computacionais para desktop.
+Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à manutenção e à documentação de aplicações desktop com Java.
 
-As atividades estão organizadas por aula e utilizam situações de uma loja fictícia de tecnologia, a **TechStore**, como contexto para exemplos de cadastro, produtos, pedidos, estoque e atendimento.
+O projeto reúne atividades práticas, exercícios, desafios e implementações organizadas das **Aulas 05 a 19**. Os exemplos utilizam a **TechStore**, uma loja fictícia de tecnologia, como contexto para trabalhar cadastro de produtos, pedidos, estoque, atendimento e regras de negócio.
 
-## Objetivos do repositório
+> **Objetivo:** manter em um único lugar o material de estudo, os códigos-fonte, a documentação de apoio e as verificações automatizadas desenvolvidas ao longo da UC12.
 
-- Organizar os exercícios e desafios das Aulas 05 a 19.
-- Registrar exemplos de código e conceitos trabalhados durante a UC12.
-- Praticar sintaxe Java, lógica de programação, estruturas de dados e orientação a objetos.
-- Exercitar validação de dados, tratamento de erros, testes e organização de código.
-- Manter instruções suficientes para abrir, compilar e executar os projetos.
-- Verificar automaticamente a compilação e os principais comportamentos por meio do GitHub Actions.
+---
 
-## Materiais de referência e projeto integrador
+## Navegação rápida
 
-- **Documentação:** PDFs dos pacotes do aluno das Aulas 05 a 19, utilizados como referência para as atividades. O PDF da Aula 19 mantém o nome original recebido, inclusive o sufixo `(1)`, para preservar o arquivo fornecido.
-- **Projeto integrador:** documentos de Banco de Dados e Algoritmos ficam em `Projetointegrador/`. Esses arquivos são entregas complementares e não fazem parte da compilação automatizada dos exercícios Java.
+- [Documentação das aulas](Documentação/)
+- [Projetos Java — Aulas 05 a 19](Projetos/Java/)
+- [Projeto integrador](Projetointegrador/)
+- [Workflow de validação](.github/workflows/validar-java.yml)
+- [Licença](LICENSE)
+
+## Objetivos de aprendizagem
+
+Ao longo das atividades, o repositório registra a prática de:
+
+- fundamentos da linguagem Java e lógica de programação;
+- variáveis, tipos de dados, operadores e estruturas de controle;
+- arrays, matrizes e estruturas de dados;
+- programação orientada a objetos, encapsulamento, herança, abstração e polimorfismo;
+- organização de aplicações em classes, pacotes e camadas;
+- validação de entradas, tratamento de exceções e regras de negócio;
+- testes e validações automatizadas;
+- controle de versão e documentação técnica.
+
+## Organização do repositório
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── validar-java.yml
+├── Documentação/
+│   └── Pacotes do aluno — Aulas 05 a 19 (PDF)
+├── Projetointegrador/
+│   └── Documentos integradores de Banco de Dados e Algoritmos
+├── Projetos/
+│   └── Java/
+│       ├── Aula05/
+│       ├── Aula06/
+│       ├── Aula07/
+│       ├── Aula08/
+│       ├── Aula09/
+│       ├── Aula10/
+│       ├── Aula11/
+│       ├── Aula12/
+│       ├── Aula13/
+│       ├── Aula14/
+│       ├── Aula15/
+│       │   ├── DesafioIntermediario/
+│       │   ├── DesafioAvancado/
+│       │   └── Modelagem/
+│       ├── Aula16/
+│       │   ├── DesafioIntermediario/
+│       │   └── RelatorioSemCondicionais/
+│       ├── Aula17/
+│       │   └── DesafioIntermediarioAula17/
+│       ├── Aula18/
+│       │   └── RefatoracaoEstoque/
+│       └── Aula19/
+│           └── src/
+└── LICENSE
+```
+
+Cada diretório de aula contém os arquivos-fonte correspondentes e, quando disponível, um README com instruções específicas. As atividades são mantidas separadas porque podem conter classes com nomes iguais, mas com objetivos e implementações diferentes.
+
+### Conteúdo por aula
+
+| Aula | Conteúdos e práticas |
+|---|---|
+| [05](Projetos/Java/Aula05/) | Preparação do ambiente Java e primeiros passos no VS Code |
+| [06](Projetos/Java/Aula06/) | JDK, JRE, JVM, estrutura de um programa, compilação e execução |
+| [07](Projetos/Java/Aula07/) | Variáveis, tipos de dados, constantes e saída de informações |
+| [08](Projetos/Java/Aula08/) | Operadores aritméticos, relacionais e lógicos |
+| [09](Projetos/Java/Aula09/) | Estruturas condicionais e seleção com `switch` |
+| [10](Projetos/Java/Aula10/) | Estruturas de repetição e processamento em lotes |
+| [11](Projetos/Java/Aula11/) | Arrays, percorrimento de dados e classificação de estoque |
+| [12](Projetos/Java/Aula12/) | Matrizes, ocupação e indicadores de depósito |
+| [13](Projetos/Java/Aula13/) | Classes, conversões de tipos e regras de cadastro e estoque |
+| [14](Projetos/Java/Aula14/) | Filas, pilhas, conjuntos, mapas e tratamento de exceções |
+| [15](Projetos/Java/Aula15/) | Modelagem de cliente, produto e pedido; regras de negócio e testes |
+| [16](Projetos/Java/Aula16/) | Herança, especialização e polimorfismo |
+| [17](Projetos/Java/Aula17/) | Abstração, classes abstratas, interfaces e comprovantes |
+| [18](Projetos/Java/Aula18/) | Refatoração de regras de estoque e testes do módulo |
+| [19](Projetos/Java/Aula19/) | Organização em camadas, MVC, DAO e integração do módulo de produtos |
+
+A tabela apresenta uma visão geral. Para consultar enunciados, requisitos e exemplos, utilize os PDFs correspondentes em [Documentação](Documentação/) e os arquivos da respectiva aula.
 
 ## Tecnologias e ferramentas
 
-| Ferramenta | Uso |
+| Tecnologia ou ferramenta | Finalidade |
 |---|---|
-| Java JDK 17 | Compilar e executar os programas |
-| Visual Studio Code | Editar, executar e depurar código Java |
-| Extension Pack for Java | Suporte Java no VS Code |
-| Git | Controle de versão local |
-| GitHub | Hospedagem e colaboração |
-| GitHub Actions | Compilação e verificações automatizadas |
+| **Java JDK 17** | Compilação e execução dos exercícios |
+| **Visual Studio Code** | Edição, execução e depuração |
+| **Extension Pack for Java** | Suporte ao desenvolvimento Java no VS Code |
+| **Git** | Controle de versão |
+| **GitHub** | Hospedagem do código e acompanhamento do projeto |
+| **GitHub Actions** | Compilação e verificações automatizadas |
 
-> É necessário instalar o **JDK**, não apenas o JRE, pois os exercícios precisam do compilador `javac`.
+O ambiente de validação utiliza **Java 17 (Eclipse Temurin)**. Recomenda-se utilizar a mesma versão para reproduzir localmente os resultados do workflow. É necessário instalar o **JDK**, que inclui o compilador `javac`; o JRE isoladamente não é suficiente.
 
-## Pré-requisitos
+## Pré-requisitos e configuração
 
-1. Instale o JDK 17 ou uma versão compatível.
-2. Instale o Visual Studio Code.
-3. No VS Code, instale a extensão **Extension Pack for Java**.
-4. Instale o Git para clonar e atualizar o repositório.
-5. Verifique a instalação no terminal:
+1. Instale o [Java JDK 17](https://adoptium.net/temurin/releases/?version=17).
+2. Instale o [Visual Studio Code](https://code.visualstudio.com/).
+3. No VS Code, instale o **Extension Pack for Java**.
+4. Instale o [Git](https://git-scm.com/).
+5. Abra um terminal e confira as versões:
 
 ```bash
 java -version
@@ -45,86 +119,43 @@ javac -version
 git --version
 ```
 
-Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiverem, configure a variável de ambiente `PATH` e, quando necessário, `JAVA_HOME`.
+Os comandos `java` e `javac` devem estar disponíveis no terminal. Caso não estejam, configure as variáveis de ambiente `PATH` e, se necessário, `JAVA_HOME`.
 
-## Estrutura do repositório
+## Como obter o projeto
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── validar-java.yml
-├── Documentação/              # PDFs de referência das Aulas 05 a 19
-├── Projetointegrador/         # Entregas integradoras de Banco de Dados e Algoritmos
-└── Projetos/
-    └── Java/
-        ├── Aula05/
-        ├── Aula06/
-        ├── Aula07/
-        ├── Aula08/
-        ├── Aula09/
-        ├── Aula10/
-        ├── Aula11/
-        ├── Aula12/
-        ├── Aula13/
-        ├── Aula14/
-        ├── Aula15/
-        │   ├── DesafioIntermediario/
-        │   ├── DesafioAvancado/
-        │   └── Modelagem/
-        ├── Aula16/
-        │   ├── DesafioIntermediario/
-        │   └── RelatorioSemCondicionais/
-        ├── Aula17/
-        │   └── DesafioIntermediarioAula17/
-        ├── Aula18/
-        │   └── RefatoracaoEstoque/
-        └── Aula19/
-            └── src/
+Clone o repositório e acesse a pasta:
+
+```bash
+git clone https://github.com/Constantino-java/UC12.git
+cd UC12
 ```
 
-A pasta `Documentação` reúne os PDFs de referência das Aulas 05 a 19. `Projetointegrador` mantém os documentos das entregas integradoras de Banco de Dados e Algoritmos. Cada aula possui arquivos-fonte e, quando aplicável, um README local com orientações específicas. As pastas principais seguem o padrão `Aula05` a `Aula19`, sem diretórios alternativos com espaços no número da aula. Algumas subpastas mantêm nomes históricos para não quebrar referências do workflow; respeite maiúsculas, minúsculas e acentos ao executar comandos.
+Para atualizar a cópia local:
 
-## Conteúdo por aula
+```bash
+git pull
+```
 
-| Aula | Conteúdo principal trabalhado |
-|---|---|
-| 05 | Preparação do ambiente de desenvolvimento Java e uso do VS Code |
-| 06 | JDK, JRE, JVM, primeiro programa, compilação e execução |
-| 07 | Variáveis, tipos de dados, constantes e saída de informações |
-| 08 | Operadores aritméticos, relacionais e lógicos |
-| 09 | Estruturas condicionais e seleção com `switch` |
-| 10 | Estruturas de repetição e processamento em lotes |
-| 11 | Arrays, percorrer coleções e classificação de estoque |
-| 12 | Matrizes, ocupação e indicadores de depósito |
-| 13 | Organização de classes e regras de cadastro/estoque |
-| 14 | Estruturas de dados, filas, pilhas, conjuntos, mapas e tratamento de exceções |
-| 15 | Modelagem de cliente, produto e pedido; regras de negócio e testes |
-| 16 | Herança, especialização e polimorfismo |
-| 17 | Abstração, classes abstratas e interfaces |
-| 18 | Refatoração de regras de estoque e testes do módulo |
-| 19 | Organização em camadas, MVC, Model/DAO e integração do módulo de produtos |
+## Compilação e execução
 
-A tabela resume os assuntos centrais; consulte os arquivos de cada aula para ver enunciados, exemplos e detalhes de implementação.
+Os exercícios são independentes e devem ser compilados a partir de suas respectivas pastas. Não compile todas as aulas em um único diretório: diferentes atividades podem declarar classes com o mesmo nome.
 
-## Como compilar e executar
+### Exemplo — Aula 06
 
-### Exercício Java simples
-
-Entre na pasta da aula e compile a classe que contém o método `main`. Exemplo:
+A partir da raiz do repositório:
 
 ```bash
 cd "Projetos/Java/Aula06"
 mkdir -p build
-javac -encoding UTF-8 -d build Main.java
+javac -encoding UTF-8 -d build Main.java Atividade05.java PerfilDesenvolvedor.java
 java -cp build Main
 ```
 
-Substitua `Main.java` pelo nome do arquivo desejado. Se uma atividade utilizar mais de uma classe, informe todos os arquivos necessários ao `javac` ou compile os arquivos dependentes em conjunto.
+O comando compila os três arquivos e executa a classe `Main`. Para executar outra atividade, substitua o nome da classe no comando `java`, mantendo o classpath `build`.
 
-### Aula 19 — módulo organizado em pacotes
+### Aula 19 — projeto organizado em pacotes
 
-A Aula 19 utiliza código-fonte dentro de `src` e classes organizadas em pacotes. A partir da pasta da aula:
+A Aula 19 utiliza diretório `src` e classes organizadas em pacotes. Em ambientes Linux, macOS ou Git Bash, execute a partir da pasta da aula:
 
 ```bash
 cd "Projetos/Java/Aula19"
@@ -133,64 +164,54 @@ find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
 java -cp build techstore.Main
 ```
 
-Se estiver no Windows e não possuir `find`/`xargs`, compile os arquivos pelo terminal integrado do VS Code ou utilize um ambiente Bash, como Git Bash.
+No Windows, caso `find` e `xargs` não estejam disponíveis, utilize Git Bash ou compile os arquivos pelo terminal integrado do VS Code.
 
-### No Visual Studio Code
+### Execução pelo Visual Studio Code
 
-1. Abra a pasta do repositório ou a pasta da aula.
-2. Aguarde o Java Language Server concluir a importação.
-3. Abra o arquivo que contém `public static void main(String[] args)`.
-4. Utilize **Run** para executar ou **Debug** para depurar.
+1. Abra a pasta do repositório ou a pasta da aula desejada.
+2. Aguarde a inicialização do Java Language Server.
+3. Abra a classe que contém `public static void main(String[] args)`.
+4. Selecione **Run** para executar ou **Debug** para depurar.
 5. Confira a saída no terminal integrado.
 
-**Importante:** exercícios de aulas diferentes podem possuir classes com o mesmo nome (por exemplo, `Atividade01`). Por isso, compile cada aula separadamente e evite colocar todos os arquivos em um único diretório de compilação.
+## Integração contínua — GitHub Actions
 
-## Validação automatizada — GitHub Actions
+O workflow [Validar projetos Java](.github/workflows/validar-java.yml) é acionado quando há atualizações na branch `main` e em pull requests direcionados à branch principal.
 
-O workflow [Validar projetos Java](.github/workflows/validar-java.yml) é executado em atualizações da branch principal `main` e em pull requests direcionados à `main`.
-
-Ele utiliza Java 17 e verifica a compilação dos exercícios das Aulas 05 a 19. Também executa verificações de saída e testes automatizados em partes do projeto, incluindo:
+A rotina utiliza Ubuntu e Java 17 para compilar os exercícios das Aulas 05 a 19. Também executa verificações de saída e testes automatizados em cenários selecionados, incluindo:
 
 - execução de exemplos e desafios das aulas iniciais;
-- quantidades e fechamento de lotes no desafio da Aula 10;
-- encerramento seguro por fim de entrada em programas da Aula 14;
+- quantidades processadas e fechamento de lotes na Aula 10;
+- encerramento por fim de entrada em programas da Aula 14;
 - regras de pedido e estoque na Aula 15;
-- testes de abstração na Aula 17;
+- cenários de herança e polimorfismo na Aula 16;
+- testes de abstração e comprovantes na Aula 17;
 - testes do módulo de estoque na Aula 18;
 - testes de integração do módulo de produtos na Aula 19.
 
-Consulte a aba [Actions](../../actions) para verificar o resultado de cada execução. Uma compilação bem-sucedida confirma que os arquivos cobertos pelo workflow compilam; não significa, por si só, que todos os requisitos pedagógicos ou todos os cenários possíveis foram testados.
+Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-java/UC12/actions).
 
-## Boas práticas e observações
+**Como interpretar o resultado:** uma execução bem-sucedida indica que as etapas configuradas no workflow foram concluídas. Isso não representa uma prova formal de ausência de defeitos nem garante que todos os requisitos pedagógicos e todos os cenários possíveis tenham sido testados.
 
-- Leia o enunciado da atividade antes de executar ou modificar o código.
-- Mantenha cada exercício na pasta correspondente à aula.
-- Utilize nomes claros para classes, métodos e variáveis.
-- Valide entradas e estados antes de alterar dados importantes.
-- Evite duplicação de regras de negócio e prefira métodos com responsabilidades bem definidas.
-- Acrescente testes quando uma regra puder produzir resultados incorretos em casos-limite.
-- Não versione senhas, tokens, chaves, credenciais ou dados pessoais reais.
-- Os dados pessoais usados nos exemplos devem ser fictícios.
-- O DAO em memória da Aula 19 serve para demonstrar a separação de responsabilidades; não representa persistência em banco de dados.
+## Boas práticas adotadas
 
-## Fluxo básico com Git
+- Manter cada atividade no diretório correspondente à aula.
+- Preservar a separação entre exercícios independentes.
+- Utilizar nomes descritivos para classes, métodos e variáveis.
+- Validar entradas e estados antes de modificar dados.
+- Manter responsabilidades bem definidas e evitar duplicação de regras.
+- Criar testes para regras de negócio e casos-limite relevantes.
+- Não versionar senhas, tokens, chaves ou credenciais.
+- Utilizar apenas dados fictícios nos exemplos.
+- Conferir as alterações e o resultado das validações antes de integrá-las à branch principal.
 
-Para obter o projeto:
+**Observação sobre a Aula 19:** o DAO utilizado no projeto é mantido em memória para demonstrar a separação de responsabilidades. Ele não implementa persistência em um banco de dados.
 
-```bash
-git clone https://github.com/Constantino-java/UC12.git
-cd UC12
-```
+## Materiais de referência e projeto integrador
 
-Para consultar alterações e atualizar a cópia local:
+- **Documentação das aulas:** a pasta [Documentação](Documentação/) contém os pacotes do aluno em PDF utilizados como referência para as Aulas 05 a 19. Os nomes originais dos arquivos foram preservados.
+- **Projeto integrador:** a pasta [Projetointegrador](Projetointegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
 
-```bash
-git status
-git pull
-```
+## Licença
 
-Antes de enviar alterações, confira os arquivos modificados, execute os exercícios afetados e verifique o resultado do GitHub Actions.
-
-## Licença e uso
-
-Este repositório está publicado sob a licença **MIT**, conforme o arquivo [`LICENSE`](LICENSE). O material didático de terceiros (como os pacotes do aluno em PDF) pode estar sujeito a direitos e condições próprios; a presença desses arquivos no repositório não altera os direitos autorais de seus respectivos titulares.
+Este repositório está disponibilizado sob a licença [MIT](LICENSE). Os materiais didáticos de terceiros, incluindo os PDFs dos pacotes do aluno, podem estar sujeitos a direitos autorais e condições próprias. A inclusão desses arquivos no repositório não altera os direitos de seus respectivos titulares.
