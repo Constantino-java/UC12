@@ -57,7 +57,7 @@ public class ProdutoIntegracaoTestes {
         verificar("Mouse".equals(new Produto(208, "  Mouse  ", 10.0, 1).getNome()),
             "Nome do produto deve ser normalizado removendo espaços externos.");
 
-        System.out.println("Todos os testes de integração MVC/DAO passaram.");
+        System.out.println("Todos os testes de integração do domínio e DAO passaram.");
     }
 
     private static void verificar(boolean condicao, String mensagem) {
