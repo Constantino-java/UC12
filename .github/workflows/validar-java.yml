@@ -1,5 +1,12 @@
 name: Validar projetos Java
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-java-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -11,6 +18,7 @@ on:
 jobs:
   compilar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
