@@ -142,7 +142,7 @@ jobs:
           javac -encoding UTF-8 -d build Cliente.java Produto.java DesafioIntermediarioMain.java
 
       - name: Compilar desafio avançado da Aula 15
-        working-directory: Projetos/Java/Aula15/DesafioAvançadoo
+        working-directory: Projetos/Java/Aula15/DesafioAvancado
         run: |
           mkdir -p build
           javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java PedidoTestes.java
