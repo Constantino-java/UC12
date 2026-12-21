@@ -8,7 +8,7 @@
 
 ## Atividade prática 02 — primeiro programa
 
-Salve como `Main.java`:
+Arquivo: `Main.java`.
 
 ```java
 public class Main {
@@ -18,11 +18,18 @@ public class Main {
 }
 ```
 
-Execute pelo botão Run do VS Code.
+Execute pelo botão **Run** do VS Code ou pelo terminal:
+
+```bash
+javac Main.java
+java Main
+```
+
+Resultado esperado: `Olá UC12`.
 
 ## Atividade prática 03 — compilação manual
 
-No terminal, dentro da pasta que contém `Main.java`:
+Dentro da pasta `Projetos/Java/Aula06`, execute:
 
 ```bash
 javac Main.java
@@ -33,59 +40,33 @@ A compilação cria `Main.class`, que contém bytecode. O comando `java Main` in
 
 ## Atividade prática 04 — estrutura do programa
 
-No exemplo acima:
+No exemplo `Main.java`:
 - Classe: `Main`.
 - Método de entrada: `public static void main(String[] args)`.
 - Instrução de saída: `System.out.println("Olá UC12");`.
 
-## Atividade prática 05 — personalização
+## Atividade prática 05 — personalização da saída
 
-O programa deve exibir nome, cidade, curso e turma. O exemplo utiliza dados fictícios, que podem ser substituídos pelos dados que o estudante deseja apresentar.
+O arquivo `Atividade05.java` exibe nome, cidade, curso e turma com dados do autor do repositório.
 
-Arquivo: `Atividade05.java`.
-
-```java
-public class Atividade05 {
-    public static void main(String[] args) {
-        System.out.println("Nome: Marina Oliveira (dado fictício)");
-        System.out.println("Cidade: Porto Alegre - RS");
-        System.out.println("Curso: Técnico em Desenvolvimento de Sistemas");
-        System.out.println("Turma: UC12 - Desenvolvimento de Sistemas");
-    }
-}
-```
-
-Compile e execute na pasta do arquivo:
+Compile e execute:
 
 ```bash
-javac Atividade05.java
+javac -encoding UTF-8 Atividade05.java
 java Atividade05
 ```
 
 ## Desafio — perfil do desenvolvedor
 
-O desafio apresenta um perfil profissional usando instruções de saída.
-
-Arquivo: `PerfilDesenvolvedor.java`.
-
-```java
-public class PerfilDesenvolvedor {
-    public static void main(String[] args) {
-        System.out.println("PERFIL DO DESENVOLVEDOR");
-        System.out.println("Nome: Marina Oliveira (dado fictício)");
-        System.out.println("Cidade: Porto Alegre - RS");
-        System.out.println("Curso: Técnico em Desenvolvimento de Sistemas");
-        System.out.println("Objetivo Profissional: atuar no desenvolvimento de software.");
-        System.out.println("********************************");
-    }
-}
-```
+O arquivo `PerfilDesenvolvedor.java` apresenta o perfil profissional de Rafael Constantino por meio de múltiplas instruções `System.out.println()`.
 
 Compile e execute:
 
 ```bash
-javac PerfilDesenvolvedor.java
+javac -encoding UTF-8 PerfilDesenvolvedor.java
 java PerfilDesenvolvedor
 ```
 
-Cada exemplo é independente. Compile o arquivo correspondente à classe pública; não misture exemplos diferentes em um mesmo arquivo.
+## Organização e execução
+
+Cada arquivo contém uma classe pública independente. Compile o arquivo correspondente à classe que deseja executar e permaneça na pasta `Projetos/Java/Aula06`. Não misture exemplos diferentes em um mesmo arquivo.
