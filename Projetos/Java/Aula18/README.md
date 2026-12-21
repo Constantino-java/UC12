@@ -43,6 +43,6 @@ java -cp build ModuloEstoqueTestes
 
 ## Desafio avançado: auditoria de qualidade
 
-A auditoria complementar das classes e coleções das Aulas 15 a 17 está documentada em `AuditoriaQualidadeTechStore.md`. Ela deve ser lida como material complementar, separado da implementação do módulo de estoque.
+A auditoria complementar das classes e coleções das Aulas 15 a 17 está documentada em [`AuditoriaQualidadeTechStore.md`](AuditoriaQualidadeTechStore.md). Ela deve ser lida como material complementar, separado da implementação do módulo de estoque.
 
 O MVC não é introduzido nesta aula; a organização em camadas é trabalhada na Aula 19.
