@@ -13,6 +13,11 @@ As atividades estão organizadas por aula e utilizam situações de uma loja fic
 - Manter instruções suficientes para abrir, compilar e executar os projetos.
 - Verificar automaticamente a compilação e os principais comportamentos por meio do GitHub Actions.
 
+## Materiais de referência e projeto integrador
+
+- **Documentação:** PDFs dos pacotes do aluno das Aulas 05 a 19, utilizados como referência para as atividades. O PDF da Aula 19 mantém o nome original recebido, inclusive o sufixo `(1)`, para preservar o arquivo fornecido.
+- **Projeto integrador:** documentos de Banco de Dados e Algoritmos ficam em `Projetointegrador/`. Esses arquivos são entregas complementares e não fazem parte da compilação automatizada dos exercícios Java.
+
 ## Tecnologias e ferramentas
 
 | Ferramenta | Uso |
@@ -49,7 +54,8 @@ Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiv
 ├── .github/
 │   └── workflows/
 │       └── validar-java.yml
-├── Documentação/
+├── Documentação/              # PDFs de referência das Aulas 05 a 19
+├── Projetointegrador/         # Entregas integradoras de Banco de Dados e Algoritmos
 └── Projetos/
     └── Java/
         ├── Aula05/
@@ -77,7 +83,7 @@ Os comandos `java` e `javac` devem estar disponíveis no terminal. Se não estiv
             └── src/
 ```
 
-Cada aula possui arquivos-fonte e, quando aplicável, um README local com orientações específicas. As pastas principais seguem o padrão `Aula05` a `Aula19`, sem diretórios alternativos com espaços no número da aula. Algumas subpastas mantêm nomes históricos para não quebrar referências do workflow; respeite maiúsculas, minúsculas e acentos ao executar comandos.
+A pasta `Documentação` reúne os PDFs de referência das Aulas 05 a 19. `Projetointegrador` mantém os documentos das entregas integradoras de Banco de Dados e Algoritmos. Cada aula possui arquivos-fonte e, quando aplicável, um README local com orientações específicas. As pastas principais seguem o padrão `Aula05` a `Aula19`, sem diretórios alternativos com espaços no número da aula. Algumas subpastas mantêm nomes históricos para não quebrar referências do workflow; respeite maiúsculas, minúsculas e acentos ao executar comandos.
 
 ## Conteúdo por aula
 
