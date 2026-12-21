@@ -24,6 +24,10 @@ O **GitHub Actions foi utilizado como ferramenta de apoio à revisão e à valid
 
 Portanto, a automação não criou nem realizou os exercícios no lugar do autor: ela foi empregada como recurso complementar de conferência, depuração e melhoria da qualidade do projeto. As decisões sobre as alterações e correções foram incorporadas ao repositório durante o processo de revisão.
 
+## Escopo do repositório
+
+Este é um repositório acadêmico e didático. Os códigos demonstram os conceitos e requisitos trabalhados nas aulas, não constituindo, necessariamente, um sistema comercial pronto para produção. Algumas atividades são programas independentes de terminal; a Aula 19 demonstra a organização em camadas com interface textual e DAO em memória. A implementação de interface gráfica e persistência real em banco de dados não deve ser presumida quando não estiver indicada na documentação da atividade.
+
 ## Objetivos de aprendizagem
 
 Ao longo das atividades, o repositório registra a prática de:
@@ -172,7 +176,7 @@ find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
 java -cp build techstore.Main
 ```
 
-No Windows, caso `find` e `xargs` não estejam disponíveis, utilize Git Bash ou compile os arquivos pelo terminal integrado do VS Code.
+No Windows, caso `find` e `xargs` não estejam disponíveis no terminal utilizado, utilize Git Bash ou compile os arquivos pelo terminal integrado do VS Code.
 
 ### Execução pelo Visual Studio Code
 
