@@ -119,7 +119,8 @@ jobs:
         working-directory: Projetos/Java/Aula13
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java
+          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
+          java -cp build ExercicioLinkedListCidades | grep -q "Quantidade restante: 4"
           java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
           printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
           printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
