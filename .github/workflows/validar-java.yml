@@ -97,7 +97,8 @@ jobs:
         working-directory: Projetos/Java/Aula11
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java
+          javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java TestesAula11.java
+          java -cp build TestesAula11
           java -cp build PainelClassificacaoEstoque | grep -q "TOTAL ANALISADOS: 6"
           java -cp build PainelClassificacaoEstoque | grep -q "TOTAL SEM ESTOQUE: 1"
           java -cp build DesafioIntermediario | grep -q "Total de produtos aprovados: 3"
