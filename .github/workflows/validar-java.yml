@@ -192,6 +192,13 @@ jobs:
           javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
           java -cp build ModuloEstoqueTestes
 
+      - name: Testar melhorias de refatoração da Aula 18
+        working-directory: Projetos/Java/Aula18/DesafioIntermediario
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -cp ../../Aula16/DesafioIntermediario/build -d build TestesSolucaoAula18.java
+          java -cp build:../../Aula16/DesafioIntermediario/build TestesSolucaoAula18
+
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
