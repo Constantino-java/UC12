@@ -9,7 +9,8 @@ Esta pasta reúne atividades de entrada de dados, conversão de valores e uso de
 - `CatálogoComercial.java`: cadastra nome, preço e estoque em listas paralelas e exibe o catálogo.
 - `DesafioIntermediario.java`: calcula quantidade, maior preço, menor preço e média dos preços.
 - `DesafioAvancado.java`: gera relatório comercial, classifica produtos e agrupa listas de promoção e produtos premium.
-- `ExemplosConversoes.java`: demonstra conversão implícita, casting, parse e conversão para texto.\n- `ExercicioLinkedListCidades.java`: cria uma `LinkedList` com cinco cidades, exibe a lista, remove um item e informa a quantidade restante.
+- `ExemplosConversoes.java`: demonstra conversão implícita, casting, parse e conversão para texto.
+- `ExercicioLinkedListCidades.java`: cria uma `LinkedList` com cinco cidades, exibe a lista, remove um item e informa a quantidade restante.
 
 ## Compilar
 
@@ -30,7 +31,8 @@ java -cp build EstoqueInteligenteTechstore
 java -cp build CatálogoComercial
 java -cp build DesafioIntermediario
 java -cp build DesafioAvancado
-java -cp build ExemplosConversoes\njava -cp build ExercicioLinkedListCidades
+java -cp build ExemplosConversoes
+java -cp build ExercicioLinkedListCidades
 ```
 
 Os programas interativos solicitam os dados pelo terminal. Para preços, é aceito ponto ou vírgula como separador decimal. Os valores de estoque e preços são validados para impedir números negativos e valores não finitos.
