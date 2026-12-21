@@ -106,8 +106,8 @@ public class TestesAula14 {
         java.io.InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (ByteArrayInputStream dados = new ByteArrayInputStream(entrada.getBytes(StandardCharsets.UTF_8));
-             PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
+        ByteArrayInputStream dados = new ByteArrayInputStream(entrada.getBytes(StandardCharsets.UTF_8));
+        try (PrintStream saida = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
             System.setIn(dados);
             System.setOut(saida);
             programa.run();

@@ -1,4 +1,4 @@
-# UC12 — Desenvolvimento de Aplicativos Desktop em Java
+# UC12 — Desenvolvimento de Aplicações com Java
 
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à manutenção e à documentação de aplicações desktop com Java.
 
@@ -74,6 +74,7 @@ Ao longo das atividades, o repositório registra a prática de:
 │       ├── Aula17/
 │       │   └── DesafioIntermediarioAula17/
 │       ├── Aula18/
+│       │   ├── DesafioIntermediario/
 │       │   └── RefatoracaoEstoque/
 │       └── Aula19/
 │           └── src/
@@ -93,13 +94,13 @@ Cada diretório de aula contém os arquivos-fonte correspondentes e, quando disp
 | [09](Projetos/Java/Aula09/) | Estruturas condicionais e seleção com `switch` |
 | [10](Projetos/Java/Aula10/) | Estruturas de repetição e processamento em lotes |
 | [11](Projetos/Java/Aula11/) | Arrays, percorrimento de dados e classificação de estoque |
-| [12](Projetos/Java/Aula12/) | Matrizes, ocupação e indicadores de depósito |
-| [13](Projetos/Java/Aula13/) | Classes, conversões de tipos e regras de cadastro e estoque |
+| [12](Projetos/Java/Aula12/) | Métodos, parâmetros, modularização, matrizes e indicadores de depósito |
+| [13](Projetos/Java/Aula13/) | Scanner, ArrayList, LinkedList, conversões e cadastro de produtos |
 | [14](Projetos/Java/Aula14/) | Filas, pilhas, conjuntos, mapas e tratamento de exceções |
 | [15](Projetos/Java/Aula15/) | Modelagem de cliente, produto e pedido; regras de negócio e testes |
 | [16](Projetos/Java/Aula16/) | Herança, especialização e polimorfismo |
 | [17](Projetos/Java/Aula17/) | Abstração, classes abstratas, interfaces e comprovantes |
-| [18](Projetos/Java/Aula18/) | Refatoração de regras de estoque e testes do módulo |
+| [18](Projetos/Java/Aula18/) | Clean Code, refatoração, validação e testes de regressão |
 | [19](Projetos/Java/Aula19/) | Organização em camadas, MVC, DAO e integração do módulo de produtos |
 
 A tabela apresenta uma visão geral. Para consultar enunciados, requisitos e exemplos, utilize os PDFs correspondentes em [Documentação](Documentação/) e os arquivos da respectiva aula.
@@ -152,7 +153,7 @@ git pull
 
 Os exercícios são independentes e devem ser compilados a partir de suas respectivas pastas. Não compile todas as aulas em um único diretório: diferentes atividades podem declarar classes com o mesmo nome.
 
-### Exemplo — Aula 06
+### Exemplo de compilação e execução — Aula 06
 
 A partir da raiz do repositório:
 
@@ -165,7 +166,7 @@ java -cp build Main
 
 O comando compila os três arquivos e executa a classe `Main`. Para executar outra atividade, substitua o nome da classe no comando `java`, mantendo o classpath `build`.
 
-### Aula 19 — projeto organizado em pacotes
+### Compilação e execução — Aula 19
 
 A Aula 19 utiliza diretório `src` e classes organizadas em pacotes. Em ambientes Linux, macOS ou Git Bash, execute a partir da pasta da aula:
 
@@ -186,7 +187,7 @@ No Windows, caso `find` e `xargs` não estejam disponíveis no terminal utilizad
 4. Selecione **Run** para executar ou **Debug** para depurar.
 5. Confira a saída no terminal integrado.
 
-## Integração contínua — GitHub Actions
+## Integração contínua (GitHub Actions)
 
 O workflow [Validar projetos Java](.github/workflows/validar-java.yml) é acionado quando há atualizações na branch `main` e em pull requests direcionados à branch principal.
 
@@ -198,7 +199,7 @@ A rotina utiliza Ubuntu e Java 17 para compilar os exercícios das Aulas 05 a 19
 - regras de pedido e estoque na Aula 15;
 - cenários de herança e polimorfismo na Aula 16;
 - testes de abstração e comprovantes na Aula 17;
-- testes do módulo de estoque na Aula 18;
+- testes do módulo de estoque e da solução polimórfica refatorada na Aula 18;
 - testes de integração do módulo de produtos na Aula 19.
 
 Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-java/UC12/actions).

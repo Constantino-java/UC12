@@ -20,6 +20,11 @@ public class ItemCatalogo {
         return valor.trim();
     }
 
+    protected static int validarInteiroPositivo(int valor, String campo) {
+        if (valor <= 0) throw new IllegalArgumentException(campo + " deve ser maior que zero.");
+        return valor;
+    }
+
     public static String formatarMoeda(double valor) {
         if (!Double.isFinite(valor)) throw new IllegalArgumentException("Valor monetário inválido.");
         return String.format(LOCALE_BR, "R$ %,.2f", valor);
