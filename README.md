@@ -74,6 +74,7 @@ Ao longo das atividades, o repositório registra a prática de:
 │       ├── Aula17/
 │       │   └── DesafioIntermediarioAula17/
 │       ├── Aula18/
+│       │   ├── DesafioIntermediario/
 │       │   └── RefatoracaoEstoque/
 │       └── Aula19/
 │           └── src/

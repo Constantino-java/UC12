@@ -29,8 +29,16 @@ public class TestesSolucaoAula18 {
         verificar(relatorio.contains("Total de itens: 3"), "Relatório deve contar todos os tipos.");
         verificar(relatorio.contains("Serviço de instalação"), "Relatório deve apresentar o serviço.");
         verificar(relatorio.contains("Licença de software"), "Relatório deve apresentar a licença.");
+        verificar(capturar(() -> DesafioIntermediarioMain.gerarRelatorio(null))
+            .contains("Nenhum item cadastrado"), "Catálogo nulo deve gerar mensagem controlada.");
+        verificar(capturar(() -> DesafioIntermediarioMain.gerarRelatorio(Arrays.asList()))
+            .contains("Nenhum item cadastrado"), "Catálogo vazio deve gerar mensagem controlada.");
+        esperarIllegalArgument(() -> DesafioIntermediarioMain.gerarRelatorio(Arrays.asList(produto, null)));
+        esperarIllegalState(() -> DesafioIntermediarioMain.gerarRelatorio(Arrays.asList(
+            new ItemCatalogo("Extremo A", Double.MAX_VALUE),
+            new ItemCatalogo("Extremo B", Double.MAX_VALUE))));
 
-        System.out.println("Todos os " + testes + " testes da solução refatorada da Aula 18 passaram.");
+        System.out.println("Todos os " + testes + " testes de comportamento da Aula 18 passaram.");
     }
 
     private static void verificar(boolean condicao, String mensagem) {
@@ -46,6 +54,16 @@ public class TestesSolucaoAula18 {
             return;
         }
         throw new AssertionError("Era esperada IllegalArgumentException.");
+    }
+
+    private static void esperarIllegalState(Runnable acao) {
+        testes++;
+        try {
+            acao.run();
+        } catch (IllegalStateException esperado) {
+            return;
+        }
+        throw new AssertionError("Era esperada IllegalStateException.");
     }
 
     private static String capturar(Runnable acao) {

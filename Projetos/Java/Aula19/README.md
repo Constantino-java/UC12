@@ -7,6 +7,8 @@ Aplicação Java de terminal organizada em Model, View e Controller, com DAO em 
 ```text
 src/techstore/
 ├── Main.java
+├── ProdutoIntegracaoTestes.java
+├── ProdutoControllerTestes.java
 ├── controller/ProdutoController.java
 ├── controller/ClienteController.java
 ├── dao/ProdutoDAO.java

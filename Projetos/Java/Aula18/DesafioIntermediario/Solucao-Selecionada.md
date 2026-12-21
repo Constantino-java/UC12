@@ -1,18 +1,20 @@
 # Aula 18 — Solução selecionada
 
-A solução selecionada parte da implementação avançada da Aula 16, que reúne `ItemCatalogo`, `ProdutoFisico`, `ServicoInstalacao`, `LicencaSoftware` e `DesafioAvancadoMain`. Ela já utiliza classes, `ArrayList`, estruturas de repetição e regras de validação.
+A solução selecionada parte da implementação avançada da Aula 16, registrada no commit original `cf37380078d19194175cd2f894fd591de95edbdd`. O código original permanece preservado no histórico Git e é recuperado pelo workflow para comparação.
 
 ## Melhorias aplicadas
 
-1. **Formatação monetária centralizada:** `formatarMoeda` fica em `ItemCatalogo`, evitando duplicação de localidade e padrão monetário.
-2. **Validação de inteiros positivos reutilizada:** `ItemCatalogo.validarInteiroPositivo` concentra a regra usada para duração de serviço, validade e quantidade de dispositivos da licença. A validação de estoque permanece própria, pois aceita zero.
-3. **Modalidades centralizadas:** a constante `MODALIDADES`, em `ServicoInstalacao`, evita repetir os nomes das modalidades de instalação e mantém uma mensagem de erro coerente.
-4. **Responsabilidades separadas:** o cálculo da soma de preços e a execução dos testes de validação foram extraídos de `main`, deixando o fluxo principal mais simples.
+1. **Validação de inteiros positivos centralizada:** `ItemCatalogo.validarInteiroPositivo` concentra a regra usada para duração do serviço, validade e quantidade de dispositivos da licença. A validação de estoque permanece própria, pois aceita zero.
+2. **Validação do catálogo separada:** `validarCatalogo` concentra a verificação de coleção nula e itens nulos, evitando repetir essa regra no processamento do relatório.
+3. **Cálculo separado da apresentação:** `calcularSomaPrecos` calcula e valida o total em método próprio; `gerarRelatorio` fica responsável por apresentar os itens e o resultado.
+4. **Testes de comportamento ampliados:** os cenários cobrem catálogo nulo/vazio, itens nulos, overflow, subclasses e validações de campos.
 
-As alterações de refatoração devem preservar os resultados observáveis do programa; mudanças de comportamento precisam ser justificadas como correções funcionais.
+## Comparação antes e depois
 
-## Testes de regressão da refatoração
+O workflow recupera a versão original do commit `cf37380078d19194175cd2f894fd591de95edbdd`, compila essa versão com a mesma classe `TestesSolucaoAula18` usada na versão atual e executa os mesmos casos de teste nos dois estados. Assim, a verificação de preservação do comportamento fica automatizada e reproduzível.
 
-A classe `TestesSolucaoAula18`, nesta pasta, verifica o comportamento após a refatoração: apresentação dos três tipos de item, formatação monetária, normalização de modalidade, validações de duração, validade, dispositivos e estoque, além da geração do relatório polimórfico. O workflow compila e executa esses testes usando as classes da Aula 16.
+A comparação não altera o histórico original: a versão anterior permanece identificada pelo commit acima, e as alterações posteriores são registradas em commits separados.
 
-**Limite da evidência:** os testes automatizados confirmam os comportamentos listados após a refatoração. O histórico disponível no repositório não contém uma versão anterior separada de todos os arquivos selecionados; portanto, não se afirma que uma comparação automatizada antes/depois tenha sido executada.
+## Execução local
+
+Na pasta `Projetos/Java/Aula16/DesafioIntermediario`, compile as classes do catálogo. Em seguida, compile `TestesSolucaoAula18.java` com essas classes no classpath e execute a classe de testes. O workflow realiza a comparação completa entre a versão original e a atual.
