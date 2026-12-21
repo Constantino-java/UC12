@@ -128,12 +128,14 @@ jobs:
         working-directory: Projetos/Java/Aula14
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java ExemploTryCatchFinally.java
+          javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java ExemploTryCatchFinally.java TestesAula14.java
           java -cp build ExemploTryCatchFinally | grep -q "Fim do processamento da conversão."
-          printf '' | java -cp build CatalogoTechStore
-          printf '' | java -cp build Filadeatendimentotechstore
-          printf '' | java -cp build HistoricoOperacoesTechStore
-          printf '' | java -cp build CentralOperacionalTechStore
+          java -cp build TestesAula14
+          printf '' | java -cp build CatalogoTechStore | grep -q "Entrada encerrada"
+          printf '' | java -cp build Filadeatendimentotechstore | grep -q "Entrada encerrada"
+          printf '' | java -cp build HistoricoOperacoesTechStore | grep -q "Entrada encerrada"
+          printf '' | java -cp build CentralOperacionalTechStore | grep -q "Entrada encerrada"
+          printf '1\nAna\n1\nBruno\n2\n3\n4\n5\n0\n' | java -cp build CentralOperacionalTechStore | grep -q "Atendimento de Ana"
 
       - name: Compilar desafio intermediário da Aula 15
         working-directory: Projetos/Java/Aula15/DesafioIntermediario
