@@ -29,6 +29,24 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Recuperar versão original da Aula 18 para comparação
+        uses: actions/checkout@v7
+        with:
+          ref: cf37380078d19194175cd2f894fd591de95edbdd
+          path: baseline-aula18
+
+      - name: Executar os mesmos testes na versão original da Aula 18
+        run: |
+          mkdir -p build-baseline
+          javac -encoding UTF-8 -d build-baseline \
+            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ItemCatalogo.java \
+            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ProdutoFisico.java \
+            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ServicoInstalacao.java \
+            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/LicencaSoftware.java \
+            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/DesafioIntermediarioMain.java \
+            Projetos/Java/Aula18/DesafioIntermediario/TestesSolucaoAula18.java
+          java -cp build-baseline TestesSolucaoAula18
+
       - name: Compilar exercício da Aula 5
         working-directory: Projetos/Java/Aula05
         run: |
