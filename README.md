@@ -94,7 +94,7 @@ Cada diretório de aula contém os arquivos-fonte correspondentes e, quando disp
 | [10](Projetos/Java/Aula10/) | Estruturas de repetição e processamento em lotes |
 | [11](Projetos/Java/Aula11/) | Arrays, percorrimento de dados e classificação de estoque |
 | [12](Projetos/Java/Aula12/) | Métodos, parâmetros, modularização, matrizes e indicadores de depósito |
-| [13](Projetos/Java/Aula13/) | Classes, conversões de tipos e regras de cadastro e estoque |
+| [13](Projetos/Java/Aula13/) | Scanner, ArrayList, LinkedList, conversões e cadastro de produtos |
 | [14](Projetos/Java/Aula14/) | Filas, pilhas, conjuntos, mapas e tratamento de exceções |
 | [15](Projetos/Java/Aula15/) | Modelagem de cliente, produto e pedido; regras de negócio e testes |
 | [16](Projetos/Java/Aula16/) | Herança, especialização e polimorfismo |
