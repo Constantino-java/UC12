@@ -65,6 +65,8 @@ jobs:
           printf '1250\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: true"
           printf '1000\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
           printf '1250\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
+          printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Resposta inválida"
+          printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
 
       - name: Compilar exercícios da Aula 9
         working-directory: Projetos/Java/Aula09
