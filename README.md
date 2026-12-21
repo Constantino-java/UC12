@@ -99,7 +99,7 @@ Cada diretório de aula contém os arquivos-fonte correspondentes e, quando disp
 | [15](Projetos/Java/Aula15/) | Modelagem de cliente, produto e pedido; regras de negócio e testes |
 | [16](Projetos/Java/Aula16/) | Herança, especialização e polimorfismo |
 | [17](Projetos/Java/Aula17/) | Abstração, classes abstratas, interfaces e comprovantes |
-| [18](Projetos/Java/Aula18/) | Refatoração de regras de estoque e testes do módulo |
+| [18](Projetos/Java/Aula18/) | Clean Code, refatoração, validação e testes de regressão |
 | [19](Projetos/Java/Aula19/) | Organização em camadas, MVC, DAO e integração do módulo de produtos |
 
 A tabela apresenta uma visão geral. Para consultar enunciados, requisitos e exemplos, utilize os PDFs correspondentes em [Documentação](Documentação/) e os arquivos da respectiva aula.
@@ -198,7 +198,7 @@ A rotina utiliza Ubuntu e Java 17 para compilar os exercícios das Aulas 05 a 19
 - regras de pedido e estoque na Aula 15;
 - cenários de herança e polimorfismo na Aula 16;
 - testes de abstração e comprovantes na Aula 17;
-- testes do módulo de estoque na Aula 18;
+- testes do módulo de estoque e da solução polimórfica refatorada na Aula 18;
 - testes de integração do módulo de produtos na Aula 19.
 
 Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-java/UC12/actions).
