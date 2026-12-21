@@ -18,17 +18,36 @@ public class DesafioIntermediarioMain {
             return;
         }
 
-        double somaPrecos = 0.0;
+        validarCatalogo(catalogo);
+        double somaPrecos = calcularSomaPrecos(catalogo);
         int indice = 1;
         for (ItemCatalogo item : catalogo) {
-            if (item == null) throw new IllegalArgumentException("O catálogo não pode conter itens nulos.");
-            somaPrecos += item.getPreco();
-            if (!Double.isFinite(somaPrecos)) {
-                throw new IllegalStateException("A soma dos preços excede o limite numérico.");
-            }
             System.out.println(indice++ + ". " + item.apresentar());
         }
         System.out.println("Total de itens: " + catalogo.size());
         System.out.println("Soma dos preços unitários: " + ItemCatalogo.formatarMoeda(somaPrecos));
+    }
+
+    static void validarCatalogo(List<ItemCatalogo> catalogo) {
+        if (catalogo == null) {
+            throw new IllegalArgumentException("O catálogo não pode ser nulo.");
+        }
+        for (ItemCatalogo item : catalogo) {
+            if (item == null) {
+                throw new IllegalArgumentException("O catálogo não pode conter itens nulos.");
+            }
+        }
+    }
+
+    static double calcularSomaPrecos(List<ItemCatalogo> catalogo) {
+        validarCatalogo(catalogo);
+        double somaPrecos = 0.0;
+        for (ItemCatalogo item : catalogo) {
+            somaPrecos += item.getPreco();
+            if (!Double.isFinite(somaPrecos)) {
+                throw new IllegalStateException("A soma dos preços excede o limite numérico.");
+            }
+        }
+        return somaPrecos;
     }
 }
