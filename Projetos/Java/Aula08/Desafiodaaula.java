@@ -17,8 +17,16 @@ public class Desafiodaaula {
                 System.out.println("Informe um valor válido e não negativo.");
             }
 
-            System.out.print("Cliente está ativo? (S/N): ");
-            String resposta = scanner.nextLine().trim();
+            String resposta;
+            while (true) {
+                System.out.print("Cliente está ativo? (S/N): ");
+                resposta = scanner.nextLine().trim();
+                if (resposta.equalsIgnoreCase("S") || resposta.equalsIgnoreCase("N")) {
+                    break;
+                }
+                System.out.println("Resposta inválida. Digite S para sim ou N para não.");
+            }
+
             boolean clienteAtivo = resposta.equalsIgnoreCase("S");
             boolean descontoAprovado = clienteAtivo && valorCompra > 1000.00;
 
