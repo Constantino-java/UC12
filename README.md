@@ -1,6 +1,10 @@
 # UC12 — Desenvolvimento de Aplicações com Java
 
+<<<<<<< HEAD
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à manutenção e à documentação de aplicações desktop com Java.
+=======
+Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à revisão e à documentação de programas e aplicações em Java.
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
 
 O projeto reúne atividades práticas, exercícios, desafios e implementações organizadas das **Aulas 05 a 19**. Os exemplos utilizam a **TechStore**, uma loja fictícia de tecnologia, como contexto para trabalhar cadastro de produtos, pedidos, estoque, atendimento e regras de negócio.
 
@@ -12,7 +16,11 @@ O projeto reúne atividades práticas, exercícios, desafios e implementações 
 
 - [Documentação das aulas](Documentação/)
 - [Projetos Java — Aulas 05 a 19](Projetos/Java/)
+<<<<<<< HEAD
 - [Projeto integrador](Projetointegrador/)
+=======
+- [Projeto integrador](ProjetoIntegrador/)
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
 - [Workflow de validação](.github/workflows/validar-java.yml)
 - [Licença](LICENSE)
 
@@ -41,7 +49,11 @@ Ao longo das atividades, o repositório registra a prática de:
 - testes e validações automatizadas;
 - controle de versão e documentação técnica.
 
+<<<<<<< HEAD
 ## Organização das pastas
+=======
+## Organização do repositório
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
 
 ```text
 .
@@ -50,7 +62,11 @@ Ao longo das atividades, o repositório registra a prática de:
 │       └── validar-java.yml
 ├── Documentação/
 │   └── Pacotes do aluno — Aulas 05 a 19 (PDF)
+<<<<<<< HEAD
 ├── Projetointegrador/
+=======
+├── ProjetoIntegrador/
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
 │   └── Documentos integradores de Banco de Dados e Algoritmos
 ├── Projetos/
 │   └── Java/
@@ -223,7 +239,11 @@ Acompanhe as execuções na aba [GitHub Actions](https://github.com/Constantino-
 ## Materiais de referência e projeto integrador
 
 - **Documentação das aulas:** a pasta [Documentação](Documentação/) contém os pacotes do aluno em PDF utilizados como referência para as Aulas 05 a 19. Os nomes originais dos arquivos foram preservados.
+<<<<<<< HEAD
 - **Projeto integrador:** a pasta [Projetointegrador](Projetointegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
+=======
+- **Projeto integrador:** a pasta [ProjetoIntegrador](ProjetoIntegrador/) reúne documentos complementares relacionados a Banco de Dados e Algoritmos. Esses documentos não fazem parte da compilação automatizada dos exercícios Java.
+>>>>>>> afc20435b1eaa42d1927ddc529cbb5e9c9f26e52
 
 ## Licença
 
