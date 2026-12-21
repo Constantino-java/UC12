@@ -169,6 +169,7 @@ jobs:
         run: |
           mkdir -p build
           javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
+          java -cp build:../DesafioIntermediario/build AtividadesIntegradorasMain | grep -q "Total de itens: 4"
 
       - name: Compilar exercícios e desafios da Aula 17
         working-directory: Projetos/Java/Aula17/DesafioIntermediarioAula17
