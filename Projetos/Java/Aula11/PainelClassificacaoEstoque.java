@@ -35,8 +35,7 @@ public class PainelClassificacaoEstoque {
         if (quantidade == 0) return "SEM ESTOQUE";
         if (quantidade <= LIMITE_REPOSICAO_URGENTE) return "REPOSIÇÃO URGENTE";
         if (quantidade <= LIMITE_ESTOQUE_CRITICO) return "ESTOQUE CRÍTICO";
-        if (quantidade <= LIMITE_ESTOQUE_NORMAL) return "ESTOQUE NORMAL";
-        return "ACIMA DO ESTOQUE NORMAL";
+        return "ESTOQUE NORMAL";
     }
 
     private static void registrarContagem(int[] totais, String status) {
@@ -45,7 +44,7 @@ public class PainelClassificacaoEstoque {
             case "REPOSIÇÃO URGENTE": totais[1]++; break;
             case "ESTOQUE CRÍTICO": totais[2]++; break;
             case "ESTOQUE NORMAL": totais[3]++; break;
-            default: break;
+            default: throw new IllegalArgumentException("Status de estoque desconhecido: " + status);
         }
     }
 
