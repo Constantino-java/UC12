@@ -21,10 +21,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -119,7 +119,8 @@ jobs:
         working-directory: Projetos/Java/Aula13
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java
+          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
+          java -cp build ExercicioLinkedListCidades | grep -q "Quantidade restante: 4"
           java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
           printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
           printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
@@ -192,9 +193,17 @@ jobs:
           javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
           java -cp build ModuloEstoqueTestes
 
+      - name: Testar melhorias de refatoração da Aula 18
+        working-directory: Projetos/Java/Aula18/DesafioIntermediario
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -cp ../../Aula16/DesafioIntermediario/build -d build TestesSolucaoAula18.java
+          java -cp build:../../Aula16/DesafioIntermediario/build TestesSolucaoAula18
+
       - name: Compilar módulo MVC da Aula 19
         working-directory: Projetos/Java/Aula19
         run: |
           mkdir -p build
           find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
           java -cp build techstore.ProdutoIntegracaoTestes
+          java -cp build techstore.ProdutoControllerTestes
