@@ -4,10 +4,8 @@ public class LicencaSoftware extends ItemCatalogo {
 
     public LicencaSoftware(String descricao, double preco, int mesesValidade, int dispositivosPermitidos) {
         super(descricao, preco);
-        if (mesesValidade <= 0) throw new IllegalArgumentException("Validade deve ser maior que zero.");
-        if (dispositivosPermitidos <= 0) throw new IllegalArgumentException("Dispositivos permitidos deve ser maior que zero.");
-        this.mesesValidade = mesesValidade;
-        this.dispositivosPermitidos = dispositivosPermitidos;
+        this.mesesValidade = validarInteiroPositivo(mesesValidade, "Validade");
+        this.dispositivosPermitidos = validarInteiroPositivo(dispositivosPermitidos, "Dispositivos permitidos");
     }
 
     public int getMesesValidade() { return mesesValidade; }

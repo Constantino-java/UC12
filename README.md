@@ -1,4 +1,4 @@
-# UC12 — Desenvolvimento de Aplicativos Desktop em Java
+# UC12 — Desenvolvimento de Aplicações com Java
 
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao desenvolvimento, à manutenção e à documentação de aplicações desktop com Java.
 
@@ -152,7 +152,7 @@ git pull
 
 Os exercícios são independentes e devem ser compilados a partir de suas respectivas pastas. Não compile todas as aulas em um único diretório: diferentes atividades podem declarar classes com o mesmo nome.
 
-### Exemplo — Aula 06
+### Exemplo de compilação e execução — Aula 06
 
 A partir da raiz do repositório:
 
@@ -165,7 +165,7 @@ java -cp build Main
 
 O comando compila os três arquivos e executa a classe `Main`. Para executar outra atividade, substitua o nome da classe no comando `java`, mantendo o classpath `build`.
 
-### Aula 19 — projeto organizado em pacotes
+### Compilação e execução — Aula 19
 
 A Aula 19 utiliza diretório `src` e classes organizadas em pacotes. Em ambientes Linux, macOS ou Git Bash, execute a partir da pasta da aula:
 
@@ -186,7 +186,7 @@ No Windows, caso `find` e `xargs` não estejam disponíveis no terminal utilizad
 4. Selecione **Run** para executar ou **Debug** para depurar.
 5. Confira a saída no terminal integrado.
 
-## Integração contínua — GitHub Actions
+## Integração contínua (GitHub Actions)
 
 O workflow [Validar projetos Java](.github/workflows/validar-java.yml) é acionado quando há atualizações na branch `main` e em pull requests direcionados à branch principal.
 
