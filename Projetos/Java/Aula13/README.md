@@ -12,18 +12,27 @@ Esta pasta reúne atividades de entrada de dados, conversão de valores e uso de
 - `ExemplosConversoes.java`: demonstra conversão implícita, casting, parse e conversão para texto.
 - `ExercicioLinkedListCidades.java`: cria uma `LinkedList` com cinco cidades, exibe a lista, remove um item e informa a quantidade restante.
 
-## Compilar
+## Conceitos praticados
 
-Execute dentro desta pasta:
+- Leitura de dados pelo terminal com `Scanner`.
+- Listas dinâmicas com `ArrayList` e `LinkedList`.
+- Operações de inclusão, consulta, remoção e iteração em listas.
+- Conversão implícita, casting explícito, métodos `parse` e conversão para `String`.
+- Validação de nomes, quantidades e preços.
+- Cálculo de total, menor preço, maior preço e média.
+
+Os programas interativos aceitam ponto ou vírgula como separador decimal para preços. Valores negativos e valores não finitos são rejeitados. As quantidades de estoque devem ser inteiros não negativos.
+
+## Compilação
+
+Execute dentro desta pasta, usando JDK 17 ou superior:
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
 ```
 
-## Executar
-
-Por exemplo:
+## Execução
 
 ```bash
 java -cp build CadastroProdutosTechstore
@@ -35,8 +44,16 @@ java -cp build ExemplosConversoes
 java -cp build ExercicioLinkedListCidades
 ```
 
-Os programas interativos solicitam os dados pelo terminal. Para preços, é aceito ponto ou vírgula como separador decimal. Os valores de estoque e preços são validados para impedir números negativos e valores não finitos.
+Os programas de cadastro e relatório solicitam dados pelo terminal. Para conferir os exemplos interativos, informe os valores solicitados em cada execução.
 
 ## Validação automatizada
 
-O workflow principal compila todos os arquivos e executa cenários de entrada controlada para verificar o cadastro de cinco produtos, a soma de quantidades, a exibição do catálogo, o cálculo da média e a classificação de produtos.
+O workflow principal compila todos os arquivos da aula e executa cenários de entrada controlada para verificar:
+
+- A remoção de uma cidade e a quantidade restante na `LinkedList`.
+- O resultado do casting explícito.
+- O cadastro de cinco produtos.
+- A soma das quantidades em estoque.
+- A exibição do catálogo comercial.
+- O cálculo da média dos preços.
+- A classificação de produtos premium no desafio avançado.
