@@ -1,0 +1,15 @@
+Funcionamento correto vs. manutenção: funcionamento correto é qualidade externa (resultados e comportamento adequados); facilidade de manutenção é qualidade interna (clareza, modularidade, testabilidade e facilidade de mudança).
+
+Nomes descritivos: explicitam domínio e intenção (como quantidadeEmEstoque e calcularTotalPedido() em vez de x ou processar()), reduzem erros futuros e ganham reforço com as convenções Java (PascalCase, camelCase e UPPER_SNAKE_CASE).
+
+Refatoração vs. alteração funcional: a refatoração melhora a estrutura interna preservando o comportamento observável (mesmas entradas, mesmo resultado); a alteração funcional adiciona funcionalidades ou corrige requisitos.
+
+Extração de método e coesão: melhora a coesão quando reúne instruções com uma única intenção clara, separando responsabilidades (como validação, cálculo e impressão) para facilitar testes e reutilização.
+
+Risco da duplicação de regras: alterações podem acabar aplicadas em apenas parte das cópias, gerando inconsistências; ainda assim, confirme antes se os trechos representam a mesma regra de negócio para evitar abstrações precipitadas.
+
+Quando mais métodos pioram a leitura: dividir lógica simples em métodos minúsculos ou criar métodos com dependências ocultas fragmenta o fluxo e dificulta o entendimento — o critério é a coesão, não a quantidade de métodos.
+
+Verificação da refatoração: registre casos de teste antes de editar (normal, limite e inválido — inclusive testes manuais com entradas fixas ao usar Scanner), faça uma mudança pequena, reexecute os mesmos casos e compare os resultados usando git diff, git status e commits descritivos.
+
+Comentários vs. código claro: comentários que repetem instruções viram ruído e ficam desatualizados; devem explicar razões, restrições e decisões (junto ao README, que documenta propósito, execução, requisitos e escolhas), complementando nomes claros e métodos organizados sem substituí-los.
