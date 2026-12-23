@@ -37,9 +37,25 @@ src/techstore/
 
 O fluxo de clientes é demonstrado pelas classes Model, View e Controller e validado separadamente. Ele não representa cadastro persistente nem uma funcionalidade integrada ao menu principal.
 
+## Requisitos
+
+- JDK 17 ou superior.
+- Terminal com suporte aos comandos do sistema operacional.
+
 ## Compilação e execução
 
-A partir da pasta `Projetos/Java/Aula19`, compile os arquivos Java e inicie a aplicação:
+Execute os comandos a partir da pasta `Projetos/Java/Aula19`.
+
+### Windows — PowerShell
+
+```powershell
+New-Item -ItemType Directory -Force -Path bin | Out-Null
+$arquivos = Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d bin $arquivos
+java -cp bin techstore.Main
+```
+
+### Linux, macOS ou Git Bash
 
 ```bash
 mkdir -p bin
@@ -48,6 +64,14 @@ java -cp bin techstore.Main
 ```
 
 ## Testes automatizados
+
+Após compilar todos os arquivos, execute os testes a partir da mesma pasta:
+
+```text
+java -cp bin techstore.ProdutoIntegracaoTestes
+java -cp bin techstore.ProdutoControllerTestes
+java -cp bin techstore.ClienteTestes
+```
 
 - **ProdutoIntegracaoTestes:** verifica regras do domínio Produto e a integração com o DAO em memória, incluindo validações, vendas, estoque, códigos duplicados e entradas inválidas.
 - **ProdutoControllerTestes:** executa fluxos do Controller e da View com entradas simuladas, cobrindo consulta, venda válida, venda recusada, produto inexistente, opção não numérica, quantidade inválida, catálogo vazio e dependências nulas.
