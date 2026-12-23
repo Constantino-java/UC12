@@ -12,6 +12,29 @@ A Aula 15 contém três conjuntos de arquivos com nomes de classes repetidos por
 
 Não mova classes entre essas pastas nem compile todos os arquivos de uma só vez: há classes com os mesmos nomes e implementações próprias de cada etapa.
 
+## Modelagem inicial
+
+A pasta `Modelagem` reúne as classes `Cliente`, `Produto` e `Pedido`. O pedido mantém referências ao cliente e ao produto, demonstrando associação entre objetos.
+
+Para compilar:
+
+```bash
+cd "Projetos/Java/Aula15/Modelagem"
+mkdir -p build
+javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java
+```
+
+## Desafio intermediário
+
+A pasta `DesafioIntermediario` contém as classes `Cliente`, `Produto` e `DesafioIntermediarioMain`. O exemplo demonstra encapsulamento, construtores, validações e atualização controlada de atributos.
+
+```bash
+cd "Projetos/Java/Aula15/DesafioIntermediario"
+mkdir -p build
+javac -encoding UTF-8 -d build Cliente.java Produto.java DesafioIntermediarioMain.java
+java -cp build DesafioIntermediarioMain
+```
+
 ## Desafio avançado
 
 A pasta `DesafioAvancado` contém:
@@ -35,8 +58,6 @@ A pasta `DesafioAvancado` contém:
 
 ### Compilar e executar os testes
 
-A partir da raiz do repositório:
-
 ```bash
 cd "Projetos/Java/Aula15/DesafioAvancado"
 mkdir -p build
@@ -44,4 +65,15 @@ javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java PedidoTeste
 java -cp build PedidoTestes
 ```
 
-Para executar o cenário demonstrativo, compile também `DesafioAvancadoTechStore.java` e execute `java -cp build DesafioAvancadoTechStore`.
+Para executar o cenário demonstrativo, compile também `DesafioAvancadoTechStore.java` e execute:
+
+```bash
+javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java PedidoTestes.java DesafioAvancadoTechStore.java
+java -cp build DesafioAvancadoTechStore
+```
+
+## Observações
+
+- Os comandos pressupõem um JDK 17 ou superior, conforme a configuração de integração contínua do repositório.
+- Os diretórios possuem suas próprias classes `Cliente` e `Produto`; mantenha cada compilação restrita à etapa correspondente.
+- Os diretórios `build` são gerados localmente e não fazem parte dos arquivos-fonte da atividade.
