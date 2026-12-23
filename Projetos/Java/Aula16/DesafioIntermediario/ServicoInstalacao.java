@@ -5,8 +5,7 @@ public class ServicoInstalacao extends ItemCatalogo {
 
     public ServicoInstalacao(String descricao, double preco, int duracaoMinutos, String modalidade) {
         super(descricao, preco);
-        if (duracaoMinutos <= 0) throw new IllegalArgumentException("Duração deve ser maior que zero.");
-        this.duracaoMinutos = duracaoMinutos;
+        this.duracaoMinutos = validarInteiroPositivo(duracaoMinutos, "Duração");
         this.modalidade = validarModalidade(modalidade);
     }
 

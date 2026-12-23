@@ -30,18 +30,18 @@ public class ProdutoIntegracaoTestes {
         // Cenário 5: código inexistente retorna Optional vazio.
         verificar(!dao.buscarPorCodigo(999).isPresent(), "Código inexistente deve retornar vazio.");
 
-        // Cenário 5: código duplicado não pode sobrescrever o cadastro.
+        // Cenário 6: código duplicado não pode sobrescrever o cadastro.
         verificarExcecao(() -> dao.salvar(new Produto(201, "Outro mouse", 30.00, 1)),
             IllegalArgumentException.class);
         verificar("Mouse".equals(dao.buscarPorCodigo(201).get().getNome()),
             "Cadastro original deve ser preservado.");
 
-        // Cenário 6: produto com preço que causaria overflow não pode consumir estoque.
+        // Cenário 7: produto com preço que causaria overflow não pode consumir estoque.
         Produto extremo = new Produto(202, "Produto extremo", Double.MAX_VALUE, 2);
         verificarExcecao(() -> extremo.vender(2), IllegalStateException.class);
         verificar(extremo.getEstoque() == 2, "Falha no total não pode alterar estoque.");
 
-        // Cenário 7: DAO rejeita nulo e expõe listagem independente da coleção interna.
+        // Cenário 8: DAO rejeita nulo e expõe listagem independente da coleção interna.
         verificarExcecao(() -> dao.salvar(null), IllegalArgumentException.class);
         verificar(dao.listarTodos().size() == 1, "Listagem deve conter o produto cadastrado.");
         dao.listarTodos().clear();
@@ -57,7 +57,7 @@ public class ProdutoIntegracaoTestes {
         verificar("Mouse".equals(new Produto(208, "  Mouse  ", 10.0, 1).getNome()),
             "Nome do produto deve ser normalizado removendo espaços externos.");
 
-        System.out.println("Todos os testes de integração MVC/DAO passaram.");
+        System.out.println("Todos os testes de integração do domínio e DAO passaram.");
     }
 
     private static void verificar(boolean condicao, String mensagem) {
