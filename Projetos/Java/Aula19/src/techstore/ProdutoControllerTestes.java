@@ -30,7 +30,7 @@ public class ProdutoControllerTestes {
         Produto produto = new Produto(301, "Mouse", 50.00, 5);
         dao.salvar(produto);
 
-        String saida = executarController(dao, "1\\n2\\n301\\n2\\n0\\n");
+        String saida = executarController(dao, "1\n2\n301\n2\n0\n");
         verificar(saida.contains("Mouse"), "Consulta deve exibir o produto.");
         verificar(saida.contains("Venda registrada com sucesso"), "Venda válida deve ser confirmada.");
         verificar(saida.contains("Estoque restante: 3"), "View deve exibir o estoque atualizado.");
@@ -42,20 +42,20 @@ public class ProdutoControllerTestes {
         Produto produto = new Produto(302, "Teclado", 100.00, 1);
         dao.salvar(produto);
 
-        String saida = executarController(dao, "2\\n302\\n2\\n0\\n");
+        String saida = executarController(dao, "2\n302\n2\n0\n");
         verificar(saida.contains("Venda recusada"), "Venda acima do estoque deve ser recusada.");
         verificar(produto.getEstoque() == 1, "Venda recusada não pode alterar o estoque.");
     }
 
     private static void testarProdutoInexistente() {
         ProdutoDAO dao = new ProdutoEmMemoriaDAO();
-        String saida = executarController(dao, "2\\n999\\n0\\n");
+        String saida = executarController(dao, "2\n999\n0\n");
         verificar(saida.contains("Produto não encontrado"), "Código inexistente deve gerar mensagem clara.");
     }
 
     private static void testarOpcaoNaoNumerica() {
         ProdutoDAO dao = new ProdutoEmMemoriaDAO();
-        String saida = executarController(dao, "abc\\n0\\n");
+        String saida = executarController(dao, "abc\n0\n");
         verificar(saida.contains("Entrada inválida"), "Menu deve tratar opção não numérica.");
     }
 
@@ -64,13 +64,13 @@ public class ProdutoControllerTestes {
         Produto produto = new Produto(303, "Monitor", 700.00, 4);
         dao.salvar(produto);
 
-        String saida = executarController(dao, "2\\n303\\n0\\n2\\n303\\n-1\\n0\\n");
+        String saida = executarController(dao, "2\n303\n0\n2\n303\n-1\n0\n");
         verificar(saida.contains("Venda recusada"), "Quantidade zero ou negativa deve ser recusada.");
         verificar(produto.getEstoque() == 4, "Quantidade inválida não pode alterar o estoque.");
     }
 
     private static void testarCatalogoVazio() {
-        String saida = executarController(new ProdutoEmMemoriaDAO(), "1\\n0\\n");
+        String saida = executarController(new ProdutoEmMemoriaDAO(), "1\n0\n");
         verificar(saida.contains("Nenhum produto cadastrado"), "Catálogo vazio deve ser informado.");
     }
 
