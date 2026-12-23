@@ -20,16 +20,16 @@ Esta aula reúne exemplos de métodos, parâmetros, validação de dados e matri
 
 No mapa, `L` representa uma posição livre e `O` representa uma posição ocupada. Cada linha representa um corredor, e cada caractere representa uma posição.
 
-## Compilação
+## Compilação e execução
 
-Execute dentro desta pasta, usando JDK 17 ou superior:
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build BibliotecaTechStore.java Atividadepratica02.java Atividadepratica03.java MapaOcupacaoCentroDistribuicao.java PainelGerencialDeposito.java
 ```
 
-## Execução
+Execute os exemplos:
 
 ```bash
 java -cp build BibliotecaTechStore
@@ -44,6 +44,6 @@ java -cp build PainelGerencialDeposito
 - A biblioteca exibe as mensagens de boas-vindas, nome da empresa e versão do sistema.
 - As atividades com arrays exibem os produtos disponíveis e o mapa de ocupação.
 - O mapa do centro de distribuição apresenta quatro corredores.
-- O painel gerencial apresenta 6 posições livres, 10 ocupadas e taxa de ocupação de 62,5% (62.5% na saída formatada pelo programa).
+- O painel gerencial apresenta 6 posições livres, 10 ocupadas e taxa de ocupação de 62,5% (a saída usa ponto decimal: `62.5%`).
 
 Os métodos de validação rejeitam mapas nulos, linhas nulas e caracteres diferentes de `L` e `O`.

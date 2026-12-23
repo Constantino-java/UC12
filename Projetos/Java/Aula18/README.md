@@ -2,7 +2,7 @@
 
 ## Desafio intermediário: módulo de estoque
 
-A pasta `RefatoracaoEstoque` contém uma implementação independente da regra de classificação de estoque. A classe `ModuloEstoque` concentra a classificação em `classificarEstoque` e a montagem do relatório em `gerarRelatorio`. A classe interna `Produto` valida nome e quantidade no construtor.
+A pasta `RefatoracaoEstoque` contém uma implementação independente da regra de classificação de estoque. A classe `ModuloEstoque` concentra a classificação em `classificarEstoque` e a montagem do relatório em `gerarRelatorio`. A classe aninhada `Produto` valida nome e quantidade no construtor.
 
 ### Melhorias aplicadas
 
@@ -27,7 +27,7 @@ Os testes cobrem explicitamente os valores 0, 1, 4, 5, 9, 10, 20 e 21, além de 
 
 ### Como executar os testes
 
-A partir da raiz do repositório:
+Use JDK 17 ou superior. A partir da raiz do repositório, entre na pasta do módulo e compile os arquivos. Os comandos abaixo usam Bash; no PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
 
 ```bash
 cd "Projetos/Java/Aula18/RefatoracaoEstoque"
@@ -43,6 +43,6 @@ java -cp build ModuloEstoqueTestes
 
 ## Desafio avançado: auditoria de qualidade
 
-A auditoria complementar das classes e coleções das Aulas 15 a 17 está documentada em [`AuditoriaQualidadeTechStore.md`](AuditoriaQualidadeTechStore.md). Ela deve ser lida como material complementar, separado da implementação do módulo de estoque.
+A auditoria complementar das classes e coleções das Aulas 15 a 17 está documentada em [AuditoriaQualidadeTechStore.md](AuditoriaQualidadeTechStore.md). Ela deve ser lida como material complementar, separado da implementação do módulo de estoque.
 
 O MVC não é introduzido nesta aula; a organização em camadas é trabalhada na Aula 19.

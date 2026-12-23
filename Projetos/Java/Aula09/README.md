@@ -20,7 +20,7 @@ Esta aula pratica decisões com `if`, `if/else`, `else if` e `switch`, aplicadas
 
 **Atenção às faixas:** a atividade 03 utiliza limites inclusivos (`>=`), enquanto o desafio utiliza limites estritos (`>`). Por isso, os valores exatos de R$ 2.000,00 e R$ 5.000,00 podem resultar em categorias diferentes entre os dois exercícios.
 
-Exemplo de menu:
+Exemplo de menu com a sintaxe de `switch` disponível no Java 17:
 
 ```java
 int opcao = 2;
@@ -34,28 +34,31 @@ switch (opcao) {
 
 ## Compilação e execução
 
-Abra o terminal nesta pasta. Os comandos abaixo são compatíveis com Linux, macOS e Git Bash, com JDK 17 ou superior:
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java MenuSwitch.java
-```
-
-Execute os exemplos independentes:
-
-```bash
 java -cp build Atividade01
 java -cp build Atividade02
 java -cp build Atividade03
 java -cp build MenuSwitch
 ```
 
-O desafio recebe o valor pelo terminal. Exemplos:
+O desafio recebe o valor pelo terminal. Exemplos em Bash:
 
 ```bash
 printf '5200\n' | java -cp build DesafioDaAula
 printf '5000\n' | java -cp build DesafioDaAula
 printf '2000\n' | java -cp build DesafioDaAula
+```
+
+No PowerShell, use:
+
+```powershell
+"5200" | java -cp build DesafioDaAula
+"5000" | java -cp build DesafioDaAula
+"2000" | java -cp build DesafioDaAula
 ```
 
 ## Cenários para conferir o desafio

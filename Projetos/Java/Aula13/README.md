@@ -21,18 +21,18 @@ Esta pasta reúne atividades de entrada de dados, conversão de valores e uso de
 - Validação de nomes, quantidades e preços.
 - Cálculo de total, menor preço, maior preço e média.
 
-Os programas interativos aceitam ponto ou vírgula como separador decimal para preços. Valores negativos e valores não finitos são rejeitados. As quantidades de estoque devem ser inteiros não negativos.
+Os programas interativos que recebem preços aceitam ponto ou vírgula como separador decimal. Os preços devem ser finitos e não negativos; as quantidades de estoque devem ser inteiros não negativos.
 
-## Compilação
+## Compilação e execução
 
-Execute dentro desta pasta, usando JDK 17 ou superior:
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
 ```
 
-## Execução
+Execute cada programa individualmente:
 
 ```bash
 java -cp build CadastroProdutosTechstore

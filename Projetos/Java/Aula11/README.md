@@ -23,16 +23,16 @@ A aula reúne exercícios de vetores, associação de dados por índice, filtros
 
 Os limites são inclusivos. Por exemplo, 4 unidades ainda representam reposição urgente e 5 unidades iniciam a faixa de estoque crítico.
 
-## Compilação
+## Compilação e execução
 
-Execute os comandos dentro desta pasta, usando JDK 17 ou superior:
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java DesafioIntermediario.java PainelClassificacaoEstoque.java TestesAula11.java
 ```
 
-## Execução
+Execute as atividades e os testes:
 
 ```bash
 java -cp build Atividadepratica01

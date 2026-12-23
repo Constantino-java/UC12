@@ -19,13 +19,25 @@ Para incluir um quarto tipo de registro, basta criar uma nova classe concreta qu
 
 ## Compilação, execução e testes
 
-Execute os comandos dentro de `Projetos/Java/Aula17/DesafioIntermediarioAula17`:
+Execute os comandos dentro de `Projetos/Java/Aula17/DesafioIntermediarioAula17`. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, crie a pasta de saída com `New-Item -ItemType Directory -Force build | Out-Null` e compile os fontes com:
+
+```powershell
+$arquivos = Get-ChildItem -Filter *.java | ForEach-Object { $_.FullName }
+New-Item -ItemType Directory -Force build | Out-Null
+javac -encoding UTF-8 -d build $arquivos
+java -cp build DesafioIntermediarioMain
+java -cp build ExerciciosAbstracaoMain
+java -cp build ComprovanteTestes
+```
+
+No Bash, use:
 
 ```bash
-javac -encoding UTF-8 *.java
-java DesafioIntermediarioMain
-java ExerciciosAbstracaoMain
-java ComprovanteTestes
+mkdir -p build
+javac -encoding UTF-8 -d build *.java
+java -cp build DesafioIntermediarioMain
+java -cp build ExerciciosAbstracaoMain
+java -cp build ComprovanteTestes
 ```
 
 A classe `ComprovanteTestes` termina com uma mensagem de sucesso ou interrompe a execução com `AssertionError` quando alguma verificação falha.

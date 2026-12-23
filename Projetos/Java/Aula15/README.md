@@ -12,9 +12,11 @@ A Aula 15 contém três conjuntos de arquivos com nomes de classes repetidos por
 
 Não mova classes entre essas pastas nem compile todos os arquivos de uma só vez: há classes com os mesmos nomes e implementações próprias de cada etapa.
 
+**Sobre os comandos:** cada bloco abaixo deve ser executado a partir da raiz do repositório. Os exemplos usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`. Retorne à raiz do repositório antes de executar o bloco de outra etapa.
+
 ## Modelagem inicial
 
-A pasta `Modelagem` reúne as classes `Cliente`, `Produto` e `Pedido`. O pedido mantém referências ao cliente e ao produto, demonstrando associação entre objetos.
+A pasta `Modelagem` reúne as classes `Cliente`, `Produto` e `Pedido`. O pedido mantém referências ao cliente e ao produto, demonstrando associação entre objetos. Essa etapa contém apenas as classes de modelagem, sem uma classe principal para execução.
 
 Para compilar:
 
