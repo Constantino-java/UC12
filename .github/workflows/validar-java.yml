@@ -1,11 +1,5 @@
-name: Validar projetos Java
-
-permissions:
-  contents: read
-
-concurrency:
-  group: validar-java-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+name: Java | Compilação e testes
+run-name: "Validação Java • ${{ github.ref_name }} • @${{ github.actor }}"
 
 on:
   push:
@@ -14,215 +8,260 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-java-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  compilar:
+  validar-baseline-aula18:
+    name: "Baseline | Aula 18"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Baixar repositório
-        uses: actions/checkout@v7
+            - name: Baixar repositório
+              uses: actions/checkout@v7
+            - name: Configurar Java
+              uses: actions/setup-java@v6
+              with:
+                distribution: temurin
+                java-version: "17"
+            - name: Recuperar versão original da Aula 18 para comparação
+              uses: actions/checkout@v7
+              with:
+                ref: cf37380078d19194175cd2f894fd591de95edbdd
+                path: baseline-aula18
+            - name: Executar os mesmos testes na versão original da Aula 18
+              run: |
+                mkdir -p build-baseline
+                javac -encoding UTF-8 -d build-baseline \
+                  baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ItemCatalogo.java \
+                  baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ProdutoFisico.java \
+                  baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ServicoInstalacao.java \
+                  baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/LicencaSoftware.java \
+                  baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/DesafioIntermediarioMain.java \
+                  Projetos/Java/Aula18/DesafioIntermediario/TestesSolucaoAula18.java
+                java -cp build-baseline TestesSolucaoAula18
 
-      - name: Configurar Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "17"
+  validar-aulas-05-10:
+    name: "Aulas 05–10 | Fundamentos"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+            - name: Baixar repositório
+              uses: actions/checkout@v7
+            - name: Configurar Java
+              uses: actions/setup-java@v6
+              with:
+                distribution: temurin
+                java-version: "17"
+            - name: Compilar exercício da Aula 5
+              working-directory: Projetos/Java/Aula05
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Aula05.java
+            - name: Compilar e executar exemplo da Aula 6
+              working-directory: Projetos/Java/Aula06
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Main.java Atividade05.java PerfilDesenvolvedor.java
+                test "$(java -cp build Main)" = "Olá UC12"
+                java -cp build Atividade05 | grep -q "Turma:"
+                java -cp build PerfilDesenvolvedor | grep -q "Objetivo Profissional:"
+            - name: Compilar exercícios da Aula 7
+              working-directory: Projetos/Java/Aula07
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
+                java -cp build Atividade01 | grep -q "Telefone:"
+                java -cp build Atividade02 | grep -q "Notebook"
+                java -cp build Atividade03 | grep -q "CPF de teste"
+                java -cp build DesafioDaAula | grep -q "Cliente ativo:"
+            - name: Compilar exercícios da Aula 8
+              working-directory: Projetos/Java/Aula08
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Atividade.java Atividadepratica02.java Atividadepratica03.java Desafiodaaula.java
+                java -cp build Atividade
+                java -cp build Atividadepratica02
+                java -cp build Atividadepratica03
+                printf '1250\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: true"
+                printf '1000\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
+                printf '1250\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
+                printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Resposta inválida"
+                printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
+            - name: Compilar exercícios da Aula 9
+              working-directory: Projetos/Java/Aula09
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java MenuSwitch.java
+                java -cp build Atividade01
+                java -cp build Atividade02
+                java -cp build Atividade03
+                printf '5200\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Ouro"
+                printf '5000\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Prata"
+                printf '2000\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Bronze"
+                java -cp build MenuSwitch | grep -q "Consultar Pedido"
+            - name: Compilar exercícios da Aula 10
+              working-directory: Projetos/Java/Aula10
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java ExemplosRepeticao.java
+                java -cp build Atividade01 | grep -q "PRATELEIRA 15"
+                java -cp build Atividade02 | grep -q "MONITOR-025"
+                java -cp build Atividade03 | grep -q "PEDIDO 20 APROVADO"
+                java -cp build ExemplosRepeticao | grep -q "DO-WHILE:"
+                resultado="$(java -cp build DesafiodaAula)"
+                test "$(printf '%s\n' "$resultado" | grep -c '^NOTEBOOK-')" -eq 50
+                test "$(printf '%s\n' "$resultado" | grep -c '^LOTE .* FINALIZADO$')" -eq 5
+                printf '%s\n' "$resultado" | grep -q "TOTAL PROCESSADO: 50 EQUIPAMENTOS"
 
-      - name: Recuperar versão original da Aula 18 para comparação
-        uses: actions/checkout@v7
-        with:
-          ref: cf37380078d19194175cd2f894fd591de95edbdd
-          path: baseline-aula18
+  validar-aulas-11-14:
+    name: "Aulas 11–14 | Lógica e coleções"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+            - name: Baixar repositório
+              uses: actions/checkout@v7
+            - name: Configurar Java
+              uses: actions/setup-java@v6
+              with:
+                distribution: temurin
+                java-version: "17"
+            - name: Compilar exercícios da Aula 11
+              working-directory: Projetos/Java/Aula11
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java TestesAula11.java
+                java -cp build TestesAula11
+                java -cp build PainelClassificacaoEstoque | grep -q "TOTAL ANALISADOS: 6"
+                java -cp build PainelClassificacaoEstoque | grep -q "TOTAL SEM ESTOQUE: 1"
+                java -cp build DesafioIntermediario | grep -q "Total de produtos aprovados: 3"
+            - name: Compilar exercícios da Aula 12
+              working-directory: Projetos/Java/Aula12
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build BibliotecaTechStore.java Atividadepratica02.java Atividadepratica03.java MapaOcupacaoCentroDistribuicao.java PainelGerencialDeposito.java
+                java -cp build MapaOcupacaoCentroDistribuicao | grep -q "Corredor 4:"
+                java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES LIVRES: 6"
+                java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES OCUPADAS: 10"
+                java -cp build PainelGerencialDeposito | grep -q "OCUPAÇÃO: 62.5%"
+            - name: Compilar exercícios da Aula 13
+              working-directory: Projetos/Java/Aula13
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
+                java -cp build ExercicioLinkedListCidades | grep -q "Quantidade restante: 4"
+                java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
+                printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
+                printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
+                printf '1\nMouse\n100\n5\n' | java -cp build CatálogoComercial | grep -q "Mouse"
+                printf '2\nMouse\n100\nTeclado\n200\n' | java -cp build DesafioIntermediario | grep -Fq "Preço médio: R$ 150,00"
+                printf '2\nMouse\n100\n5\nMonitor\n600\n2\n' | java -cp build DesafioAvancado | grep -Fq "Produtos premium: 1 [Monitor]"
+            - name: Compilar exercícios da Aula 14
+              working-directory: Projetos/Java/Aula14
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java ExemploTryCatchFinally.java TestesAula14.java
+                java -cp build ExemploTryCatchFinally | grep -q "Fim do processamento da conversão."
+                java -cp build TestesAula14
+                printf '' | java -cp build CatalogoTechStore | grep -q "Entrada encerrada"
+                printf '' | java -cp build Filadeatendimentotechstore | grep -q "Entrada encerrada"
+                printf '' | java -cp build HistoricoOperacoesTechStore | grep -q "Entrada encerrada"
+                printf '' | java -cp build CentralOperacionalTechStore | grep -q "Entrada encerrada"
+                printf '1\nAna\n1\nBruno\n2\n3\n4\n5\n0\n' | java -cp build CentralOperacionalTechStore | grep -q "Atendimento de Ana"
 
-      - name: Executar os mesmos testes na versão original da Aula 18
-        run: |
-          mkdir -p build-baseline
-          javac -encoding UTF-8 -d build-baseline \
-            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ItemCatalogo.java \
-            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ProdutoFisico.java \
-            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/ServicoInstalacao.java \
-            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/LicencaSoftware.java \
-            baseline-aula18/Projetos/Java/Aula16/DesafioIntermediario/DesafioIntermediarioMain.java \
-            Projetos/Java/Aula18/DesafioIntermediario/TestesSolucaoAula18.java
-          java -cp build-baseline TestesSolucaoAula18
+  validar-aulas-15-17:
+    name: "Aulas 15–17 | Orientação a objetos"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+            - name: Baixar repositório
+              uses: actions/checkout@v7
+            - name: Configurar Java
+              uses: actions/setup-java@v6
+              with:
+                distribution: temurin
+                java-version: "17"
+            - name: Compilar desafio intermediário da Aula 15
+              working-directory: Projetos/Java/Aula15/DesafioIntermediario
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Cliente.java Produto.java DesafioIntermediarioMain.java
+            - name: Compilar desafio avançado da Aula 15
+              working-directory: Projetos/Java/Aula15/DesafioAvancado
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java PedidoTestes.java
+                java -cp build PedidoTestes
+            - name: Compilar modelagem de classes da Aula 15
+              working-directory: Projetos/Java/Aula15/Modelagem
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java
+            - name: Compilar desafios da Aula 16
+              working-directory: Projetos/Java/Aula16/DesafioIntermediario
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java LicencaSoftware.java DesafioIntermediarioMain.java DesafioAvancadoMain.java
+                java -cp build DesafioIntermediarioMain | grep -q "Total de itens: 4"
+                java -cp build DesafioIntermediarioMain | grep -q "Serviço de instalação"
+                java -cp build DesafioAvancadoMain | grep -q "Licença de software"
+                java -cp build DesafioAvancadoMain | grep -q "Total de itens: 6"
+            - name: Compilar relatório polimórfico da Aula 16
+              working-directory: Projetos/Java/Aula16/RelatorioSemCondicionais
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
+                java -cp build:../DesafioIntermediario/build AtividadesIntegradorasMain | grep -q "Total de itens: 4"
+            - name: Compilar exercícios e desafios da Aula 17
+              working-directory: Projetos/Java/Aula17/DesafioIntermediarioAula17
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build *.java
+                java -cp build DesafioIntermediarioMain
+                java -cp build ExerciciosAbstracaoMain
+                java -cp build ComprovanteTestes
 
-      - name: Compilar exercício da Aula 5
-        working-directory: Projetos/Java/Aula05
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Aula05.java
-
-      - name: Compilar e executar exemplo da Aula 6
-        working-directory: Projetos/Java/Aula06
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Main.java Atividade05.java PerfilDesenvolvedor.java
-          test "$(java -cp build Main)" = "Olá UC12"
-          java -cp build Atividade05 | grep -q "Turma:"
-          java -cp build PerfilDesenvolvedor | grep -q "Objetivo Profissional:"
-
-      - name: Compilar exercícios da Aula 7
-        working-directory: Projetos/Java/Aula07
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java
-          java -cp build Atividade01 | grep -q "Telefone:"
-          java -cp build Atividade02 | grep -q "Notebook"
-          java -cp build Atividade03 | grep -q "CPF de teste"
-          java -cp build DesafioDaAula | grep -q "Cliente ativo:"
-
-      - name: Compilar exercícios da Aula 8
-        working-directory: Projetos/Java/Aula08
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Atividade.java Atividadepratica02.java Atividadepratica03.java Desafiodaaula.java
-          java -cp build Atividade
-          java -cp build Atividadepratica02
-          java -cp build Atividadepratica03
-          printf '1250\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: true"
-          printf '1000\nS\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
-          printf '1250\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
-          printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Resposta inválida"
-          printf '1250\nSIM\nN\n' | java -cp build Desafiodaaula | grep -q "Desconto aprovado: false"
-
-      - name: Compilar exercícios da Aula 9
-        working-directory: Projetos/Java/Aula09
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java MenuSwitch.java
-          java -cp build Atividade01
-          java -cp build Atividade02
-          java -cp build Atividade03
-          printf '5200\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Ouro"
-          printf '5000\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Prata"
-          printf '2000\n' | java -cp build DesafioDaAula | grep -q "Categoria do cliente: Bronze"
-          java -cp build MenuSwitch | grep -q "Consultar Pedido"
-
-      - name: Compilar exercícios da Aula 10
-        working-directory: Projetos/Java/Aula10
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafiodaAula.java ExemplosRepeticao.java
-          java -cp build Atividade01 | grep -q "PRATELEIRA 15"
-          java -cp build Atividade02 | grep -q "MONITOR-025"
-          java -cp build Atividade03 | grep -q "PEDIDO 20 APROVADO"
-          java -cp build ExemplosRepeticao | grep -q "DO-WHILE:"
-          resultado="$(java -cp build DesafiodaAula)"
-          test "$(printf '%s\n' "$resultado" | grep -c '^NOTEBOOK-')" -eq 50
-          test "$(printf '%s\n' "$resultado" | grep -c '^LOTE .* FINALIZADO$')" -eq 5
-          printf '%s\n' "$resultado" | grep -q "TOTAL PROCESSADO: 50 EQUIPAMENTOS"
-
-      - name: Compilar exercícios da Aula 11
-        working-directory: Projetos/Java/Aula11
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Atividadepratica01.java AtividadePratica02.java Atividadepratica03.java PainelClassificacaoEstoque.java DesafioIntermediario.java TestesAula11.java
-          java -cp build TestesAula11
-          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL ANALISADOS: 6"
-          java -cp build PainelClassificacaoEstoque | grep -q "TOTAL SEM ESTOQUE: 1"
-          java -cp build DesafioIntermediario | grep -q "Total de produtos aprovados: 3"
-
-      - name: Compilar exercícios da Aula 12
-        working-directory: Projetos/Java/Aula12
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build BibliotecaTechStore.java Atividadepratica02.java Atividadepratica03.java MapaOcupacaoCentroDistribuicao.java PainelGerencialDeposito.java
-          java -cp build MapaOcupacaoCentroDistribuicao | grep -q "Corredor 4:"
-          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES LIVRES: 6"
-          java -cp build PainelGerencialDeposito | grep -q "POSIÇÕES OCUPADAS: 10"
-          java -cp build PainelGerencialDeposito | grep -q "OCUPAÇÃO: 62.5%"
-
-      - name: Compilar exercícios da Aula 13
-        working-directory: Projetos/Java/Aula13
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
-          java -cp build ExercicioLinkedListCidades | grep -q "Quantidade restante: 4"
-          java -cp build ExemplosConversoes | grep -q "Casting explícito: 99"
-          printf 'Mouse\nTeclado\nMonitor\nWebcam\nHeadset\n' | java -cp build CadastroProdutosTechstore | grep -q "Headset"
-          printf '2\nMouse\n5\nTeclado\n3\n' | java -cp build EstoqueInteligenteTechstore | grep -q "Total geral em estoque: 8"
-          printf '1\nMouse\n100\n5\n' | java -cp build CatálogoComercial | grep -q "Mouse"
-          printf '2\nMouse\n100\nTeclado\n200\n' | java -cp build DesafioIntermediario | grep -Fq "Preço médio: R$ 150,00"
-          printf '2\nMouse\n100\n5\nMonitor\n600\n2\n' | java -cp build DesafioAvancado | grep -Fq "Produtos premium: 1 [Monitor]"
-
-      - name: Compilar exercícios da Aula 14
-        working-directory: Projetos/Java/Aula14
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build CatalogoTechStore.java Filadeatendimentotechstore.java HistoricoOperacoesTechStore.java CentralOperacionalTechStore.java ExemploTryCatchFinally.java TestesAula14.java
-          java -cp build ExemploTryCatchFinally | grep -q "Fim do processamento da conversão."
-          java -cp build TestesAula14
-          printf '' | java -cp build CatalogoTechStore | grep -q "Entrada encerrada"
-          printf '' | java -cp build Filadeatendimentotechstore | grep -q "Entrada encerrada"
-          printf '' | java -cp build HistoricoOperacoesTechStore | grep -q "Entrada encerrada"
-          printf '' | java -cp build CentralOperacionalTechStore | grep -q "Entrada encerrada"
-          printf '1\nAna\n1\nBruno\n2\n3\n4\n5\n0\n' | java -cp build CentralOperacionalTechStore | grep -q "Atendimento de Ana"
-
-      - name: Compilar desafio intermediário da Aula 15
-        working-directory: Projetos/Java/Aula15/DesafioIntermediario
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Cliente.java Produto.java DesafioIntermediarioMain.java
-
-      - name: Compilar desafio avançado da Aula 15
-        working-directory: Projetos/Java/Aula15/DesafioAvancado
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java DesafioAvancadoTechStore.java PedidoTestes.java
-          java -cp build PedidoTestes
-
-      - name: Compilar modelagem de classes da Aula 15
-        working-directory: Projetos/Java/Aula15/Modelagem
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java
-
-      - name: Compilar desafios da Aula 16
+  validar-aulas-18-19:
+    name: "Aulas 18–19 | Refatoração e MVC"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+            - name: Baixar repositório
+              uses: actions/checkout@v7
+            - name: Configurar Java
+              uses: actions/setup-java@v6
+              with:
+                distribution: temurin
+                java-version: "17"
+      - name: Preparar classes compartilhadas da Aula 16
         working-directory: Projetos/Java/Aula16/DesafioIntermediario
         run: |
           mkdir -p build
-          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java LicencaSoftware.java DesafioIntermediarioMain.java DesafioAvancadoMain.java
-          java -cp build DesafioIntermediarioMain | grep -q "Total de itens: 4"
-          java -cp build DesafioIntermediarioMain | grep -q "Serviço de instalação"
-          java -cp build DesafioAvancadoMain | grep -q "Licença de software"
-          java -cp build DesafioAvancadoMain | grep -q "Total de itens: 6"
+          javac -encoding UTF-8 -d build ItemCatalogo.java ProdutoFisico.java ServicoInstalacao.java LicencaSoftware.java
+            - name: Compilar e testar refatoração da Aula 18
+              working-directory: Projetos/Java/Aula18/RefatoracaoEstoque
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
+                java -cp build ModuloEstoqueTestes
+            - name: Testar melhorias de refatoração da Aula 18
+              working-directory: Projetos/Java/Aula18/DesafioIntermediario
+              run: |
+                mkdir -p build
+                javac -encoding UTF-8 -cp ../../Aula16/DesafioIntermediario/build -d build TestesSolucaoAula18.java
+                java -cp build:../../Aula16/DesafioIntermediario/build TestesSolucaoAula18
+            - name: Compilar e testar aplicação MVC da Aula 19
+              working-directory: Projetos/Java/Aula19
+              run: |
+                mkdir -p build
+                find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
+                java -cp build techstore.ProdutoIntegracaoTestes
+                java -cp build techstore.ProdutoControllerTestes
+                java -cp build techstore.ClienteTestes
 
-      - name: Compilar relatório polimórfico da Aula 16
-        working-directory: Projetos/Java/Aula16/RelatorioSemCondicionais
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -cp ../DesafioIntermediario/build -d build AtividadesIntegradorasMain.java
-          java -cp build:../DesafioIntermediario/build AtividadesIntegradorasMain | grep -q "Total de itens: 4"
-
-      - name: Compilar exercícios e desafios da Aula 17
-        working-directory: Projetos/Java/Aula17/DesafioIntermediarioAula17
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build *.java
-          java -cp build DesafioIntermediarioMain
-          java -cp build ExerciciosAbstracaoMain
-          java -cp build ComprovanteTestes
-
-      - name: Compilar e testar refatoração da Aula 18
-        working-directory: Projetos/Java/Aula18/RefatoracaoEstoque
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
-          java -cp build ModuloEstoqueTestes
-
-      - name: Testar melhorias de refatoração da Aula 18
-        working-directory: Projetos/Java/Aula18/DesafioIntermediario
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -cp ../../Aula16/DesafioIntermediario/build -d build TestesSolucaoAula18.java
-          java -cp build:../../Aula16/DesafioIntermediario/build TestesSolucaoAula18
-
-      - name: Compilar e testar aplicação MVC da Aula 19
-        working-directory: Projetos/Java/Aula19
-        run: |
-          mkdir -p build
-          find src -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build
-          java -cp build techstore.ProdutoIntegracaoTestes
-          java -cp build techstore.ProdutoControllerTestes
-          java -cp build techstore.ClienteTestes
