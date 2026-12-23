@@ -8,13 +8,13 @@ A Aula 15 contém três conjuntos de arquivos com nomes de classes repetidos por
 |---|---|
 | `Modelagem` | Modelo inicial de Cliente, Produto e Pedido, usado na etapa de modelagem. |
 | `DesafioIntermediario` | Implementação intermediária com cadastro de cliente e produto. |
-| `DesafioAvançadoo` | Desafio avançado com itens de pedido, estoque, totalização e transições de estado. |
+| `DesafioAvancado` | Desafio avançado com itens de pedido, estoque, totalização e transições de estado. |
 
 Não mova classes entre essas pastas nem compile todos os arquivos de uma só vez: há classes com os mesmos nomes e implementações próprias de cada etapa.
 
 ## Desafio avançado
 
-A pasta `DesafioAvançadoo` contém:
+A pasta `DesafioAvancado` contém:
 
 - `Cliente`: dados de cliente validados e imutáveis.
 - `Produto`: cadastro, preço, categoria e operações de estoque.
@@ -38,7 +38,7 @@ A pasta `DesafioAvançadoo` contém:
 A partir da raiz do repositório:
 
 ```bash
-cd "Projetos/Java/Aula15/DesafioAvançadoo"
+cd "Projetos/Java/Aula15/DesafioAvancado"
 mkdir -p build
 javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java PedidoTestes.java
 java -cp build PedidoTestes

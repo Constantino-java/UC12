@@ -36,6 +36,11 @@ javac -encoding UTF-8 -d build ModuloEstoque.java ModuloEstoqueTestes.java
 java -cp build ModuloEstoqueTestes
 ```
 
+## Materiais complementares
+
+- `DesafioIntermediario/Solucao-Selecionada.md`: descreve as quatro melhorias de refatoração selecionadas.
+- `Exercicios-de-compreensao.md`: reúne os conceitos de Clean Code, coesão, duplicação e verificação de refatorações.
+
 ## Desafio avançado: auditoria de qualidade
 
 A auditoria complementar das classes e coleções das Aulas 15 a 17 está documentada em `AuditoriaQualidadeTechStore.md`. Ela deve ser lida como material complementar, separado da implementação do módulo de estoque.

@@ -28,4 +28,4 @@ A revisão considera os modelos e collections desenvolvidos nas Aulas 15 a 17. O
 - Aula 16: `DesafioIntermediarioMain.java` e `DesafioAvancadoMain.java`.
 - Aula 17: `DesafioIntermediarioMain.java`, `Venda.java`, `Servico.java` e `Comprovante.java`.
 
-As alterações foram registradas em commits separados na branch `correcao/uc12-aula19`. O código original permanece consultável no histórico anterior de cada arquivo. Esta auditoria não introduz MVC, reservado à Aula 19.
+As melhorias descritas nesta auditoria devem ser conferidas nos arquivos e testes indicados acima. O histórico Git permite acompanhar as alterações versionadas. Esta auditoria não introduz MVC, conteúdo reservado à Aula 19.
