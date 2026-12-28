@@ -4,11 +4,7 @@ Esta aula pratica decisões com `if`, `if/else`, `else if` e `switch`, aplicadas
 
 ## Atividades
 
-<<<<<<< HEAD
-- `Atividade01.java`: verifica a idade mínima de 18 anos e informa aprovação ou reprovação.
-=======
 - `Atividade01.java`: verifica a idade mínima de 18 anos e informa se a pessoa é maior ou menor de idade.
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
 - `Atividade02.java`: usa `if/else` para indicar disponibilidade de estoque.
 - `Atividade03.java`: classifica compras acumuladas: R$ 5.000,00 ou mais = Ouro; R$ 2.000,00 ou mais = Prata; abaixo disso = Bronze.
 - `MenuSwitch.java`: menu com opções fixas para novo pedido, consulta e exclusão.
@@ -20,15 +16,11 @@ Esta aula pratica decisões com `if`, `if/else`, `else if` e `switch`, aplicadas
 - Use `else if` quando houver várias condições ou faixas.
 - Use `switch` para selecionar entre opções fixas de um menu.
 - Em cada cadeia condicional, a ordem das condições importa: verifique primeiro a faixa mais alta.
-<<<<<<< HEAD
-- O desafio aceita ponto ou vírgula decimal e rejeita entradas não numéricas, negativas e não finitas.
-=======
 - O desafio aceita ponto ou vírgula como separador decimal e rejeita entradas não numéricas, negativas e não finitas.
 
 **Atenção às faixas:** a atividade 03 utiliza limites inclusivos (`>=`), enquanto o desafio utiliza limites estritos (`>`). Por isso, os valores exatos de R$ 2.000,00 e R$ 5.000,00 podem resultar em categorias diferentes entre os dois exercícios.
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
 
-Exemplo de menu:
+Exemplo de menu com a sintaxe de `switch` disponível no Java 17:
 
 ```java
 int opcao = 2;
@@ -40,21 +32,22 @@ switch (opcao) {
 }
 ```
 
-<<<<<<< HEAD
-## Compilar e executar
-=======
 ## Compilação e execução
 
 Abra o terminal nesta pasta. Os comandos abaixo são compatíveis com Linux, macOS e Git Bash, com JDK 17 ou superior:
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
+=======
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
+>>>>>>> fdfd3aa5b40382e97bfed2ed187ab31686fb3d43
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build Atividade01.java Atividade02.java Atividade03.java DesafioDaAula.java MenuSwitch.java
-<<<<<<< HEAD
-printf '5200\n' | java -cp build DesafioDaAula
 ```
-=======
+
+Execute o desafio com uma entrada de exemplo:
+
+```bash
+printf '5200\n' | java -cp build DesafioDaAula
 ```
 
 Execute os exemplos independentes:
@@ -66,12 +59,20 @@ java -cp build Atividade03
 java -cp build MenuSwitch
 ```
 
-O desafio recebe o valor pelo terminal. Exemplos:
+O desafio recebe o valor pelo terminal. Exemplos em Bash:
 
 ```bash
 printf '5200\n' | java -cp build DesafioDaAula
 printf '5000\n' | java -cp build DesafioDaAula
 printf '2000\n' | java -cp build DesafioDaAula
+```
+
+No PowerShell, use:
+
+```powershell
+"5200" | java -cp build DesafioDaAula
+"5000" | java -cp build DesafioDaAula
+"2000" | java -cp build DesafioDaAula
 ```
 
 ## Cenários para conferir o desafio

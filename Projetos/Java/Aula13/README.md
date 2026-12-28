@@ -12,11 +12,6 @@ Esta pasta reúne atividades de entrada de dados, conversão de valores e uso de
 - `ExemplosConversoes.java`: demonstra conversão implícita, casting, parse e conversão para texto.
 - `ExercicioLinkedListCidades.java`: cria uma `LinkedList` com cinco cidades, exibe a lista, remove um item e informa a quantidade restante.
 
-<<<<<<< HEAD
-## Compilar
-
-Execute dentro desta pasta:
-=======
 ## Conceitos praticados
 
 - Leitura de dados pelo terminal com `Scanner`.
@@ -26,25 +21,26 @@ Execute dentro desta pasta:
 - Validação de nomes, quantidades e preços.
 - Cálculo de total, menor preço, maior preço e média.
 
-Os programas interativos aceitam ponto ou vírgula como separador decimal para preços. Valores negativos e valores não finitos são rejeitados. As quantidades de estoque devem ser inteiros não negativos.
+Os programas interativos que recebem preços aceitam ponto ou vírgula como separador decimal. Os preços devem ser finitos e não negativos; as quantidades de estoque devem ser inteiros não negativos.
 
-## Compilação
+## Compilação e execução
 
 Execute dentro desta pasta, usando JDK 17 ou superior:
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
+=======
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`.
+>>>>>>> fdfd3aa5b40382e97bfed2ed187ab31686fb3d43
 
 ```bash
 mkdir -p build
 javac -encoding UTF-8 -d build CadastroProdutosTechstore.java CatálogoComercial.java EstoqueInteligenteTechstore.java DesafioIntermediario.java DesafioAvancado.java ExemplosConversoes.java ExercicioLinkedListCidades.java
 ```
 
-<<<<<<< HEAD
-## Executar
+## Execução
 
 Por exemplo:
 =======
-## Execução
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
+Execute cada programa individualmente:
+>>>>>>> fdfd3aa5b40382e97bfed2ed187ab31686fb3d43
 
 ```bash
 java -cp build CadastroProdutosTechstore
@@ -56,14 +52,7 @@ java -cp build ExemplosConversoes
 java -cp build ExercicioLinkedListCidades
 ```
 
-<<<<<<< HEAD
-Os programas interativos solicitam os dados pelo terminal. Para preços, é aceito ponto ou vírgula como separador decimal. Os valores de estoque e preços são validados para impedir números negativos e valores não finitos.
-
-## Validação automatizada
-
-O workflow principal compila todos os arquivos e executa cenários de entrada controlada para verificar o cadastro de cinco produtos, a soma de quantidades, a exibição do catálogo, o cálculo da média e a classificação de produtos.
-=======
-Os programas de cadastro e relatório solicitam dados pelo terminal. Para conferir os exemplos interativos, informe os valores solicitados em cada execução.
+Os programas interativos solicitam os dados pelo terminal. Para preços, é aceito ponto ou vírgula como separador decimal; os valores de estoque e preços são validados para impedir números negativos e valores não finitos.
 
 ## Validação automatizada
 
@@ -76,4 +65,3 @@ O workflow principal compila todos os arquivos da aula e executa cenários de en
 - A exibição do catálogo comercial.
 - O cálculo da média dos preços.
 - A classificação de produtos premium no desafio avançado.
->>>>>>> d73896332f09aece592e8dbdef39c02036405722

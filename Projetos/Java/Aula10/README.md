@@ -44,7 +44,7 @@ Compile as atividades com Java 17 ou superior usando `javac -encoding UTF-8 *.ja
 
 ## Compilação e execução
 
-Abra o terminal nesta pasta. Os comandos abaixo são compatíveis com Linux, macOS e Git Bash, com JDK 17 ou superior:
+Use JDK 17 ou superior e execute os comandos dentro desta pasta. Os exemplos abaixo usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`. Os comandos `javac` e `java` permanecem iguais.
 
 ```bash
 mkdir -p build
