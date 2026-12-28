@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class DesafioIntermediario {
@@ -22,6 +23,9 @@ public class DesafioIntermediario {
                 nomes.add(nome);
                 precos.add(lerPreco(scanner));
             }
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
+            return;
         }
         exibirResumo(nomes, precos);
     }

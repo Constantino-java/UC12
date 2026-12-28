@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class CatálogoComercial {
@@ -15,6 +16,8 @@ public class CatálogoComercial {
             int quantidade = lerInteiro(scanner, "Quantos produtos deseja cadastrar? ", 0, 10000);
             cadastrarProdutos(scanner, nomes, precos, estoques, quantidade);
             exibirCatalogo(nomes, precos, estoques);
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
         }
     }
 

@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class DesafioAvancado {
@@ -22,6 +23,9 @@ public class DesafioAvancado {
                 int estoque = lerInteiro(scanner, "Estoque: ", 0);
                 produtos.add(new Produto(nome, preco, estoque));
             }
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
+            return;
         }
         gerarRelatorio(produtos);
     }

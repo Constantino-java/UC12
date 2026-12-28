@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class EstoqueInteligenteTechstore {
@@ -33,6 +34,8 @@ public class EstoqueInteligenteTechstore {
                 }
             }
             System.out.println("Total geral em estoque: " + totalUnidades + " unidade(s)");
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
         }
     }
 

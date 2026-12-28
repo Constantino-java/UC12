@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class CadastroProdutosTechstore {
@@ -19,6 +20,8 @@ public class CadastroProdutosTechstore {
             for (int i = 0; i < produtos.size(); i++) {
                 System.out.println((i + 1) + ". " + produtos.get(i));
             }
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
         }
     }
 }

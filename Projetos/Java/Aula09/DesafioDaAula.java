@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class DesafioDaAula {
@@ -28,6 +29,8 @@ public class DesafioDaAula {
 
             System.out.printf("Compras acumuladas: R$ %.2f%n", comprasAcumuladas);
             System.out.println("Categoria do cliente: " + categoria);
+        } catch (NoSuchElementException e) {
+            System.out.println("\nEntrada encerrada. Programa finalizado.");
         }
     }
 }
