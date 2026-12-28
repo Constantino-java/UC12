@@ -12,18 +12,17 @@ A Aula 15 contém três conjuntos de arquivos com nomes de classes repetidos por
 
 Não mova classes entre essas pastas nem compile todos os arquivos de uma só vez: há classes com os mesmos nomes e implementações próprias de cada etapa.
 
-<<<<<<< HEAD
-=======
+**Sobre os comandos:** cada bloco abaixo deve ser executado a partir da raiz do repositório. Os exemplos usam Bash (Linux, macOS ou Git Bash). No PowerShell, substitua `mkdir -p build` por `New-Item -ItemType Directory -Force build | Out-Null`. Retorne à raiz do repositório antes de executar o bloco de outra etapa.
+
 ## Modelagem inicial
 
-A pasta `Modelagem` reúne as classes `Cliente`, `Produto` e `Pedido`. O pedido mantém referências ao cliente e ao produto, demonstrando associação entre objetos.
-
-Para compilar:
+A pasta `Modelagem` reúne as classes `Cliente`, `Produto` e `Pedido`. O pedido mantém referências ao cliente e ao produto, demonstrando associação entre objetos. Essa etapa contém apenas as classes de modelagem, sem uma classe principal para execução.
 
 ```bash
 cd "Projetos/Java/Aula15/Modelagem"
 mkdir -p build
 javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java
+cd ../../../../
 ```
 
 ## Desafio intermediário
@@ -35,9 +34,9 @@ cd "Projetos/Java/Aula15/DesafioIntermediario"
 mkdir -p build
 javac -encoding UTF-8 -d build Cliente.java Produto.java DesafioIntermediarioMain.java
 java -cp build DesafioIntermediarioMain
+cd ../../../../
 ```
 
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
 ## Desafio avançado
 
 A pasta `DesafioAvancado` contém:
@@ -61,11 +60,8 @@ A pasta `DesafioAvancado` contém:
 
 ### Compilar e executar os testes
 
-<<<<<<< HEAD
 A partir da raiz do repositório:
 
-=======
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
 ```bash
 cd "Projetos/Java/Aula15/DesafioAvancado"
 mkdir -p build
@@ -73,14 +69,12 @@ javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java PedidoTeste
 java -cp build PedidoTestes
 ```
 
-<<<<<<< HEAD
-Para executar o cenário demonstrativo, compile também `DesafioAvancadoTechStore.java` e execute `java -cp build DesafioAvancadoTechStore`.
-=======
 Para executar o cenário demonstrativo, compile também `DesafioAvancadoTechStore.java` e execute:
 
 ```bash
 javac -encoding UTF-8 -d build Cliente.java Produto.java Pedido.java PedidoTestes.java DesafioAvancadoTechStore.java
 java -cp build DesafioAvancadoTechStore
+cd ../../../../
 ```
 
 ## Observações
@@ -88,4 +82,3 @@ java -cp build DesafioAvancadoTechStore
 - Os comandos pressupõem um JDK 17 ou superior, conforme a configuração de integração contínua do repositório.
 - Os diretórios possuem suas próprias classes `Cliente` e `Produto`; mantenha cada compilação restrita à etapa correspondente.
 - Os diretórios `build` são gerados localmente e não fazem parte dos arquivos-fonte da atividade.
->>>>>>> d73896332f09aece592e8dbdef39c02036405722
