@@ -1,5 +1,7 @@
 # UC12 — Desenvolvimento de Aplicações com Java
 
+[![Java | Compilação e testes](https://github.com/Constantino-java/UC12/actions/workflows/validar-java.yml/badge.svg)](https://github.com/Constantino-java/UC12/actions/workflows/validar-java.yml)
+
 Repositório acadêmico da **Unidade Curricular 12 (UC12)**, dedicado ao estudo e à prática de programação com Java. Aqui estão organizados exercícios, atividades práticas, desafios, projetos e materiais de referência desenvolvidos ao longo das **Aulas 05 a 19**.
 
 Os exemplos utilizam a **TechStore**, uma loja fictícia de tecnologia, como contexto para trabalhar cadastro de produtos, pedidos, estoque, atendimento e regras de negócio.
@@ -35,36 +37,14 @@ As atividades registram a prática de:
 
 ## Organização do repositório
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── validar-java.yml
-├── Documentação/
-│   └── Materiais de referência em PDF — Aulas 05 a 19
-├── ProjetoIntegrador/
-│   └── Documentos integradores de Banco de Dados e Algoritmos
-├── Projetos/
-│   └── Java/
-│       ├── Aula05/
-│       ├── Aula06/
-│       ├── Aula07/
-│       ├── Aula08/
-│       ├── Aula09/
-│       ├── Aula10/
-│       ├── Aula11/
-│       ├── Aula12/
-│       ├── Aula13/
-│       ├── Aula14/
-│       ├── Aula15/
-│       ├── Aula16/
-│       ├── Aula17/
-│       ├── Aula18/
-│       └── Aula19/
-└── LICENSE
-```
+| Pasta | Conteúdo |
+|---|---|
+| [`Projetos/Java/`](Projetos/Java/) | Código das aulas, uma pasta por aula |
+| [`Documentação/`](Documentação/) | Materiais de referência em PDF |
+| [`ProjetoIntegrador/`](ProjetoIntegrador/) | Documentos de Banco de Dados e Algoritmos |
+| [`.github/workflows/`](.github/workflows/) | Validação automatizada |
 
-Cada diretório de aula reúne os arquivos correspondentes e, quando disponível, um README com informações específicas. As atividades permanecem separadas porque podem conter classes com nomes iguais, mas com objetivos ou implementações diferentes.
+Cada pasta de aula tem os próprios arquivos e um README. As atividades ficam separadas porque algumas têm classes com nomes iguais e implementações diferentes.
 
 ### Conteúdo por aula
 
@@ -86,7 +66,7 @@ Cada diretório de aula reúne os arquivos correspondentes e, quando disponível
 | [18](Projetos/Java/Aula18/) | Clean Code, refatoração, validação e testes de regressão |
 | [19](Projetos/Java/Aula19/) | Organização em camadas, MVC, DAO e testes da aplicação |
 
-A tabela apresenta uma visão geral dos conteúdos. Para consultar enunciados e requisitos, utilize os PDFs em [Documentação](Documentação/) e os arquivos da respectiva aula.
+Para consultar enunciados e requisitos, utilize os PDFs em [Documentação](Documentação/).
 
 ## Tecnologias e ferramentas
 
